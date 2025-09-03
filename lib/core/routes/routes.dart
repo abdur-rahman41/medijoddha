@@ -1,0 +1,712 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:medijoddha/core/routes/global_navigator.dart';
+import 'package:medijoddha/core/routes/route_constants.dart';
+import 'package:medijoddha/views/auth/pages/registration_success.dart';
+import 'package:medijoddha/views/auth/pages/sign_in.dart';
+import 'package:medijoddha/views/auth/pages/sign_in_role.dart';
+import 'package:medijoddha/views/auth/pages/sign_up.dart';
+import 'package:medijoddha/views/central_question_archieve/pages/central_question_archieve.dart';
+import 'package:medijoddha/views/central_result/pages/central_result.dart';
+import 'package:medijoddha/views/exam_maker/pages/exam_maker.dart';
+import 'package:medijoddha/views/flash_card/pages/flash_card.dart';
+import 'package:medijoddha/views/flash_card/pages/flash_card_result.dart';
+import 'package:medijoddha/views/flash_card/pages/flash_card_successful.dart';
+import 'package:medijoddha/views/medical_admission/pages/eligiblity/eligiblity_check.dart';
+import 'package:medijoddha/views/medical_admission/pages/admission/medical_admission_information.dart';
+import 'package:medijoddha/views/medical_admission/pages/admission/medical_admission_notice.dart';
+import 'package:medijoddha/views/medical_admission/pages/admission/medical_admission_process.dart';
+import 'package:medijoddha/views/medical_admission/pages/colleges/medical_college_details.dart';
+import 'package:medijoddha/views/medical_admission/pages/colleges/medical_colleges.dart';
+import 'package:medijoddha/views/medical_admission/pages/eligiblity/eligiblity_result.dart';
+import 'package:medijoddha/views/mnemonics/pages/mnemonics.dart';
+import 'package:medijoddha/views/mnemonics/pages/mnemonics_result.dart';
+import 'package:medijoddha/views/more/pages/more.dart';
+import 'package:medijoddha/views/profile/pages/student/edit_profile.dart';
+import 'package:medijoddha/views/profile/pages/student/my_profile.dart';
+import 'package:medijoddha/views/profile/pages/teacher/teacher_edit_profile.dart';
+import 'package:medijoddha/views/programs/pages/all_programs.dart';
+import 'package:medijoddha/views/buy_premium_program/pages/buy_premium_program.dart';
+import 'package:medijoddha/views/buy_premium_program/pages/buy_premium_program_two.dart';
+import 'package:medijoddha/views/chapter/pages/chapter.dart';
+import 'package:medijoddha/views/course/pages/course_details.dart';
+import 'package:medijoddha/views/course/pages/courses.dart';
+import 'package:medijoddha/views/exam/pages/exam_mode.dart';
+import 'package:medijoddha/views/exam/pages/exam_page.dart';
+import 'package:medijoddha/views/exam/pages/exam_set.dart';
+import 'package:medijoddha/views/exam/pages/exam_successful.dart';
+import 'package:medijoddha/views/buy_premium_program/pages/premium_program_buy_successful.dart';
+import 'package:medijoddha/views/question_and_answer/pages/ask_question.dart';
+import 'package:medijoddha/views/question_and_answer/pages/doubt_clear.dart';
+import 'package:medijoddha/views/question_and_answer/pages/question_details.dart';
+import 'package:medijoddha/views/question_and_answer/pages/topic_wise_question.dart';
+import 'package:medijoddha/views/rootpage/pages/rootpage.dart';
+import 'package:medijoddha/views/search_topic/pages/search_any_topic.dart';
+import 'package:medijoddha/views/search_topic/pages/search_topic_result.dart';
+import 'package:medijoddha/views/splash_screen/pages/splash_screen.dart';
+import 'package:medijoddha/views/suggetion_group/pages/suggetion_group.dart';
+import 'package:medijoddha/views/video/pages/app_guideline.dart';
+
+final router = GoRouter(
+  navigatorKey: globalNavigatorKey,
+  routes: [
+    GoRoute(
+      path: '/',
+      name: RouteConstants.splashScreen,
+      builder: (context, state) {
+        return const SplashScreen();
+      },
+    ),
+    GoRoute(
+      path: '/signInRole',
+      name: RouteConstants.signInRole,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const SignInRole(), 
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/signIn',
+      name: RouteConstants.signIn,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const SignIn(), 
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/signUp',
+      name: RouteConstants.signUp,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const SignUp(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/registrationSuccess',
+      name: RouteConstants.registrationSuccess,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const RegistrationSuccess(), 
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/rootpage',
+      name: RouteConstants.rootpage,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const Rootpage(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/allProgram',
+      name: RouteConstants.allProgram,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const AllPrograms(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/courses',
+      name: RouteConstants.courses,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const Courses(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/courseDetails',
+      name: RouteConstants.courseDetails,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const CourseDetails(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/chapter',
+      name: RouteConstants.chapter,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const Chapter(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/examSet',
+      name: RouteConstants.examSet,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const ExamSet(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/examMode',
+      name: RouteConstants.examMode,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const ExamMode(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/examPage',
+      name: RouteConstants.examPage,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const ExamPage(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/examSuccessful',
+      name: RouteConstants.examSuccessful,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const ExamSuccessful(), 
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/buyPremiumProgramTwo',
+      name: RouteConstants.buyPremiumProgramTwo,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const BuyPremiumProgramTwo(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/buyPremiumProgram',
+      name: RouteConstants.buyPremiumProgram,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const BuyPremiumProgram(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/premiumProgramBuySuccessful',
+      name: RouteConstants.premiumProgramBuySuccessful,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const  PremiumProgramBuySuccessful(), 
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/askQuestion',
+      name: RouteConstants.askQuestion,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const AskQuestion(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/doubtClear',
+      name: RouteConstants.doubtClear,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const DoubtClear(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/topicWiseQuestion',
+      name: RouteConstants.topicWiseQuestion,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const TopicWiseQuestion(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/questionDetails',
+      name: RouteConstants.questionDetails,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const QuestionDetails(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/examMaker',
+      name: RouteConstants.examMaker,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const ExamMaker(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/suggetionGroup',
+      name: RouteConstants.suggetionGroup,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const SuggetionGroup(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/centralResult',
+      name: RouteConstants.centralResult,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const CentralResult(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/centralQuestionArchieve',
+      name: RouteConstants.centralQuestionArchieve,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const CentralQuestionArchieve(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/searchAnyTopic',
+      name: RouteConstants.searchAnyTopic,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const SearchAnyTopic(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/searchTopicResult',
+      name: RouteConstants.searchTopicResult,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const SearchTopicResult(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/myProfile',
+      name: RouteConstants.myProfile,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const MyProfile(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/editProfile',
+      name: RouteConstants.editProfile,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const  EditProfile(), 
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/more',
+      name: RouteConstants.more,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const  More(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/medicalAdmissionInformation',
+      name: RouteConstants.medicalAdmissionInformation,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const MedicalAdmissionInformation(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/medicalAdmissionProcess',
+      name: RouteConstants.medicalAdmissionProcess,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const MedicalAdmissionProcess(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/medicalAdmissionNotice',
+      name: RouteConstants.medicalAdmissionNotice,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const MedicalAdmissionNotice(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/medicalColleges',
+      name: RouteConstants.medicalColleges,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const MedicalColleges(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/medicalCollegeDetails',
+      name: RouteConstants.medicalCollegeDetails,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const MedicalCollegeDetails(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/eligiblityCheck',
+      name: RouteConstants.eligiblityCheck,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const EligiblityCheck(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/eligiblityResult',
+      name: RouteConstants.eligiblityResult,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const EligiblityResult(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/appGuideline',
+      name: RouteConstants.appGuideline,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const AppGuideline(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/flashCard',
+      name: RouteConstants.flashCard,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const FlashCard(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/flashCardResult',
+      name: RouteConstants.flashCardResult,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const FlashCardResult(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/flashCardSuccessful',
+      name: RouteConstants.flashCardSuccessful,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const FlashCardSuccessful(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/mnemonics',
+      name: RouteConstants.mnemonics,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const Mnemonics(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/mnemonicsResult',
+      name: RouteConstants.mnemonicsResult,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const MnemonicsResult(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/techerProfile',
+      name: RouteConstants.teacherProfile,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const  TeacherEditProfile(), 
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/techerEditProfile',
+      name: RouteConstants.teacherEditProfile,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const TeacherEditProfile(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+  ]
+);

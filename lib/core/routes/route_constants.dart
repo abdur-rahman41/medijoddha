@@ -1,0 +1,49 @@
+class RouteConstants {
+
+  static String splashScreen = 'splashScreen';
+  static String signInRole = 'signInRole';
+  static String signIn = 'signIn';
+  static String signUp = 'signUp';
+  static String registrationSuccess = 'registrationSuccess';
+  static String rootpage = 'rootpage';
+  static String allProgram = 'allProgram';
+  static String courses = 'courses';
+  static String courseDetails = 'courseDetails';
+  static String chapter = 'chapter';
+  static String examSet = 'examSet';
+  static String examMode = 'examMode';
+  static String examPage = 'examPage';
+  static String examSuccessful = 'examSuccessful';
+  static String buyPremiumProgram = 'buyPremiumProgram';
+  static String buyPremiumProgramTwo = 'buyPremiumProgramTwo';
+  static String premiumProgramBuySuccessful = 'premiumProgramBuySuccessful';
+  static String askQuestion = 'askQuestion';
+  static String doubtClear = 'doubtClear';
+  static String topicWiseQuestion = 'topicWiseQuestion';
+  static String questionDetails = 'questionDetails';
+  static String examMaker = 'examMaker';
+  static String suggetionGroup = 'suggetionGroup';
+  static String centralResult = 'centralResult';
+  static String centralQuestionArchieve = 'centralQuestionArchieve';
+  static String searchAnyTopic = 'searchAnyTopic';
+  static String searchTopicResult = 'searchTopicResult';
+  static String myProfile = 'myProfile';
+  static String editProfile = 'editProfile';
+  static String more = 'more';
+  static String medicalAdmissionInformation = 'medicalAdmissionInformation';
+  static String medicalAdmissionProcess = 'medicalAdmissionProcess';
+  static String medicalAdmissionNotice= 'medicalAdmissionNotice';
+  static String medicalColleges = 'medicalColleges';
+  static String medicalCollegeDetails = 'medicalCollegeDetails';
+  static String eligiblityCheck = 'eligiblityCheck';
+  static String eligiblityResult = 'eligiblityResult';
+  static String appGuideline = 'appGuideline';
+  static String flashCard = 'flashCard';
+  static String flashCardResult = 'flashCardResult';
+  static String flashCardSuccessful = 'flashCardSuccessful';
+  static String mnemonics = 'mnemonics';
+  static String mnemonicsResult = 'mnemonicsResult';
+  static String teacherProfile = 'teacherProfile';
+  static String teacherEditProfile = 'teacherEditProfile';
+
+} 

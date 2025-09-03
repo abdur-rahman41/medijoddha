@@ -1,0 +1,16 @@
+import 'package:medijoddha/resources/images/app_images.dart';
+
+class PremiumData {
+
+  static Map<String,String> premiumPlan = {
+    AppImages.live : 'Live Exam',
+    AppImages.question : 'Ask any Questions/Doubt clear',
+    AppImages.chapter : 'Topic Wise Questions',
+    AppImages.exam : 'Exam Maker',
+    AppImages.suggetion : 'Suggestion Group',
+    AppImages.graph : 'Central Result',
+    AppImages.files : 'Central Question Archive',
+    AppImages.topic : 'Search Any Topic',
+  };
+
+}

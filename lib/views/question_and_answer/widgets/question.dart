@@ -1,0 +1,73 @@
+import 'package:flutter/material.dart';
+import 'package:medijoddha/resources/color/app_color.dart';
+import 'package:medijoddha/resources/images/app_images.dart';
+import 'package:medijoddha/resources/responsive/screen.dart';
+import 'package:medijoddha/reusable/text/custom_text.dart';
+
+class Question extends StatelessWidget {
+  const Question({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    double height = Screen.screenHeight(context);
+    double width = Screen.screenWidth(context);
+    double scaleFactor = width/Screen.designWidth;
+    return Container(
+      width: width,
+      padding: EdgeInsets.symmetric(vertical: height * 0.02,horizontal: width * 0.05),
+      decoration:const  BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Color.fromRGBO(0, 0, 0, 0.25),
+            blurRadius: 3,
+            spreadRadius: 0,
+          ),
+        ]
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                radius: scaleFactor * 25,
+                backgroundColor: Colors.grey.shade200,
+                backgroundImage: AssetImage(AppImages.userAvatarGirl),
+              ),
+              SizedBox(width: width * 0.03),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomText(text: 'MediJoddha App', color: AppColor.primaryColor, fontSize: 13, fontWeight: FontWeight.w600),
+                    SizedBox(height: height * 0.005),
+                    CustomText(text: 'Rashidatul Kobra', color: AppColor.textColor, fontSize: 10, fontWeight: FontWeight.w500),
+                  ],
+                ),
+              ),
+              SizedBox(width: width * 0.03),
+              Icon(Icons.more_horiz,color: AppColor.textColor,size: scaleFactor * 20),
+              SizedBox(width: width * 0.03),
+              Icon(Icons.clear,color: AppColor.textColor,size: scaleFactor * 20),
+            ],
+          ),
+          SizedBox(height: height * 0.02),
+          CustomText(text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras hendrerit malesuada tempor. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Curabitur quis sollicitudin ante. Aenean elementum nunc sit amet aliquam vulputate. Duis ultrices vehicul', color: AppColor.textColor, fontSize: 13, fontWeight: FontWeight.w400),
+          SizedBox(height: height * 0.02),
+          Container(
+            decoration: const BoxDecoration(
+              boxShadow: [
+                BoxShadow(
+                  color: Color.fromRGBO(0, 0, 0, 0.25),
+                  spreadRadius: 0,
+                  blurRadius: 3,
+                )
+              ]
+            ),
+            child: Image.asset(AppImages.heart,width: width),
+          ),
+        ],
+      ),
+    );
+  }
+}
