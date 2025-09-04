@@ -5,20 +5,26 @@ import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/button/secondary_button.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
+import 'package:medijoddha/view_models/courses/course_view_model.dart';
+import 'package:provider/provider.dart';
 
 class ProgramCard extends StatelessWidget {
-  final String courseType;
-  final String courseName;
+  final int programId;
+  final String programType;
+  final String programName;
   final String details;
-  const ProgramCard({super.key, required this.courseType, required this.courseName, required this.details});
+  const ProgramCard({super.key, required this.programId, required this.programType, required this.programName, required this.details});
 
   @override
   Widget build(BuildContext context) {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
+    final courseViewModel = Provider.of<CourseViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
+        courseViewModel.programId = programId;
+        courseViewModel.programName = programName;
         GoRouter.of(context).pushNamed(RouteConstants.courses);
       },
       child: Container(
@@ -41,7 +47,7 @@ class ProgramCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: CustomText(text: courseType, color: AppColor.primaryColor, fontSize: 16, fontWeight: FontWeight.w600)
+                  child: CustomText(text: programName, color: AppColor.primaryColor, fontSize: 16, fontWeight: FontWeight.w600)
                 ),
                 SizedBox(width: width * 0.03),
                 SecondaryButton(
@@ -53,7 +59,7 @@ class ProgramCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: height * 0.01),
-            CustomText(text: courseName, color: const Color.fromRGBO(205, 48, 48, 1), fontSize: 13, fontWeight: FontWeight.w600),
+            CustomText(text: programType, color: const Color.fromRGBO(205, 48, 48, 1), fontSize: 13, fontWeight: FontWeight.w600),
             SizedBox(height: height * 0.01),
             CustomText(text: details, color: AppColor.textColor, fontSize: 13, fontWeight: FontWeight.w400,maxLine: 3,textOverflow: TextOverflow.ellipsis),
           ],

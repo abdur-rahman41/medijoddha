@@ -28,7 +28,7 @@ class StudentSignInViewModel extends ChangeNotifier{
     await _signIn(signInModel.toJson());
     navigator.pop();
     if(uiStatus == UiStatus.success){
-      goRouter.pushNamed(RouteConstants.rootpage);
+      goRouter.goNamed(RouteConstants.rootpage);
     }else{
       errorMessage(message);
     }

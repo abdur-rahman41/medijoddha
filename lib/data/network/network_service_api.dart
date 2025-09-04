@@ -36,6 +36,7 @@ class NetworkServiceApi extends BaseServiceApi{
     }
     return jsonResponse;
   }
+  
   @override
   Future<dynamic>getWithBodyApi(var url,var data) async{
     dynamic jsonResponse;

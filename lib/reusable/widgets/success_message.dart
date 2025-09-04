@@ -24,6 +24,6 @@ void successMessage(String message){
     background: Colors.green,
     icon: Icon(Icons.check,color: Colors.white,size: scaleFactor * 25),
     title: const CustomText(text: 'Success', color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600),
-    description: const CustomText(text: 'Message is Success', color: Colors.white, fontSize: 14, fontWeight: FontWeight.w400),
+    description: CustomText(text: message, color: Colors.white, fontSize: 14, fontWeight: FontWeight.w400),
   ).show(globalNavigatorKey.currentContext!);
 }

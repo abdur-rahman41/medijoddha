@@ -8,6 +8,7 @@ class ProgramViewModel extends ChangeNotifier{
 
   List<ProgramModel> programs = <ProgramModel>[];
   UiStatus uiStatus = UiStatus.initial;
+  UiStatus moreStatus = UiStatus.initial;
   String message = '';
   final _programRepository = ProgramRepository();
 
@@ -31,4 +32,36 @@ class ProgramViewModel extends ChangeNotifier{
     }
     notifyListeners();
   }
+
+  ScrollController scrollController = ScrollController();
+
+  void onMaxScroll(){
+    if(scrollController.position.pixels == scrollController.position.maxScrollExtent){
+      _loadMoreProgram();
+    }
+  }
+
+  Future<void> _loadMoreProgram() async{
+    if(programs.first.pagination!.hasNext! == true){
+      try{
+        moreStatus = UiStatus.loading;
+        notifyListeners();
+        var response = await _programRepository.fetchProgram(programs.first.pagination!.currentPage! + 1);
+        for(var data in response.programs!){
+          programs.first.programs!.add(data);
+        }
+        programs.first.pagination = response.pagination;
+        moreStatus = UiStatus.success;
+      }on Failure catch(error){
+        moreStatus = UiStatus.error;
+        debugPrint('Error on fetch program: $error');
+      }catch(error){
+        moreStatus = UiStatus.error;
+        debugPrint('Error on fetch program: ${error.toString()}');
+      }
+      notifyListeners();
+    }
+  }
+
 }
+

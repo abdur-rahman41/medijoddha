@@ -44,6 +44,7 @@ import 'package:medijoddha/views/rootpage/pages/rootpage.dart';
 import 'package:medijoddha/views/search_topic/pages/search_any_topic.dart';
 import 'package:medijoddha/views/search_topic/pages/search_topic_result.dart';
 import 'package:medijoddha/views/splash_screen/pages/splash_screen.dart';
+import 'package:medijoddha/views/subject/pages/subjects.dart';
 import 'package:medijoddha/views/suggetion_group/pages/suggetion_group.dart';
 import 'package:medijoddha/views/video/pages/app_guideline.dart';
 
@@ -698,6 +699,21 @@ final router = GoRouter(
       name: RouteConstants.teacherEditProfile,
       pageBuilder: (context, state) => CustomTransitionPage(
         child: const TeacherEditProfile(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/subjects',
+      name: RouteConstants.subjects,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const Subjects(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
           return SlideTransition(

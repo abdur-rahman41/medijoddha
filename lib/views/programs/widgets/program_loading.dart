@@ -38,7 +38,7 @@ class ProgramLoading extends StatelessWidget {
                     child: Container(height: height * 0.02, color: Colors.grey.shade200),
                   ),
                   SizedBox(width: width * 0.03),
-                  Container(height: height * 0.02, width: width * 0.1, color: Colors.grey.shade200),
+                  Container(height: height * 0.02, width: width * 0.2, color: Colors.grey.shade200),
                 ],
               ),
               SizedBox(height: height * 0.01),

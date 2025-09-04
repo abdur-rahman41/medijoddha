@@ -24,6 +24,6 @@ void errorMessage(String message){
     background: Colors.red,
     icon: Icon(Icons.error,color: Colors.white,size: scaleFactor * 25),
     title: const CustomText(text: 'Error', color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600),
-    description: const CustomText(text: 'Message is error', color: Colors.white, fontSize: 14, fontWeight: FontWeight.w400),
+    description: CustomText(text: message, color: Colors.white, fontSize: 14, fontWeight: FontWeight.w400),
   ).show(globalNavigatorKey.currentContext!);
 }

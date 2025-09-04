@@ -21,8 +21,10 @@ class _HomepageProgramsState extends State<HomepagePrograms> {
 
   @override
   void initState() {
-    final programViewModel = Provider.of<ProgramViewModel>(context,listen: false);
-    programViewModel.fetchPrograms();
+    WidgetsBinding.instance.addPostFrameCallback((_){
+      final programViewModel = Provider.of<ProgramViewModel>(context,listen: false);
+      programViewModel.fetchPrograms();
+    });
     super.initState();
   }
 
@@ -58,8 +60,9 @@ class _HomepageProgramsState extends State<HomepagePrograms> {
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
                 return ProgramCard(
-                  courseType: programViewModel.programs.first.programs![index].name.toString(),
-                  courseName: programViewModel.programs.first.programs![index].title.toString(),
+                  programId: programViewModel.programs.first.programs![index].id!,
+                  programName: programViewModel.programs.first.programs![index].name.toString(),
+                  programType: programViewModel.programs.first.programs![index].title.toString(),
                   details: programViewModel.programs.first.programs![index].shortDes.toString(),
                 );
               },

@@ -5,7 +5,7 @@ import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/button/primary_button.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
-import 'package:medijoddha/reusable/text_field.dart/custom_text_field.dart';
+import 'package:medijoddha/reusable/text_field.dart/custom_number_text_field.dart';
 import 'package:medijoddha/reusable/text_field.dart/password_text_field.dart';
 import 'package:medijoddha/view_models/auth/student/student_sign_in_view_model.dart';
 import 'package:provider/provider.dart';
@@ -42,7 +42,7 @@ class _SignInBodyState extends State<SignInBody> {
       child: Column(
         children: [
           SizedBox(height: height * 0.05),
-          CustomTextField(controller: studentSignInViewModel!.mobileNumber, hintText: 'Mobile Number', title: 'Mobile Number'),
+          CustomNumberTextField(controller: studentSignInViewModel!.mobileNumber, hintText: 'Mobile Number', title: 'Mobile Number'),
           SizedBox(height: height * 0.02),
           PasswordTextField(controller: studentSignInViewModel!.password, hintText: 'Password', title: 'Password'),
           SizedBox(height: height * 0.02),
