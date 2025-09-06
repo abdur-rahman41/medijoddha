@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
-import 'package:medijoddha/resources/images/app_images.dart';
+import 'package:medijoddha/resources/data/free_section_data.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/views/course/widgets/course_details/section_card.dart';
@@ -46,17 +46,17 @@ class FreeSection extends StatelessWidget {
             SizedBox(height: height * 0.02),
             ListView.builder(
               shrinkWrap: true,
-              itemCount: 5,
+              itemCount: FreeSectionData.freeSection.length,
               padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
                 return GestureDetector(
                   onTap: (){
-                    GoRouter.of(context).pushNamed(RouteConstants.chapter);
+                    FreeSectionData.freeSectionNavigation(index);
                   },
                   child: SectionCard(
-                    imageUrl: AppImages.mcqOmr, 
-                    title: 'Chapter Wise MCQ'
+                    imageUrl: FreeSectionData.freeSection.values.elementAt(index), 
+                    title: FreeSectionData.freeSection.keys.elementAt(index),
                   ),
                 );
               },

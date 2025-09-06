@@ -55,10 +55,10 @@ class CourseViewModel extends ChangeNotifier{
         moreStatus = UiStatus.success;
       }on Failure catch(error){
         moreStatus = UiStatus.error;
-        debugPrint('Error on fetch program: $error');
+        debugPrint('Error on fetch course: $error');
       }catch(error){
         moreStatus = UiStatus.error;
-        debugPrint('Error on fetch program: ${error.toString()}');
+        debugPrint('Error on fetch course: ${error.toString()}');
       }
       notifyListeners();
     }

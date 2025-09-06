@@ -41,7 +41,6 @@ class _CoursesState extends State<Courses> {
   
   @override
   Widget build(BuildContext context) {
-    double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     final courseViewModel = Provider.of<CourseViewModel>(context,listen: false);
     return Scaffold(
@@ -51,11 +50,11 @@ class _CoursesState extends State<Courses> {
           Expanded(
             child: Consumer<CourseViewModel>(
               builder: (context, courseViewModel, child) {
-                return courseViewModel.uiStatus == UiStatus.success && courseViewModel.courses.first.courses!.isNotEmpty ?
+                return courseViewModel.uiStatus == UiStatus.success && courseViewModel.courses.isNotEmpty && courseViewModel.courses.first.courses!.isNotEmpty ?
                 ListView.builder(
                   shrinkWrap: true,
                   itemCount: courseViewModel.courses.first.courses!.length,
-                  padding: EdgeInsets.only(top: height * 0.02),
+                  padding: EdgeInsets.zero,
                   itemBuilder: (context, index) {
                     return CourseCard(
                       index: index, 

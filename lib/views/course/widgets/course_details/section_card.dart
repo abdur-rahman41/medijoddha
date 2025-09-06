@@ -29,7 +29,11 @@ class SectionCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Image.asset(imageUrl,width: width * 0.07),
+          Container(
+            width: width * 0.07,
+            color: Colors.transparent,
+            child: Image.asset(imageUrl,width: width * 0.07),
+          ),
           SizedBox(width: width * 0.05),
           Expanded(
             child: CustomText(text: title, color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w500),

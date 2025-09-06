@@ -41,7 +41,6 @@ class _SubjectsState extends State<Subjects> {
 
   @override
   Widget build(BuildContext context) {
-    double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     final subjectViewModel = Provider.of<SubjectViewModel>(context,listen: false);
     return Scaffold(
@@ -51,18 +50,19 @@ class _SubjectsState extends State<Subjects> {
           Expanded(
             child: Consumer<SubjectViewModel>(
               builder: (context, subjectViewModel, child) {
-                return subjectViewModel.uiStatus == UiStatus.success && subjectViewModel.subjects.first.subjects!.isNotEmpty ?
+                return subjectViewModel.uiStatus == UiStatus.success && subjectViewModel.subjects.isNotEmpty && subjectViewModel.subjects.first.subjects!.isNotEmpty ?
                 ListView.builder(
                   shrinkWrap: true,
                   itemCount: subjectViewModel.subjects.first.subjects!.length,
-                  padding: EdgeInsets.only(top: height * 0.02),
+                  padding: EdgeInsets.zero,
                   itemBuilder: (context, index) {
                     return SubjectCard(
                       index: index, 
                       subjectId: subjectViewModel.subjects.first.subjects![index].id!,
-                      subjectImage: subjectViewModel.subjects.first.subjects![index].image.toString(), 
-                      subjectName: subjectViewModel.subjects.first.subjects![index].name.toString(), 
-                      details: subjectViewModel.subjects.first.subjects![index].shortDes.toString(),
+                      subjectImage: subjectViewModel.subjects.first.subjects![index].subjectImage.toString(), 
+                      subjectName: subjectViewModel.subjects.first.subjects![index].subjectName.toString(), 
+                      subjectTitle: subjectViewModel.subjects.first.subjects![index].subjectTitle.toString(),
+                      details: subjectViewModel.subjects.first.subjects![index].subjectShortDes.toString(),
                     );
                   },
                 ) : subjectViewModel.uiStatus == UiStatus.loading ?
@@ -70,7 +70,7 @@ class _SubjectsState extends State<Subjects> {
                 Center(
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-                    child: const CustomText(text: 'No Course Found In This Program', color: Colors.red, fontSize: 16, fontWeight: FontWeight.w600),
+                    child: const CustomText(text: 'No subject Found In This Course', color: Colors.red, fontSize: 16, fontWeight: FontWeight.w600),
                   ),
                 );
               },

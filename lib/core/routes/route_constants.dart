@@ -46,5 +46,6 @@ class RouteConstants {
   static String teacherProfile = 'teacherProfile';
   static String teacherEditProfile = 'teacherEditProfile';
   static String subjects = 'subjects';
+  static String topics = 'topics';
 
 } 

@@ -49,7 +49,7 @@ class _AllProgramBodyState extends State<AllProgramBody> {
           Expanded(
             child: Consumer<ProgramViewModel>(
               builder: (context, programViewModel, child) {
-                return programViewModel.uiStatus == UiStatus.success && programViewModel.programs.first.programs!.isNotEmpty?
+                return programViewModel.uiStatus == UiStatus.success && programViewModel.programs.isNotEmpty && programViewModel.programs.first.programs!.isNotEmpty?
                 ListView.builder(
                   shrinkWrap: true,
                   controller: programViewModel.scrollController,

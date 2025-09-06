@@ -4,19 +4,26 @@ import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
+import 'package:medijoddha/view_models/topics/topics_view_model.dart';
+import 'package:provider/provider.dart';
 
 class ChapterCard extends StatelessWidget {
+  final int chapterId;
   final String title;
-  const ChapterCard({super.key, required this.title});
+  final String description;
+  const ChapterCard({super.key, required this.chapterId, required this.title, required this.description});
 
   @override
   Widget build(BuildContext context) {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
+    final topicsViewModel = Provider.of<TopicsViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
-        GoRouter.of(context).pushNamed(RouteConstants.examSet);
+        topicsViewModel.chapterId = chapterId;
+        topicsViewModel.chapterName = title;
+        GoRouter.of(context).pushNamed(RouteConstants.topics);
       },
       child: Container(
         margin: EdgeInsets.symmetric(vertical: height * 0.01,horizontal: width * 0.05),
@@ -33,9 +40,16 @@ class ChapterCard extends StatelessWidget {
           ]
         ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
-              child: CustomText(text: title, color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w500),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomText(text: title, color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
+                  CustomText(text: description, color: AppColor.textColor, fontSize: 12, fontWeight: FontWeight.w400),
+                ],
+              ),
             ),
             SizedBox(width: width * 0.05),
             Icon(Icons.arrow_forward_ios_rounded,size: scaleFactor * 20,color: AppColor.boxText),

@@ -47,4 +47,9 @@ class AppImages {
   static String medicalOne = '$baseUrl/medical_one.png';
   static String medicalTwo = '$baseUrl/medical_two.png';
   static String medicalThree = '$baseUrl/medical_three.png';
+  static String board = '$baseUrl/board.png';
+  static String board2 = '$baseUrl/board2.png';
+  static String chapter2 = '$baseUrl/chapter2.png';
+  static String school = '$baseUrl/school.png';
+  static String modelTest = '$baseUrl/model_test.png';
 }

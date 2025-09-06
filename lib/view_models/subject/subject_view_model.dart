@@ -34,35 +34,35 @@ class SubjectViewModel extends ChangeNotifier{
     notifyListeners();
   }
 
-  ScrollController scrollController = ScrollController();
+  // ScrollController scrollController = ScrollController();
 
-  void onMaxScroll(){
-    if(scrollController.position.pixels == scrollController.position.maxScrollExtent){
-      _loadMoreSubjects();
-    }
-  }
+  // void onMaxScroll(){
+  //   if(scrollController.position.pixels == scrollController.position.maxScrollExtent){
+  //     _loadMoreSubjects();
+  //   }
+  // }
 
-  Future<void> _loadMoreSubjects() async{
-    if(subjects.first.pagination!.hasNext! == true){
-      try{
-        moreStatus = UiStatus.loading;
-        notifyListeners();
-        var response = await _subjectRepository.fetchSubjects(subjects.first.pagination!.currentPage! + 1);
-        for(var data in response.subjects!){
-          subjects.first.subjects!.add(data);
-        }
-        subjects.first.pagination = response.pagination;
-        moreStatus = UiStatus.success;
-      }on Failure catch(error){
-        moreStatus = UiStatus.error;
-        debugPrint('Error on fetch subjects: $error');
-      }catch(error){
-        moreStatus = UiStatus.error;
-        debugPrint('Error on fetch subjects: ${error.toString()}');
-      }
-      notifyListeners();
-    }
-  }
+  // Future<void> _loadMoreSubjects() async{
+  //   if(subjects.first.pagination!.hasNext! == true){
+  //     try{
+  //       moreStatus = UiStatus.loading;
+  //       notifyListeners();
+  //       var response = await _subjectRepository.fetchSubjects(subjects.first.pagination!.currentPage! + 1);
+  //       for(var data in response.subjects!){
+  //         subjects.first.subjects!.add(data);
+  //       }
+  //       subjects.first.pagination = response.pagination;
+  //       moreStatus = UiStatus.success;
+  //     }on Failure catch(error){
+  //       moreStatus = UiStatus.error;
+  //       debugPrint('Error on fetch subjects: $error');
+  //     }catch(error){
+  //       moreStatus = UiStatus.error;
+  //       debugPrint('Error on fetch subjects: ${error.toString()}');
+  //     }
+  //     notifyListeners();
+  //   }
+  // }
 
   void clear(){
     uiStatus = UiStatus.initial;

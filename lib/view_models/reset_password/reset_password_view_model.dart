@@ -33,7 +33,7 @@ class ResetPasswordViewModel extends ChangeNotifier{
     try{
       uiStatus = UiStatus.loading;
       notifyListeners();
-      var response = await _resetPasswordRepository.resetPassword(data);
+      await _resetPasswordRepository.resetPassword(data);
       uiStatus = UiStatus.success;
     }on Failure catch(error){
       uiStatus = UiStatus.error;

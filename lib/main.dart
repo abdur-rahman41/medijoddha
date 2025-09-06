@@ -3,9 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:medijoddha/core/routes/routes.dart';
 import 'package:medijoddha/view_models/auth/student/student_sign_in_view_model.dart';
 import 'package:medijoddha/view_models/auth/student/student_sign_up_view_model.dart';
+import 'package:medijoddha/view_models/chapter/chapter_view_model.dart';
 import 'package:medijoddha/view_models/courses/course_view_model.dart';
 import 'package:medijoddha/view_models/program/program_view_model.dart';
 import 'package:medijoddha/view_models/subject/subject_view_model.dart';
+import 'package:medijoddha/view_models/topics/topics_view_model.dart';
 import 'package:provider/provider.dart';
 
 void main() async{
@@ -34,6 +36,8 @@ class Medijoddha extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => ProgramViewModel()),
         ChangeNotifierProvider(create: (context) => CourseViewModel()),
         ChangeNotifierProvider(create: (context) => SubjectViewModel()),
+        ChangeNotifierProvider(create: (context) => ChapterViewModel()),
+        ChangeNotifierProvider(create: (context) => TopicsViewModel()),
       ],
       child: MaterialApp.router(
         theme: ThemeData(

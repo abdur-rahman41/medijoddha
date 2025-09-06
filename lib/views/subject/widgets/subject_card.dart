@@ -4,22 +4,28 @@ import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
+import 'package:medijoddha/view_models/chapter/chapter_view_model.dart';
+import 'package:provider/provider.dart';
 
 class SubjectCard extends StatelessWidget {
   final int index;
   final int subjectId;
   final String subjectImage;
   final String subjectName;
+  final String subjectTitle;
   final String details;
-  const SubjectCard({super.key, required this.index, required this.subjectId, required this.subjectImage, required this.subjectName, required this.details});
+  const SubjectCard({super.key, required this.index, required this.subjectId, required this.subjectImage, required this.subjectName, required this.subjectTitle, required this.details});
 
   @override
   Widget build(BuildContext context) {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
+    final chapterViewModel = Provider.of<ChapterViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
+        chapterViewModel.subjectId = subjectId;
+        chapterViewModel.subjectName = subjectName;
         GoRouter.of(context).pushNamed(RouteConstants.courseDetails);
       },
       child: Container(
@@ -44,6 +50,8 @@ class SubjectCard extends StatelessWidget {
                 children: [
                   CustomText(text: subjectName, color: (index%2==0) ? const Color.fromRGBO(99, 138, 22, 1) : const Color.fromRGBO(3, 104, 140, 1), fontSize: 16, fontWeight: FontWeight.w600),
                   SizedBox(height: height * 0.005),
+                  CustomText(text: subjectTitle, color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w700),
+                  SizedBox(height: height * 0.005),
                   CustomText(text: details, color: AppColor.boxText, fontSize: 13, fontWeight: FontWeight.w400,maxLine: 3,textOverflow: TextOverflow.ellipsis),
                 ],
               )
@@ -52,7 +60,7 @@ class SubjectCard extends StatelessWidget {
             Container(
               width: width * 0.15,
               color: Colors.transparent,
-              child: Image.network(subjectImage,width: width * 0.15),
+              child: Image.network(subjectImage,width: width * 0.16),
             ),
           ],
         )

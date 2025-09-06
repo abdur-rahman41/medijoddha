@@ -1,28 +1,24 @@
 class SubjectModel {
+  String? courseId;
   List<Subjects>? subjects;
-  Pagination? pagination;
 
-  SubjectModel({this.subjects, this.pagination});
+  SubjectModel({this.courseId, this.subjects});
 
   SubjectModel.fromJson(Map<String, dynamic> json) {
+    courseId = json['course_id'];
     if (json['subjects'] != null) {
       subjects = <Subjects>[];
       json['subjects'].forEach((v) {
         subjects!.add(Subjects.fromJson(v));
       });
     }
-    pagination = json['pagination'] != null
-        ? Pagination.fromJson(json['pagination'])
-        : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
+    data['course_id'] = courseId;
     if (subjects != null) {
       data['subjects'] = subjects!.map((v) => v.toJson()).toList();
-    }
-    if (pagination != null) {
-      data['pagination'] = pagination!.toJson();
     }
     return data;
   }
@@ -30,82 +26,45 @@ class SubjectModel {
 
 class Subjects {
   int? id;
-  String? name;
-  String? title;
-  String? shortDes;
-  bool? isDraft;
-  bool? isPublished;
-  String? image;
-  String? createdAt;
-  String? updatedAt;
+  int? subjectId;
+  String? subjectName;
+  String? subjectTitle;
+  String? subjectShortDes;
+  int? subjectIsDraft;
+  int? subjectIsPublished;
+  String? subjectImage;
 
   Subjects(
       {this.id,
-      this.name,
-      this.title,
-      this.shortDes,
-      this.isDraft,
-      this.isPublished,
-      this.image,
-      this.createdAt,
-      this.updatedAt});
+      this.subjectId,
+      this.subjectName,
+      this.subjectTitle,
+      this.subjectShortDes,
+      this.subjectIsDraft,
+      this.subjectIsPublished,
+      this.subjectImage});
 
   Subjects.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    name = json['name'];
-    title = json['title'];
-    shortDes = json['short_des'];
-    isDraft = json['is_draft'];
-    isPublished = json['is_published'];
-    image = json['image'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
+    subjectId = json['subject_id'];
+    subjectName = json['subject_name'];
+    subjectTitle = json['subject_title'];
+    subjectShortDes = json['subject_short_des'];
+    subjectIsDraft = json['subject_is_draft'];
+    subjectIsPublished = json['subject_is_published'];
+    subjectImage = json['subject_image'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
-    data['name'] = name;
-    data['title'] = title;
-    data['short_des'] = shortDes;
-    data['is_draft'] = isDraft;
-    data['is_published'] = isPublished;
-    data['image'] = image;
-    data['created_at'] = createdAt;
-    data['updated_at'] = updatedAt;
-    return data;
-  }
-}
-
-class Pagination {
-  int? currentPage;
-  int? totalPages;
-  int? totalItems;
-  bool? hasNext;
-  bool? hasPrev;
-
-  Pagination(
-      {this.currentPage,
-      this.totalPages,
-      this.totalItems,
-      this.hasNext,
-      this.hasPrev});
-
-  Pagination.fromJson(Map<String, dynamic> json) {
-    currentPage = json['currentPage'];
-    totalPages = json['totalPages'];
-    totalItems = json['totalItems'];
-    hasNext = json['hasNext'];
-    hasPrev = json['hasPrev'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['currentPage'] = currentPage;
-    data['totalPages'] = totalPages;
-    data['totalItems'] = totalItems;
-    data['hasNext'] = hasNext;
-    data['hasPrev'] = hasPrev;
+    data['subject_id'] = subjectId;
+    data['subject_name'] = subjectName;
+    data['subject_title'] = subjectTitle;
+    data['subject_short_des'] = subjectShortDes;
+    data['subject_is_draft'] = subjectIsDraft;
+    data['subject_is_published'] = subjectIsPublished;
+    data['subject_image'] = subjectImage;
     return data;
   }
 }

@@ -5,7 +5,11 @@ class ApiEndpoints {
   static String signIn = '$baseUrl/auth/login';
   static String allProgram = '$baseUrl/programs?page=';
   static String allCourse = '$baseUrl/courses?page=';
-  static String allSubject = '$baseUrl/course-subject?course_id=';
+  static String allSubject = '$baseUrl/course-subject/course/';
   static String resetPassword = '$baseUrl/auth/reset';
+  static String sendOtp = '$baseUrl/auth/forgot/otp';
+  static String verifyOtp = '$baseUrl/auth/forgot/verify';
+  static String chapters = '$baseUrl/chapters?page=';
+  static String topics = '$baseUrl/topics?page=';
 
 } 
