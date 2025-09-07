@@ -17,6 +17,10 @@ class FreeSectionData {
   static void freeSectionNavigation(int index){
     if(index==0){
       GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.chapter);
+    }else if(index==1){
+
+    }else if(index==2){
+      GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.boards);
     }
   }
 

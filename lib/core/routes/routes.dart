@@ -6,6 +6,7 @@ import 'package:medijoddha/views/auth/pages/registration_success.dart';
 import 'package:medijoddha/views/auth/pages/sign_in.dart';
 import 'package:medijoddha/views/auth/pages/sign_in_role.dart';
 import 'package:medijoddha/views/auth/pages/sign_up.dart';
+import 'package:medijoddha/views/board/pages/boards.dart';
 import 'package:medijoddha/views/central_question_archieve/pages/central_question_archieve.dart';
 import 'package:medijoddha/views/central_result/pages/central_result.dart';
 import 'package:medijoddha/views/exam_maker/pages/exam_maker.dart';
@@ -40,6 +41,9 @@ import 'package:medijoddha/views/question_and_answer/pages/ask_question.dart';
 import 'package:medijoddha/views/question_and_answer/pages/doubt_clear.dart';
 import 'package:medijoddha/views/question_and_answer/pages/question_details.dart';
 import 'package:medijoddha/views/question_and_answer/pages/topic_wise_question.dart';
+import 'package:medijoddha/views/reset_password/pages/reset_password.dart';
+import 'package:medijoddha/views/reset_password/pages/send_otp.dart';
+import 'package:medijoddha/views/reset_password/pages/verify_otp.dart';
 import 'package:medijoddha/views/rootpage/pages/rootpage.dart';
 import 'package:medijoddha/views/search_topic/pages/search_any_topic.dart';
 import 'package:medijoddha/views/search_topic/pages/search_topic_result.dart';
@@ -730,6 +734,65 @@ final router = GoRouter(
       name: RouteConstants.topics,
       pageBuilder: (context, state) => CustomTransitionPage(
         child: const Topics(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/sendOtp',
+      name: RouteConstants.sendOtp,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const SendOtp(), 
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/verifyOtp',
+      name: RouteConstants.verifyOtp,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const VerifyOtp(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/resetPassword',
+      name: RouteConstants.resetPassword,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const ResetPassword(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/boards',
+      name: RouteConstants.boards,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const Boards(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
           return SlideTransition(

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
-import 'package:medijoddha/reusable/button/secondary_button.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/courses/course_view_model.dart';
 import 'package:provider/provider.dart';
@@ -50,12 +50,24 @@ class ProgramCard extends StatelessWidget {
                   child: CustomText(text: programName, color: AppColor.primaryColor, fontSize: 16, fontWeight: FontWeight.w600)
                 ),
                 SizedBox(width: width * 0.03),
-                SecondaryButton(
-                  onPressed: (){
-                
-                   }, 
-                   title: 'View Details',
+                Container(
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.symmetric(vertical: height * 0.01,horizontal: width * 0.05),
+                  decoration: BoxDecoration(
+                    color: AppColor.primaryColor,
+                    borderRadius: BorderRadius.circular(scaleFactor * 8),
+                  ),
+                  child: Text(
+                    'View Details',
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.poppins(
+                      fontSize: scaleFactor * 12,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                  ),
                 ),
+                
               ],
             ),
             SizedBox(height: height * 0.01),

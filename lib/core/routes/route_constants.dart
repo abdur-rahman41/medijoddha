@@ -47,5 +47,9 @@ class RouteConstants {
   static String teacherEditProfile = 'teacherEditProfile';
   static String subjects = 'subjects';
   static String topics = 'topics';
+  static String sendOtp = 'sendOtp';
+  static String verifyOtp = 'verifyOtp';
+  static String resetPassword = 'resetPassword';
+  static String boards = 'boards';
 
 } 

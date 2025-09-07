@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/data/error/failure.dart';
 import 'package:medijoddha/data/status/ui_status.dart';
 import 'package:medijoddha/model/reset_password/send_otp_model.dart';
@@ -13,16 +15,21 @@ class SendOtpViewModel extends ChangeNotifier{
   final _sendOtpRepository = SendOtpRepository();
   final mobileNumber = TextEditingController();
 
-  Future<void> sendOtpRepository(BuildContext context) async{
-    final navigator = Navigator.of(context);
-    mainLoading(context);
-    SendOtpModel sendOtpModel = SendOtpModel(mobileNumber: mobileNumber.text);
-    await _sendOtp(sendOtpModel.toJson());
-    navigator.pop();
-    if(uiStatus == UiStatus.success){
-
+  Future<void> sendOtpOnPressed(BuildContext context) async{
+    if(mobileNumber.text.isNotEmpty){
+      final navigator = Navigator.of(context);
+      final goRouter = GoRouter.of(context);
+      mainLoading(context);
+      SendOtpModel sendOtpModel = SendOtpModel(mobileNumber: mobileNumber.text);
+      await _sendOtp(sendOtpModel.toJson());
+      navigator.pop();
+      if(uiStatus == UiStatus.success){
+        goRouter.pushNamed(RouteConstants.verifyOtp);
+      }else{
+        errorMessage(message);
+      }
     }else{
-      errorMessage(message);
+      errorMessage('Please enter you mobile number');
     }
   }
 
@@ -43,4 +50,11 @@ class SendOtpViewModel extends ChangeNotifier{
       debugPrint('Error on send otp: $message');
     }
   }
+
+  void clear(){
+    uiStatus = UiStatus.initial;
+    message = '';
+    mobileNumber.text = '';
+  }
+
 }

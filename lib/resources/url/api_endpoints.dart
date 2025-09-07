@@ -11,5 +11,7 @@ class ApiEndpoints {
   static String verifyOtp = '$baseUrl/auth/forgot/verify';
   static String chapters = '$baseUrl/chapters?page=';
   static String topics = '$baseUrl/topics?page=';
+  static String board = '$baseUrl/boards';
+  static String schoolCollegeUrl = '$baseUrl/school-colleges';
 
 } 

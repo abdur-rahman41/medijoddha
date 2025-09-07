@@ -1,0 +1,5 @@
+class OtpData{
+
+  String otpCode = '';
+  
+}

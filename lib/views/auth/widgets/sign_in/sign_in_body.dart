@@ -48,7 +48,12 @@ class _SignInBodyState extends State<SignInBody> {
           SizedBox(height: height * 0.02),
           Align(
             alignment: Alignment.centerRight,
-            child: CustomText(text: 'Forgot Password?', color: AppColor.primaryColor, fontSize: 16, fontWeight: FontWeight.w700),
+            child: GestureDetector(
+              onTap: (){
+                GoRouter.of(context).pushNamed(RouteConstants.sendOtp);
+              },
+              child: CustomText(text: 'Forgot Password?', color: AppColor.primaryColor, fontSize: 16, fontWeight: FontWeight.w700),
+            ),
           ),
           SizedBox(height: height * 0.1),
           PrimaryButton(
