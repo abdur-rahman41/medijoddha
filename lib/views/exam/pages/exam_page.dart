@@ -2,11 +2,33 @@ import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/button/primary_button.dart';
 import 'package:medijoddha/reusable/widgets/custom_top.dart';
+import 'package:medijoddha/view_models/exam/question_view_model.dart';
 import 'package:medijoddha/views/exam/widgets/exam/exam_body.dart';
 import 'package:medijoddha/views/exam/widgets/exam/exam_report.dart';
+import 'package:provider/provider.dart';
 
-class ExamPage extends StatelessWidget {
+class ExamPage extends StatefulWidget {
   const ExamPage({super.key});
+
+  @override
+  State<ExamPage> createState() => _ExamPageState();
+}
+
+class _ExamPageState extends State<ExamPage> {
+
+  QuestionViewModel? questionViewModel;
+
+  @override
+  void didChangeDependencies() {
+    questionViewModel = Provider.of<QuestionViewModel>(context,listen: false);
+    super.didChangeDependencies();
+  }
+
+  @override
+  void dispose() {
+    questionViewModel!.clear();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

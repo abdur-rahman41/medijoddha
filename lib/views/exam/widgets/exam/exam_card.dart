@@ -2,25 +2,62 @@ import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
+import 'package:medijoddha/view_models/exam/question_view_model.dart';
 import 'package:medijoddha/views/exam/widgets/exam/options.dart';
+import 'package:provider/provider.dart';
 
 class ExamCard extends StatelessWidget {
-  const ExamCard({super.key});
+  final int index;
+  const ExamCard({super.key, required this.index});
 
   @override
   Widget build(BuildContext context) {
     double height = Screen.screenHeight(context);
+    double width = Screen.screenWidth(context);
+    double scaleFactor = width/Screen.designWidth;
+    final questionViewModel = Provider.of<QuestionViewModel>(context,listen: false);
+    var question = questionViewModel.questions.first.data![index];
     return Container(
-      color: Colors.transparent,
+      width: width,
+      margin: EdgeInsets.symmetric(vertical: height * 0.05,horizontal: width * 0.05),
+      padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.02),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(scaleFactor * 5),
+        boxShadow: const[
+          BoxShadow(
+            color: Color.fromRGBO(0, 0, 0, 0.25),
+            blurRadius: 5,
+            spreadRadius: 0,
+          ),
+        ]
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CustomText(text: 'Who is the father of Zoology?', color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
+          Row(
+            children: [
+              Expanded(
+                child: CustomText(text: 'Question: ${index+1}/${questionViewModel.questions.first.data!.length}', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w500),
+              ),
+              SizedBox(width: width * 0.05),
+              const CustomText(text: 'More', color: Color.fromRGBO(187, 22, 22, 1), fontSize: 12, fontWeight: FontWeight.w600)
+            ],
+          ),
           SizedBox(height: height * 0.02),
-          const Options(text: 'Sacratis', isSelected: false),
-          const Options(text: 'Aristotle', isSelected: true),
-          const Options(text: 'Pluto', isSelected: false),
-          const Options(text: 'alexender', isSelected: false),
+          CustomText(text: question.questionText.toString(), color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
+          SizedBox(height: height * 0.02),
+          (question.questionImage != null)?
+          Column(
+            children: [
+              Image.network(question.questionImage,width: width),
+              SizedBox(height: height * 0.02),
+            ],
+          ): const SizedBox(),
+          Options(questionId: question.questionId!, text: question.option1),
+          Options(questionId: question.questionId!, text: question.option2),
+          Options(questionId: question.questionId!, text: question.option3),
+          Options(questionId: question.questionId!, text: question.option4),
         ],
       ),
     );

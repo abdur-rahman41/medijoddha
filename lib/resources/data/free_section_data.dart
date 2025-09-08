@@ -11,6 +11,7 @@ class FreeSectionData {
     'Board Wise Board Questions' : AppImages.board2,
     'Chapter Wise Test Paper Questions' : AppImages.chapter2,
     'School Wise Test Paper Questions' : AppImages.school,
+    'University Wise Test Paper Questions' : AppImages.school,
     'Model Test' : AppImages.modelTest,
   };
 
@@ -21,6 +22,12 @@ class FreeSectionData {
 
     }else if(index==2){
       GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.boards);
+    }else if(index==3){
+      GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.boards);
+    }else if(index==4){
+      GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.schoolAndCollege);
+    }else if(index==5){
+      GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.university);
     }
   }
 

@@ -45,12 +45,14 @@ import 'package:medijoddha/views/reset_password/pages/reset_password.dart';
 import 'package:medijoddha/views/reset_password/pages/send_otp.dart';
 import 'package:medijoddha/views/reset_password/pages/verify_otp.dart';
 import 'package:medijoddha/views/rootpage/pages/rootpage.dart';
+import 'package:medijoddha/views/school_college/pages/school_and_college.dart';
 import 'package:medijoddha/views/search_topic/pages/search_any_topic.dart';
 import 'package:medijoddha/views/search_topic/pages/search_topic_result.dart';
 import 'package:medijoddha/views/splash_screen/pages/splash_screen.dart';
 import 'package:medijoddha/views/subject/pages/subjects.dart';
 import 'package:medijoddha/views/suggetion_group/pages/suggetion_group.dart';
 import 'package:medijoddha/views/topic/pages/topics.dart';
+import 'package:medijoddha/views/university/pages/university.dart';
 import 'package:medijoddha/views/video/pages/app_guideline.dart';
 
 final router = GoRouter(
@@ -793,6 +795,36 @@ final router = GoRouter(
       name: RouteConstants.boards,
       pageBuilder: (context, state) => CustomTransitionPage(
         child: const Boards(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/schoolAndCollege',
+      name: RouteConstants.schoolAndCollege,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const SchoolAndCollege(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/university',
+      name: RouteConstants.university,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const University(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
           return SlideTransition(

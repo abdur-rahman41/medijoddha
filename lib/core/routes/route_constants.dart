@@ -51,5 +51,7 @@ class RouteConstants {
   static String verifyOtp = 'verifyOtp';
   static String resetPassword = 'resetPassword';
   static String boards = 'boards';
+  static String schoolAndCollege = 'schoolAndCollege';
+  static String university = 'university';
 
 } 

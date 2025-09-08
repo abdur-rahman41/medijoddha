@@ -29,4 +29,10 @@ class SchoolCollegeViewModel extends ChangeNotifier{
     }
     notifyListeners();
   }
+
+  void clear(){
+    uiStatus = UiStatus.initial;
+    message = '';
+    schoolAndColleges.clear();
+  }
 }
