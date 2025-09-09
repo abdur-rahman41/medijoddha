@@ -12,7 +12,7 @@ class RouteConstants {
   static String chapter = 'chapter';
   static String examSet = 'examSet';
   static String examMode = 'examMode';
-  static String examPage = 'examPage';
+  static String boardExamPage = 'boardExamPage';
   static String examSuccessful = 'examSuccessful';
   static String buyPremiumProgram = 'buyPremiumProgram';
   static String buyPremiumProgramTwo = 'buyPremiumProgramTwo';
@@ -53,5 +53,7 @@ class RouteConstants {
   static String boards = 'boards';
   static String schoolAndCollege = 'schoolAndCollege';
   static String university = 'university';
+  static String schoolCollegeExam = 'schoolCollegeExam';
+  static String universityExam = 'universityExam';
 
 } 

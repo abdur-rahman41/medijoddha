@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
-import 'package:medijoddha/resources/url/api_endpoints.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
-import 'package:medijoddha/view_models/exam/question_view_model.dart';
+import 'package:medijoddha/view_models/school_college_question/school_college_question_view_model.dart';
 import 'package:provider/provider.dart';
 
 class SchoolCollegeCard extends StatelessWidget {
@@ -18,10 +15,10 @@ class SchoolCollegeCard extends StatelessWidget {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
-    final questionViewModel = Provider.of<QuestionViewModel>(context,listen: false);
+    final schoolCollegeQuestionViewModel = Provider.of<SchoolCollegeQuestionViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
-        questionViewModel.fetchQuestionsOnPressed(context, '${ApiEndpoints.schoolCollegeQuestion}$schoolCollegeId');
+        schoolCollegeQuestionViewModel.fetchQuestionOnPressed(context, schoolCollegeId);
       },
       child: Container(
         margin: EdgeInsets.symmetric(vertical: height * 0.01,horizontal: width * 0.05),

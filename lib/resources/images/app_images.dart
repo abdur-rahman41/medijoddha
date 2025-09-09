@@ -52,4 +52,6 @@ class AppImages {
   static String chapter2 = '$baseUrl/chapter2.png';
   static String school = '$baseUrl/school.png';
   static String modelTest = '$baseUrl/model_test.png';
+  static String universityIcon = '$baseUrl/university_icon.png';
+  
 }

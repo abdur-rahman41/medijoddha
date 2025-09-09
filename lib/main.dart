@@ -6,15 +6,17 @@ import 'package:medijoddha/view_models/auth/student/student_sign_up_view_model.d
 import 'package:medijoddha/view_models/board/board_view_model.dart';
 import 'package:medijoddha/view_models/chapter/chapter_view_model.dart';
 import 'package:medijoddha/view_models/courses/course_view_model.dart';
-import 'package:medijoddha/view_models/exam/question_view_model.dart';
+import 'package:medijoddha/view_models/board_question/board_question_view_model.dart';
 import 'package:medijoddha/view_models/program/program_view_model.dart';
 import 'package:medijoddha/view_models/reset_password/reset_password_view_model.dart';
 import 'package:medijoddha/view_models/reset_password/send_otp_view_model.dart';
 import 'package:medijoddha/view_models/reset_password/verify_otp_view_model.dart';
 import 'package:medijoddha/view_models/school_college/school_college_view_model.dart';
+import 'package:medijoddha/view_models/school_college_question/school_college_question_view_model.dart';
 import 'package:medijoddha/view_models/subject/subject_view_model.dart';
 import 'package:medijoddha/view_models/topics/topics_view_model.dart';
 import 'package:medijoddha/view_models/university/university_view_model.dart';
+import 'package:medijoddha/view_models/university_question/university_question_view_model.dart';
 import 'package:provider/provider.dart';
 
 void main() async{
@@ -51,7 +53,9 @@ class Medijoddha extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => BoardViewModel()),
         ChangeNotifierProvider(create: (context) => SchoolCollegeViewModel()),
         ChangeNotifierProvider(create: (context) => UniversityViewModel()),
-        ChangeNotifierProvider(create: (context) => QuestionViewModel()),
+        ChangeNotifierProvider(create: (context) => BoardQuestionViewModel()),
+        ChangeNotifierProvider(create: (context) => SchoolCollegeQuestionViewModel()),
+        ChangeNotifierProvider(create: (context) => UniversityQuestionViewModel()),
       ],
       child: MaterialApp.router(
         theme: ThemeData(

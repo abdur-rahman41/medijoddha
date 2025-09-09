@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
+import 'package:medijoddha/view_models/university_question/university_question_view_model.dart';
+import 'package:provider/provider.dart';
 
 class UniversityCard extends StatelessWidget {
   final int universityId;
@@ -15,9 +15,10 @@ class UniversityCard extends StatelessWidget {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
+    final universityQuestionViewModel = Provider.of<UniversityQuestionViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
-        GoRouter.of(context).pushNamed(RouteConstants.topics);
+        universityQuestionViewModel.fetchUniversityOnPressed(context, universityId);
       },
       child: Container(
         margin: EdgeInsets.symmetric(vertical: height * 0.01,horizontal: width * 0.05),

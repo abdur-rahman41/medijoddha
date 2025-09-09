@@ -32,10 +32,10 @@ import 'package:medijoddha/views/buy_premium_program/pages/buy_premium_program_t
 import 'package:medijoddha/views/chapter/pages/chapter.dart';
 import 'package:medijoddha/views/course/pages/course_details.dart';
 import 'package:medijoddha/views/course/pages/courses.dart';
-import 'package:medijoddha/views/exam/pages/exam_mode.dart';
-import 'package:medijoddha/views/exam/pages/exam_page.dart';
-import 'package:medijoddha/views/exam/pages/exam_set.dart';
-import 'package:medijoddha/views/exam/pages/exam_successful.dart';
+import 'package:medijoddha/views/board_question/pages/exam_mode.dart';
+import 'package:medijoddha/views/board_question/pages/board_exam_page.dart';
+import 'package:medijoddha/views/board_question/pages/exam_set.dart';
+import 'package:medijoddha/reusable/question/exam_successful.dart';
 import 'package:medijoddha/views/buy_premium_program/pages/premium_program_buy_successful.dart';
 import 'package:medijoddha/views/question_and_answer/pages/ask_question.dart';
 import 'package:medijoddha/views/question_and_answer/pages/doubt_clear.dart';
@@ -46,6 +46,7 @@ import 'package:medijoddha/views/reset_password/pages/send_otp.dart';
 import 'package:medijoddha/views/reset_password/pages/verify_otp.dart';
 import 'package:medijoddha/views/rootpage/pages/rootpage.dart';
 import 'package:medijoddha/views/school_college/pages/school_and_college.dart';
+import 'package:medijoddha/views/school_college_question/pages/school_college_exam.dart';
 import 'package:medijoddha/views/search_topic/pages/search_any_topic.dart';
 import 'package:medijoddha/views/search_topic/pages/search_topic_result.dart';
 import 'package:medijoddha/views/splash_screen/pages/splash_screen.dart';
@@ -53,6 +54,7 @@ import 'package:medijoddha/views/subject/pages/subjects.dart';
 import 'package:medijoddha/views/suggetion_group/pages/suggetion_group.dart';
 import 'package:medijoddha/views/topic/pages/topics.dart';
 import 'package:medijoddha/views/university/pages/university.dart';
+import 'package:medijoddha/views/university_questions/pages/university_exam.dart';
 import 'package:medijoddha/views/video/pages/app_guideline.dart';
 
 final router = GoRouter(
@@ -228,10 +230,40 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
-      path: '/examPage',
-      name: RouteConstants.examPage,
+      path: '/boardExamPage',
+      name: RouteConstants.boardExamPage,
       pageBuilder: (context, state) => CustomTransitionPage(
-        child: const ExamPage(),
+        child: const BoardExamPage(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/schoolCollegeExam',
+      name: RouteConstants.schoolCollegeExam,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const SchoolCollegeExam(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/universityExam',
+      name: RouteConstants.universityExam,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const UniversityExam(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
           return SlideTransition(

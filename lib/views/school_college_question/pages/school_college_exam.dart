@@ -1,0 +1,55 @@
+import 'package:flutter/material.dart';
+import 'package:medijoddha/resources/responsive/screen.dart';
+import 'package:medijoddha/reusable/button/primary_button.dart';
+import 'package:medijoddha/reusable/question/exam_report.dart';
+import 'package:medijoddha/reusable/widgets/custom_top.dart';
+import 'package:medijoddha/view_models/school_college_question/school_college_question_view_model.dart';
+import 'package:medijoddha/views/school_college_question/widgets/school_college_exam_body.dart';
+import 'package:provider/provider.dart';
+
+class SchoolCollegeExam extends StatefulWidget {
+  const SchoolCollegeExam({super.key});
+
+  @override
+  State<SchoolCollegeExam> createState() => _SchoolCollegeExamState();
+}
+
+class _SchoolCollegeExamState extends State<SchoolCollegeExam> {
+
+  SchoolCollegeQuestionViewModel? schoolCollegeQuestionViewModel;
+
+  @override
+  void didChangeDependencies() {
+    schoolCollegeQuestionViewModel = Provider.of<SchoolCollegeQuestionViewModel>(context,listen: false);
+    super.didChangeDependencies();
+  }
+
+  @override
+  void dispose() {
+    schoolCollegeQuestionViewModel!.clear();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    double height = Screen.screenHeight(context);
+    double width = Screen.screenWidth(context);
+    return Scaffold(
+      body: const Column(
+        children: [
+          CustomTop(title: 'School College Exam'),
+          SchoolCollegeQuestionBody(),
+        ],
+      ),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsetsGeometry.symmetric(horizontal: width * 0.05,vertical: height * 0.02),
+        child: PrimaryButton(
+          onPressed: (){
+            examReport(context);
+          }, 
+          title: 'Submit'
+        ),
+      ),
+    );
+  }
+}

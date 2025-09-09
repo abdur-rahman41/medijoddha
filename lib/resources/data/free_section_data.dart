@@ -11,7 +11,7 @@ class FreeSectionData {
     'Board Wise Board Questions' : AppImages.board2,
     'Chapter Wise Test Paper Questions' : AppImages.chapter2,
     'School Wise Test Paper Questions' : AppImages.school,
-    'University Wise Test Paper Questions' : AppImages.school,
+    'University Wise Test Paper Questions' : AppImages.universityIcon,
     'Model Test' : AppImages.modelTest,
   };
 

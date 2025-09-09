@@ -15,6 +15,7 @@ class ApiEndpoints {
   static String schoolCollegeUrl = '$baseUrl/school-colleges';
   static String university = '$baseUrl/universities';
   static String boardQuestion = '$baseUrl/board-questions/board/';
-  static String schoolCollegeQuestion = '$baseUrl/school-college-questions/';
+  static String schoolCollegeQuestion = '$baseUrl/school-college-questions/school/';
+  static String universityQuestion = '$baseUrl/university-questions/university/';
 
 } 

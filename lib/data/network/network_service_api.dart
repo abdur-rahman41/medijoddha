@@ -28,7 +28,6 @@ class NetworkServiceApi extends BaseServiceApi{
           'Authorization' : 'Bearer $authorization',
         },
       );
-      print(response.body.toString());
       jsonResponse = apiResponse(response);
     }on SocketException{
       throw InternetException('No Internet');
