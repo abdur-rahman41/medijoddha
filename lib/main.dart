@@ -14,6 +14,7 @@ import 'package:medijoddha/view_models/reset_password/verify_otp_view_model.dart
 import 'package:medijoddha/view_models/school_college/school_college_view_model.dart';
 import 'package:medijoddha/view_models/school_college_question/school_college_question_view_model.dart';
 import 'package:medijoddha/view_models/subject/subject_view_model.dart';
+import 'package:medijoddha/view_models/subject_chapter_topic_question/subject_chapter_topic_question_view_model.dart';
 import 'package:medijoddha/view_models/topics/topics_view_model.dart';
 import 'package:medijoddha/view_models/university/university_view_model.dart';
 import 'package:medijoddha/view_models/university_question/university_question_view_model.dart';
@@ -56,6 +57,7 @@ class Medijoddha extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => BoardQuestionViewModel()),
         ChangeNotifierProvider(create: (context) => SchoolCollegeQuestionViewModel()),
         ChangeNotifierProvider(create: (context) => UniversityQuestionViewModel()),
+        ChangeNotifierProvider(create: (context) => SubjectChapterTopicQuestionViewModel()),
       ],
       child: MaterialApp.router(
         theme: ThemeData(

@@ -55,5 +55,6 @@ class RouteConstants {
   static String university = 'university';
   static String schoolCollegeExam = 'schoolCollegeExam';
   static String universityExam = 'universityExam';
+  static String subjectChapterTopicExam = 'subjectChapterTopicExam';
 
 } 

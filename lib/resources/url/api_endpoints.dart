@@ -17,5 +17,6 @@ class ApiEndpoints {
   static String boardQuestion = '$baseUrl/board-questions/board/';
   static String schoolCollegeQuestion = '$baseUrl/school-college-questions/school/';
   static String universityQuestion = '$baseUrl/university-questions/university/';
+  static String subjectChpaterTopicQuestion = '$baseUrl/questions/subject/';
 
 } 
