@@ -7,6 +7,8 @@ import 'package:medijoddha/view_models/board/board_view_model.dart';
 import 'package:medijoddha/view_models/chapter/chapter_view_model.dart';
 import 'package:medijoddha/view_models/courses/course_view_model.dart';
 import 'package:medijoddha/view_models/board_question/board_question_view_model.dart';
+import 'package:medijoddha/view_models/model_test/model_test_question_view_model.dart';
+import 'package:medijoddha/view_models/model_test/model_test_view_model.dart';
 import 'package:medijoddha/view_models/program/program_view_model.dart';
 import 'package:medijoddha/view_models/reset_password/reset_password_view_model.dart';
 import 'package:medijoddha/view_models/reset_password/send_otp_view_model.dart';
@@ -58,6 +60,8 @@ class Medijoddha extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => SchoolCollegeQuestionViewModel()),
         ChangeNotifierProvider(create: (context) => UniversityQuestionViewModel()),
         ChangeNotifierProvider(create: (context) => SubjectChapterTopicQuestionViewModel()),
+        ChangeNotifierProvider(create: (context) => ModelTestViewModel()),
+        ChangeNotifierProvider(create: (context) => ModelTestQuestionViewModel()),
       ],
       child: MaterialApp.router(
         theme: ThemeData(

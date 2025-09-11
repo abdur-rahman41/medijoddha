@@ -19,7 +19,7 @@ class ExamCard extends StatelessWidget {
     var question = boardQuestionViewModel.questions.first.data![index];
     return Container(
       width: width,
-      margin: EdgeInsets.symmetric(vertical: height * 0.05,horizontal: width * 0.05),
+      margin: EdgeInsets.symmetric(vertical: height * 0.02,horizontal: width * 0.05),
       padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.02),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -41,7 +41,7 @@ class ExamCard extends StatelessWidget {
                 child: CustomText(text: 'Question: ${index+1}/${boardQuestionViewModel.questions.first.data!.length}', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w500),
               ),
               SizedBox(width: width * 0.05),
-              const CustomText(text: 'More', color: Color.fromRGBO(187, 22, 22, 1), fontSize: 12, fontWeight: FontWeight.w600)
+              CustomText(text: 'MediJoddha', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w600)
             ],
           ),
           SizedBox(height: height * 0.02),

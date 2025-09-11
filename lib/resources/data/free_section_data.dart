@@ -28,6 +28,8 @@ class FreeSectionData {
       GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.schoolAndCollege);
     }else if(index==5){
       GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.university);
+    }else if(index==6){
+      GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.modelTest);
     }
   }
 

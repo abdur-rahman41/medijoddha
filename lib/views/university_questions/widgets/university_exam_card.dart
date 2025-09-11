@@ -19,7 +19,7 @@ class UniversityExamCard extends StatelessWidget {
     var question = universityQuestionViewModel.questions.first.data![index];
     return Container(
       width: width,
-      margin: EdgeInsets.symmetric(vertical: height * 0.05,horizontal: width * 0.05),
+      margin: EdgeInsets.symmetric(vertical: height * 0.02,horizontal: width * 0.05),
       padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.02),
       decoration: BoxDecoration(
         color: Colors.white,

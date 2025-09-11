@@ -22,6 +22,8 @@ import 'package:medijoddha/views/medical_admission/pages/colleges/medical_colleg
 import 'package:medijoddha/views/medical_admission/pages/eligiblity/eligiblity_result.dart';
 import 'package:medijoddha/views/mnemonics/pages/mnemonics.dart';
 import 'package:medijoddha/views/mnemonics/pages/mnemonics_result.dart';
+import 'package:medijoddha/views/model_test/pages/model_test.dart';
+import 'package:medijoddha/views/model_test/pages/model_test_exam.dart';
 import 'package:medijoddha/views/more/pages/more.dart';
 import 'package:medijoddha/views/profile/pages/student/edit_profile.dart';
 import 'package:medijoddha/views/profile/pages/student/my_profile.dart';
@@ -873,6 +875,36 @@ final router = GoRouter(
       name: RouteConstants.university,
       pageBuilder: (context, state) => CustomTransitionPage(
         child: const University(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/modelTest',
+      name: RouteConstants.modelTest,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const ModelTest(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/modelTestExam',
+      name: RouteConstants.modelTestExam,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const ModelTestExam(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
           return SlideTransition(
