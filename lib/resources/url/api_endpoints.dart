@@ -20,5 +20,7 @@ class ApiEndpoints {
   static String subjectChpaterTopicQuestion = '$baseUrl/questions/subject/';
   static String modelTests = '$baseUrl/model-tests?page=';
   static String modelTestQuestions = '$baseUrl/model-tests/';
+  static String doubtClearQuestion = '$baseUrl/doubt-clear-questions';
+  static String doubtQuestion = '$baseUrl/doubt-clear-questions?page=';
 
 } 
