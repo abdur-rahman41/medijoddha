@@ -10,11 +10,13 @@ class DoubtQuestionViewModel extends ChangeNotifier{
   UiStatus uiStatus = UiStatus.initial;
   UiStatus moreStatus = UiStatus.initial;
   String message = '';
+  int? questionIndex;
   final _doubtQuestionRepository = DoubtQuestionRepository();
 
   Future<void> fetchDoubtQuestion() async{
     try{
       uiStatus = UiStatus.loading;
+      notifyListeners();
       var response = await _doubtQuestionRepository.fetchDoubtQuestion(1);
       doubtQuestions.add(response);
       uiStatus = UiStatus.success;
@@ -27,6 +29,7 @@ class DoubtQuestionViewModel extends ChangeNotifier{
       message = 'Something went wrong.Please try again';
       debugPrint('Error on fetch doubt question: $message');
     }
+    notifyListeners();
   }
 
   ScrollController scrollController = ScrollController();
@@ -57,6 +60,13 @@ class DoubtQuestionViewModel extends ChangeNotifier{
       }
       notifyListeners();
     }
+  }
+
+  void clear(){
+    doubtQuestions.clear();
+    uiStatus = UiStatus.initial;
+    moreStatus = UiStatus.initial;
+    message = '';
   }
 
 }

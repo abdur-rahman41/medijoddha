@@ -66,23 +66,7 @@ class PremiumSection extends StatelessWidget {
             itemBuilder: (context, index) {
               return GestureDetector(
                 onTap: () {
-                  if(index==0){
-
-                  }else if(index==1){
-                    GoRouter.of(context).pushNamed(RouteConstants.askQuestion);
-                  }else if(index==2){
-                    GoRouter.of(context).pushNamed(RouteConstants.topicWiseQuestion);
-                  }else if(index==3){
-                    GoRouter.of(context).pushNamed(RouteConstants.examMaker);
-                  }else if(index==4){
-                    GoRouter.of(context).pushNamed(RouteConstants.suggetionGroup);
-                  }else if(index==5){
-                    GoRouter.of(context).pushNamed(RouteConstants.centralResult);
-                  }else if(index==6){
-                    GoRouter.of(context).pushNamed(RouteConstants.centralQuestionArchieve);
-                  }else if(index==7){
-                    GoRouter.of(context).pushNamed(RouteConstants.searchAnyTopic);
-                  }
+                  PremiumData.premiumNavigator(index, context);
                 },
                 child: SectionCard(
                   imageUrl: PremiumData.premiumPlan.keys.elementAt(index), 

@@ -10,7 +10,7 @@ import 'package:medijoddha/reusable/widgets/error_message.dart';
 import 'package:medijoddha/reusable/widgets/main_loading.dart';
 import 'package:medijoddha/reusable/widgets/success_message.dart';
 
-class DoubtClearQuestionViewModel extends ChangeNotifier{
+class AddDoubtClearQuestionViewModel extends ChangeNotifier{
   
   UiStatus uiStatus = UiStatus.initial;
   String message = '';
@@ -28,7 +28,7 @@ class DoubtClearQuestionViewModel extends ChangeNotifier{
       question: question.text, 
       image: image.pickedImage !=null ? File(image.pickedImage!.path) : null,
       programId: '1', 
-      userId: '1',
+      userId: 'userIdShouldReplaced',
     );
     await _addDoubtQuestion(addDoubtClearQuestionModel);
     navigator.pop();

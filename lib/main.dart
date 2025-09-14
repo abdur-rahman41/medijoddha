@@ -5,9 +5,12 @@ import 'package:medijoddha/view_models/auth/student/student_sign_in_view_model.d
 import 'package:medijoddha/view_models/auth/student/student_sign_up_view_model.dart';
 import 'package:medijoddha/view_models/board/board_view_model.dart';
 import 'package:medijoddha/view_models/chapter/chapter_view_model.dart';
+import 'package:medijoddha/view_models/constant/id_view_model.dart';
 import 'package:medijoddha/view_models/courses/course_view_model.dart';
 import 'package:medijoddha/view_models/board_question/board_question_view_model.dart';
-import 'package:medijoddha/view_models/doubt_clear_question/doubt_clear_question_view_model.dart';
+import 'package:medijoddha/view_models/doubt_clear_question/add_doubt_clear_question_view_model.dart';
+import 'package:medijoddha/view_models/doubt_clear_question/doubt_question_view_model.dart';
+import 'package:medijoddha/view_models/exam_maker/exam_maker_view_model.dart';
 import 'package:medijoddha/view_models/model_test/model_test_question_view_model.dart';
 import 'package:medijoddha/view_models/model_test/model_test_view_model.dart';
 import 'package:medijoddha/view_models/program/program_view_model.dart';
@@ -63,7 +66,10 @@ class Medijoddha extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => SubjectChapterTopicQuestionViewModel()),
         ChangeNotifierProvider(create: (context) => ModelTestViewModel()),
         ChangeNotifierProvider(create: (context) => ModelTestQuestionViewModel()),
-        ChangeNotifierProvider(create: (context) => DoubtClearQuestionViewModel()),
+        ChangeNotifierProvider(create: (context) => AddDoubtClearQuestionViewModel()),
+        ChangeNotifierProvider(create: (context) => DoubtQuestionViewModel()),
+        ChangeNotifierProvider(create: (context) => IdViewModel()),
+        ChangeNotifierProvider(create: (context) => ExamMakerViewModel()),
       ],
       child: MaterialApp.router(
         theme: ThemeData(

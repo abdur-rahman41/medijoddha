@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/reusable/widgets/custom_top.dart';
-import 'package:medijoddha/views/question_and_answer/widgets/question.dart';
-import 'package:medijoddha/views/question_and_answer/widgets/replies.dart';
+import 'package:medijoddha/views/doubt_clear_question/widgets/details/question.dart';
+import 'package:medijoddha/views/doubt_clear_question/widgets/details/replies.dart';
 
-class DoubtClear extends StatelessWidget {
-  const DoubtClear({super.key});
+class DoubtClearDetails extends StatelessWidget {
+  const DoubtClearDetails({super.key});
 
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
       body: Column(
         children: [
-          CustomTop(title: 'Doubt Clear'),
+          CustomTop(title: 'Question Details'),
           Expanded(
             child: SingleChildScrollView(
               child: Column(

@@ -3,7 +3,7 @@ import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/images/app_images.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
-import 'package:medijoddha/views/question_and_answer/widgets/replies_card.dart';
+import 'package:medijoddha/views/doubt_clear_question/widgets/details/replies_card.dart';
 
 class Replies extends StatelessWidget {
   const Replies({super.key});

@@ -7,6 +7,7 @@ import 'package:medijoddha/repository/program/program_repository.dart';
 class ProgramViewModel extends ChangeNotifier{
 
   List<ProgramModel> programs = <ProgramModel>[];
+  Map<String,int> programMap = <String,int>{};
   UiStatus uiStatus = UiStatus.initial;
   UiStatus moreStatus = UiStatus.initial;
   String message = '';
@@ -20,6 +21,9 @@ class ProgramViewModel extends ChangeNotifier{
       message = 'Program fetch successful';
       programs.clear();
       programs.add(response);
+      for(var element in response.programs!){
+        programMap[element.name.toString()] = element.id!;
+      }
       uiStatus = UiStatus.success;
     }on Failure catch(error){
       uiStatus = UiStatus.error;
@@ -49,6 +53,7 @@ class ProgramViewModel extends ChangeNotifier{
         var response = await _programRepository.fetchProgram(programs.first.pagination!.currentPage! + 1);
         for(var data in response.programs!){
           programs.first.programs!.add(data);
+          programMap[data.name.toString()] = data.id!;
         }
         programs.first.pagination = response.pagination;
         moreStatus = UiStatus.success;

@@ -19,6 +19,7 @@ class RouteConstants {
   static String premiumProgramBuySuccessful = 'premiumProgramBuySuccessful';
   static String askQuestion = 'askQuestion';
   static String doubtClear = 'doubtClear';
+  static String doubtClearDetails = 'doubtClearDetails';
   static String topicWiseQuestion = 'topicWiseQuestion';
   static String questionDetails = 'questionDetails';
   static String examMaker = 'examMaker';

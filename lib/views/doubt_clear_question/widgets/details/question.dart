@@ -3,6 +3,8 @@ import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/images/app_images.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
+import 'package:medijoddha/view_models/doubt_clear_question/doubt_question_view_model.dart';
+import 'package:provider/provider.dart';
 
 class Question extends StatelessWidget {
   const Question({super.key});
@@ -12,6 +14,7 @@ class Question extends StatelessWidget {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
+    final doubtQuestionViewModel = Provider.of<DoubtQuestionViewModel>(context,listen: false);
     return Container(
       width: width,
       padding: EdgeInsets.symmetric(vertical: height * 0.02,horizontal: width * 0.05),
@@ -26,6 +29,7 @@ class Question extends StatelessWidget {
         ]
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
@@ -52,8 +56,9 @@ class Question extends StatelessWidget {
             ],
           ),
           SizedBox(height: height * 0.02),
-          CustomText(text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras hendrerit malesuada tempor. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Curabitur quis sollicitudin ante. Aenean elementum nunc sit amet aliquam vulputate. Duis ultrices vehicul', color: AppColor.textColor, fontSize: 13, fontWeight: FontWeight.w400),
+          CustomText(text: doubtQuestionViewModel.doubtQuestions.first.questions![doubtQuestionViewModel.questionIndex!].question.toString(), color: AppColor.textColor, fontSize: 13, fontWeight: FontWeight.w400),
           SizedBox(height: height * 0.02),
+          doubtQuestionViewModel.doubtQuestions.first.questions![doubtQuestionViewModel.questionIndex!].image != null ?
           Container(
             decoration: const BoxDecoration(
               boxShadow: [
@@ -65,7 +70,7 @@ class Question extends StatelessWidget {
               ]
             ),
             child: Image.asset(AppImages.heart,width: width),
-          ),
+          ) : const SizedBox(),
         ],
       ),
     );

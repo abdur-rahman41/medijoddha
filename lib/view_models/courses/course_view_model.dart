@@ -7,6 +7,7 @@ import 'package:medijoddha/repository/courses/course_repository.dart';
 class CourseViewModel extends ChangeNotifier{
 
   List<CourseModel> courses = <CourseModel>[];
+  Map<String,int> courseMap = <String,int>{};
   UiStatus uiStatus = UiStatus.initial;
   UiStatus moreStatus = UiStatus.initial;
   String message = '';
@@ -21,6 +22,9 @@ class CourseViewModel extends ChangeNotifier{
       var response = await _courseRepository.fetchCourses(1, programId!);
       courses.clear();
       courses.add(response);
+      for(var element in response.courses!){
+        courseMap[element.name.toString()] = element.id!;
+      }
       uiStatus = UiStatus.success;
     }on Failure catch(error){
       uiStatus = UiStatus.error;
@@ -50,6 +54,7 @@ class CourseViewModel extends ChangeNotifier{
         var response = await _courseRepository.fetchCourses(courses.first.pagination!.currentPage! + 1, programId!);
         for(var data in response.courses!){
           courses.first.courses!.add(data);
+          courseMap[data.name!] = data.id!;
         }
         courses.first.pagination = response.pagination;
         moreStatus = UiStatus.success;

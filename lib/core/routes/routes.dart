@@ -9,6 +9,7 @@ import 'package:medijoddha/views/auth/pages/sign_up.dart';
 import 'package:medijoddha/views/board/pages/boards.dart';
 import 'package:medijoddha/views/central_question_archieve/pages/central_question_archieve.dart';
 import 'package:medijoddha/views/central_result/pages/central_result.dart';
+import 'package:medijoddha/views/doubt_clear_question/pages/doubt_clear_details.dart';
 import 'package:medijoddha/views/exam_maker/pages/exam_maker.dart';
 import 'package:medijoddha/views/flash_card/pages/flash_card.dart';
 import 'package:medijoddha/views/flash_card/pages/flash_card_result.dart';
@@ -39,8 +40,8 @@ import 'package:medijoddha/views/board_question/pages/board_exam_page.dart';
 import 'package:medijoddha/views/board_question/pages/exam_set.dart';
 import 'package:medijoddha/reusable/question/exam_successful.dart';
 import 'package:medijoddha/views/buy_premium_program/pages/premium_program_buy_successful.dart';
-import 'package:medijoddha/views/question_and_answer/pages/ask_question.dart';
-import 'package:medijoddha/views/question_and_answer/pages/doubt_clear.dart';
+import 'package:medijoddha/views/doubt_clear_question/pages/ask_question.dart';
+import 'package:medijoddha/views/doubt_clear_question/pages/doubt_clear.dart';
 import 'package:medijoddha/views/question_and_answer/pages/question_details.dart';
 import 'package:medijoddha/views/question_and_answer/pages/topic_wise_question.dart';
 import 'package:medijoddha/views/reset_password/pages/reset_password.dart';
@@ -370,6 +371,21 @@ final router = GoRouter(
       name: RouteConstants.doubtClear,
       pageBuilder: (context, state) => CustomTransitionPage(
         child: const DoubtClear(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/doubtClearDetails',
+      name: RouteConstants.doubtClearDetails,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const DoubtClearDetails(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
           return SlideTransition(

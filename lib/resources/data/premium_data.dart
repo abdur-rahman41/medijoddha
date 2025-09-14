@@ -1,3 +1,6 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/images/app_images.dart';
 
 class PremiumData {
@@ -5,6 +8,7 @@ class PremiumData {
   static Map<String,String> premiumPlan = {
     AppImages.live : 'Live Exam',
     AppImages.question : 'Ask any Questions/Doubt clear',
+    AppImages.qAndA : 'Doubt Clear Questions',
     AppImages.chapter : 'Topic Wise Questions',
     AppImages.exam : 'Exam Maker',
     AppImages.suggetion : 'Suggestion Group',
@@ -12,5 +16,27 @@ class PremiumData {
     AppImages.files : 'Central Question Archive',
     AppImages.topic : 'Search Any Topic',
   };
+
+  static premiumNavigator(int index,BuildContext context){
+    if(index==0){
+
+    }else if(index==1){
+      GoRouter.of(context).pushNamed(RouteConstants.askQuestion);
+    }else if(index==2){
+      GoRouter.of(context).pushNamed(RouteConstants.doubtClear);
+    }else if(index==3){
+      GoRouter.of(context).pushNamed(RouteConstants.topicWiseQuestion);
+    }else if(index==4){
+      GoRouter.of(context).pushNamed(RouteConstants.examMaker);
+    }else if(index==5){
+      GoRouter.of(context).pushNamed(RouteConstants.suggetionGroup);
+    }else if(index==6){
+      GoRouter.of(context).pushNamed(RouteConstants.centralResult);
+    }else if(index==7){
+      GoRouter.of(context).pushNamed(RouteConstants.centralQuestionArchieve);
+    }else if(index==8){
+      GoRouter.of(context).pushNamed(RouteConstants.searchAnyTopic);
+    }
+  }
 
 }

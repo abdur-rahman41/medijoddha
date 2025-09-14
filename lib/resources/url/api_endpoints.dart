@@ -22,5 +22,6 @@ class ApiEndpoints {
   static String modelTestQuestions = '$baseUrl/model-tests/';
   static String doubtClearQuestion = '$baseUrl/doubt-clear-questions';
   static String doubtQuestion = '$baseUrl/doubt-clear-questions?page=';
+  static String examMaker = '$baseUrl/exam-maker';
 
 } 

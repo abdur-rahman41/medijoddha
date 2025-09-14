@@ -7,6 +7,7 @@ import 'package:medijoddha/repository/subject/subject_repository.dart';
 class SubjectViewModel extends ChangeNotifier{
 
   List<SubjectModel> subjects = <SubjectModel>[];
+  Map<String,int> subjectMap = <String,int>{};
   UiStatus uiStatus = UiStatus.initial;
   UiStatus moreStatus = UiStatus.initial;
   String message = '';
@@ -21,6 +22,9 @@ class SubjectViewModel extends ChangeNotifier{
       var response = await _subjectRepository.fetchSubjects(courseId!);
       subjects.clear();
       subjects.add(response);
+      for(var element in response.subjects!){
+        subjectMap[element.subjectName.toString()] = element.subjectId!;
+      }
       uiStatus = UiStatus.success;
     }on Failure catch(error){
       uiStatus = UiStatus.error;
