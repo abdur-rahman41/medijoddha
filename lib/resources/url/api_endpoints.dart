@@ -23,5 +23,10 @@ class ApiEndpoints {
   static String doubtClearQuestion = '$baseUrl/doubt-clear-questions';
   static String doubtQuestion = '$baseUrl/doubt-clear-questions?page=';
   static String examMaker = '$baseUrl/exam-maker';
+  static String doubtAnswer = '$baseUrl/doubt-clear-answers/question/';
+  static String medicalAdmissionProcess = '$baseUrl/admission-processes?page=';
+  static String medicalNotice = '$baseUrl/admission-notices?page=';
+  static String medicalCollege = '$baseUrl/medical-colleges?page=';
+  static String liveExamResult = '$baseUrl/live-test-results/user/';
 
 } 

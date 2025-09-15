@@ -8,7 +8,8 @@ class RepliesCard extends StatelessWidget {
   final String userName;
   final String time;
   final String comment;
-  const RepliesCard({super.key, required this.userAvatar, required this.userName, required this.time, required this.comment});
+  final String answerImage;
+  const RepliesCard({super.key, required this.userAvatar, required this.userName, required this.time, required this.comment, required this.answerImage});
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +54,16 @@ class RepliesCard extends StatelessWidget {
                       CustomText(text: time, color: AppColor.textColor, fontSize: 10, fontWeight: FontWeight.w500),
                       SizedBox(height: height * 0.02),
                       CustomText(text: comment, color: AppColor.textColor, fontSize: 13, fontWeight: FontWeight.w500),
+                      answerImage.isNotEmpty ? 
+                      Column(
+                        children: [
+                          SizedBox(height: height * 0.02),
+                          ClipRRect(
+                            borderRadius: BorderRadiusGeometry.circular(scaleFactor * 5),
+                            child: Image.network(answerImage,width: width),
+                          ),
+                        ],
+                      ) : const SizedBox(),
                     ],
                   ),
                 ),

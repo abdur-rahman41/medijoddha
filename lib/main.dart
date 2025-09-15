@@ -9,8 +9,12 @@ import 'package:medijoddha/view_models/constant/id_view_model.dart';
 import 'package:medijoddha/view_models/courses/course_view_model.dart';
 import 'package:medijoddha/view_models/board_question/board_question_view_model.dart';
 import 'package:medijoddha/view_models/doubt_clear_question/add_doubt_clear_question_view_model.dart';
+import 'package:medijoddha/view_models/doubt_clear_question/doubt_question_answer_view_model.dart';
 import 'package:medijoddha/view_models/doubt_clear_question/doubt_question_view_model.dart';
 import 'package:medijoddha/view_models/exam_maker/exam_maker_view_model.dart';
+import 'package:medijoddha/view_models/medical_admission/medical_admission_process_view_model.dart';
+import 'package:medijoddha/view_models/medical_admission/medical_college_view_model.dart';
+import 'package:medijoddha/view_models/medical_admission/medical_notice_view_model.dart';
 import 'package:medijoddha/view_models/model_test/model_test_question_view_model.dart';
 import 'package:medijoddha/view_models/model_test/model_test_view_model.dart';
 import 'package:medijoddha/view_models/program/program_view_model.dart';
@@ -70,6 +74,10 @@ class Medijoddha extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => DoubtQuestionViewModel()),
         ChangeNotifierProvider(create: (context) => IdViewModel()),
         ChangeNotifierProvider(create: (context) => ExamMakerViewModel()),
+        ChangeNotifierProvider(create: (context) => DoubtQuestionAnswerViewModel()),
+        ChangeNotifierProvider(create: (context) => MedicalAdmissionProcessViewModel()),
+        ChangeNotifierProvider(create: (context) => MedicalNoticeViewModel()),
+        ChangeNotifierProvider(create: (context) => MedicalCollegeViewModel()),
       ],
       child: MaterialApp.router(
         theme: ThemeData(

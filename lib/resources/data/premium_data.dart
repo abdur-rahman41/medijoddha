@@ -13,6 +13,7 @@ class PremiumData {
     AppImages.exam : 'Exam Maker',
     AppImages.suggetion : 'Suggestion Group',
     AppImages.graph : 'Central Result',
+    AppImages.mcqOmr : 'Live Exam Result',
     AppImages.files : 'Central Question Archive',
     AppImages.topic : 'Search Any Topic',
   };
@@ -33,8 +34,10 @@ class PremiumData {
     }else if(index==6){
       GoRouter.of(context).pushNamed(RouteConstants.centralResult);
     }else if(index==7){
-      GoRouter.of(context).pushNamed(RouteConstants.centralQuestionArchieve);
+      GoRouter.of(context).pushNamed(RouteConstants.liveExamResult);
     }else if(index==8){
+      GoRouter.of(context).pushNamed(RouteConstants.centralQuestionArchieve);
+    }else if(index==9){
       GoRouter.of(context).pushNamed(RouteConstants.searchAnyTopic);
     }
   }

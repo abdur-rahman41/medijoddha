@@ -60,8 +60,10 @@ class Question extends StatelessWidget {
           SizedBox(height: height * 0.02),
           doubtQuestionViewModel.doubtQuestions.first.questions![doubtQuestionViewModel.questionIndex!].image != null ?
           Container(
-            decoration: const BoxDecoration(
-              boxShadow: [
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(scaleFactor * 7),
+              boxShadow: const [
                 BoxShadow(
                   color: Color.fromRGBO(0, 0, 0, 0.25),
                   spreadRadius: 0,
@@ -69,7 +71,7 @@ class Question extends StatelessWidget {
                 )
               ]
             ),
-            child: Image.asset(AppImages.heart,width: width),
+            child: Image.network(doubtQuestionViewModel.doubtQuestions.first.questions![doubtQuestionViewModel.questionIndex!].image.toString(),width: width),
           ) : const SizedBox(),
         ],
       ),

@@ -6,7 +6,9 @@ import 'package:medijoddha/reusable/text/custom_text.dart';
 class AdmissionNoticeCard extends StatelessWidget {
   final String title;
   final String description;
-  const AdmissionNoticeCard({super.key, required this.title, required this.description});
+  final String image;
+  final String date;
+  const AdmissionNoticeCard({super.key, required this.title, required this.description, required this.image, required this.date});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +25,15 @@ class AdmissionNoticeCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CustomText(text: title, color: AppColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w600),
+          Row(
+            children: [
+              Expanded(
+                child: CustomText(text: title, color: AppColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w600),
+              ),
+              SizedBox(width: width * 0.03),
+              CustomText(text: date, color: AppColor.textColor, fontSize: 12, fontWeight: FontWeight.w400),
+            ],
+          ),
           SizedBox(height: height * 0.01),
           Row(
             children: [
@@ -34,6 +44,13 @@ class AdmissionNoticeCard extends StatelessWidget {
               Icon(Icons.keyboard_arrow_right_sharp,color: AppColor.primaryColor,size: scaleFactor * 30),
             ],
           ),
+          SizedBox(height: height * 0.01),
+          image.isNotEmpty ?
+          ClipRRect(
+            borderRadius: BorderRadius.circular(scaleFactor * 7),
+            child: Image.network(image,width: width),
+          ) : const SizedBox(),
+          SizedBox(height: height * 0.01),
         ],
       ),
     );

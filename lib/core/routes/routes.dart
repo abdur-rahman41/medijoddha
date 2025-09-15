@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/global_navigator.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
+import 'package:medijoddha/views/Live_exam/pages/live_exam_result.dart';
 import 'package:medijoddha/views/auth/pages/registration_success.dart';
 import 'package:medijoddha/views/auth/pages/sign_in.dart';
 import 'package:medijoddha/views/auth/pages/sign_in_role.dart';
@@ -921,6 +922,21 @@ final router = GoRouter(
       name: RouteConstants.modelTestExam,
       pageBuilder: (context, state) => CustomTransitionPage(
         child: const ModelTestExam(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/liveExamResult',
+      name: RouteConstants.liveExamResult,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const LiveExamResult(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
           return SlideTransition(

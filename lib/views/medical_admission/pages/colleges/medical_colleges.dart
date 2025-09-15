@@ -5,9 +5,31 @@ import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/reusable/widgets/custom_top.dart';
+import 'package:medijoddha/view_models/medical_admission/medical_college_view_model.dart';
+import 'package:provider/provider.dart';
 
-class MedicalColleges extends StatelessWidget {
+class MedicalColleges extends StatefulWidget {
   const MedicalColleges({super.key});
+
+  @override
+  State<MedicalColleges> createState() => _MedicalCollegesState();
+}
+
+class _MedicalCollegesState extends State<MedicalColleges> {
+
+  MedicalCollegeViewModel? medicalCollegeViewModel;
+
+  @override
+  void didChangeDependencies() {
+    medicalCollegeViewModel = Provider.of<MedicalCollegeViewModel>(context,listen: false);
+    super.didChangeDependencies();
+  }
+
+  @override
+  void dispose() {
+    medicalCollegeViewModel!.clear();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,13 +41,15 @@ class MedicalColleges extends StatelessWidget {
         children: [
           const CustomTop(title: 'Medical Colleges'),
           Expanded(
-            child: ListView.builder(
+            child: medicalCollegeViewModel!.medicalColleges.isNotEmpty && medicalCollegeViewModel!.medicalColleges.first.colleges!.isNotEmpty ?
+            ListView.builder(
               shrinkWrap: true,
-              itemCount: 20,
+              itemCount: medicalCollegeViewModel!.medicalColleges.first.colleges!.length,
               padding: EdgeInsets.zero,
               itemBuilder: (context, index) {
                 return GestureDetector(
                   onTap: (){
+                    medicalCollegeViewModel!.collegeIndex = index;
                     GoRouter.of(context).pushNamed(RouteConstants.medicalCollegeDetails);
                   },
                   child: Container(
@@ -45,7 +69,7 @@ class MedicalColleges extends StatelessWidget {
                     child: Row(
                       children: [
                         Expanded(
-                          child: CustomText(text: (index%2==0) ? 'Dhaka Medical College' : 'Sir Salimullah Medical College', color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w500),
+                          child: CustomText(text: medicalCollegeViewModel!.medicalColleges.first.colleges![index].name.toString(), color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w500),
                         ),
                         SizedBox(width: width * 0.05),
                         Icon(Icons.arrow_forward_ios_rounded,size: scaleFactor * 20,color: AppColor.textColor),
@@ -54,6 +78,11 @@ class MedicalColleges extends StatelessWidget {
                   ),
                 );
               },
+            ) : Center(
+              child: Padding(
+                padding: EdgeInsetsGeometry.symmetric(horizontal: width * 0.05),
+                child: const CustomText(text: 'No medical college found', color: Colors.red, fontSize: 16, fontWeight: FontWeight.w600),
+              ),
             ),
           ),
         ],
