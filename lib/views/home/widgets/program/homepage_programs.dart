@@ -23,7 +23,9 @@ class _HomepageProgramsState extends State<HomepagePrograms> {
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_){
       final programViewModel = Provider.of<ProgramViewModel>(context,listen: false);
-      programViewModel.fetchPrograms();
+      if(programViewModel.uiStatus != UiStatus.success){
+        programViewModel.fetchPrograms();
+      }
     });
     super.initState();
   }

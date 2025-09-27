@@ -69,11 +69,36 @@ class CourseViewModel extends ChangeNotifier{
     }
   }
 
+  Future<void> fetchAllCourses() async{
+    try{
+      uiStatus = UiStatus.loading;
+      notifyListeners();
+      var response = await _courseRepository.fetchAllCourses();
+      courses.clear();
+      courses.add(response);
+      for(var element in response.courses!){
+        courseMap[element.name.toString()] = element.id!;
+      }
+      uiStatus = UiStatus.success;
+    }on Failure catch(error){
+      uiStatus = UiStatus.error;
+      message = error.message;
+      debugPrint('Error on fetch courses: $message');
+    }catch(error){
+      uiStatus = UiStatus.error;
+      message = error.toString();
+      debugPrint('Error on fetch courses: $message');
+    }
+    notifyListeners();
+  }
+
   void clear(){
     uiStatus = UiStatus.initial;
     moreStatus = UiStatus.initial;
     message = '';
+    programId = 0;
     courses.clear();
+    courseMap.clear();
   }
 
 }

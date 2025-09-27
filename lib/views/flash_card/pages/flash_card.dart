@@ -1,13 +1,59 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
+import 'package:medijoddha/data/status/ui_status.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/button/primary_button.dart';
 import 'package:medijoddha/reusable/drop_down/shadow_drop_down.dart';
+import 'package:medijoddha/reusable/widgets/custom_card.dart';
 import 'package:medijoddha/reusable/widgets/custom_top.dart';
+import 'package:medijoddha/view_models/chapter/all_chapter_view_model.dart';
+import 'package:medijoddha/view_models/courses/course_view_model.dart';
+import 'package:medijoddha/view_models/flashcard/flash_card_question_view_model.dart';
+import 'package:medijoddha/view_models/subject/all_subject_view_model.dart';
+import 'package:medijoddha/view_models/topics/all_topics_view_model.dart';
+import 'package:provider/provider.dart';
 
-class FlashCard extends StatelessWidget {
+class FlashCard extends StatefulWidget {
   const FlashCard({super.key});
+
+  @override
+  State<FlashCard> createState() => _FlashCardState();
+}
+
+class _FlashCardState extends State<FlashCard> {
+   
+  FlashCardQuestionViewModel? flashCardQuestionViewModel;
+  CourseViewModel? courseViewModel;
+  AllSubjectViewModel? allSubjectViewModel;
+  AllChapterViewModel? allChapterViewModel;
+  AllTopicsViewModel? allTopicsViewModel;
+
+  @override
+  void didChangeDependencies() {
+    flashCardQuestionViewModel = Provider.of<FlashCardQuestionViewModel>(context,listen: false);
+    courseViewModel = Provider.of<CourseViewModel>(context,listen: false);
+    allSubjectViewModel = Provider.of<AllSubjectViewModel>(context,listen: false);
+    super.didChangeDependencies();
+  }
+
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_){
+      courseViewModel!.fetchAllCourses();
+    });
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    flashCardQuestionViewModel!.clear();
+    courseViewModel!.clear();
+    allSubjectViewModel!.clear();
+    allChapterViewModel!.clear();
+    allTopicsViewModel!.clear();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,13 +70,55 @@ class FlashCard extends StatelessWidget {
                 child: Column(
                   children: [
                     SizedBox(height: height * 0.02),
-                    ShadowDropDown(dropDownItem: const ['SSC','HSC'], hintText: 'Select Class', title: 'Select Class', initialValue: '', onChanged: (value) {}),
+                    Consumer<CourseViewModel>(
+                      builder: (context, courseViewModel, child) {
+                        return courseViewModel.uiStatus == UiStatus.success && courseViewModel.courseMap.isNotEmpty ?
+                        ShadowDropDown(dropDownItem: courseViewModel.courseMap.keys.toList(), hintText: 'Select Course', title: 'Select Course', initialValue: '', onChanged: (value) {
+                          flashCardQuestionViewModel!.courseId = courseViewModel.courseMap[value];
+                          allSubjectViewModel!.courseId = flashCardQuestionViewModel!.courseId;
+                          allSubjectViewModel!.fetchAllSubjects();
+                        }):
+                        courseViewModel.uiStatus == UiStatus.loading ?
+                        const CustomCard(text: 'Loading...Please wait',title: 'Select Course',) : const CustomCard(text: 'No course available',title: 'Select Course',);
+                      },
+                    ),
                     SizedBox(height: height * 0.02),
-                    ShadowDropDown(dropDownItem: const ['Biology','Chemistry'], hintText: 'Select Subject', title: 'Select Subject', initialValue: '', onChanged: (value) {}),
+                    Consumer<AllSubjectViewModel>(
+                      builder: (context, allSubjectViewModel, child) {
+                        return allSubjectViewModel.uiStatus == UiStatus.success && allSubjectViewModel.subjectMap.isNotEmpty ?
+                        ShadowDropDown(dropDownItem: allSubjectViewModel.subjectMap.keys.toList(), hintText: 'Select Subject', title: 'Select Subject', initialValue: '', onChanged: (value) {
+                          flashCardQuestionViewModel!.subjectId = allSubjectViewModel.subjectMap[value];
+                          allChapterViewModel!.subjectId = flashCardQuestionViewModel!.subjectId;
+                          allChapterViewModel!.fetchAllchapters();
+                        }):
+                        allSubjectViewModel.uiStatus == UiStatus.loading ?
+                        const CustomCard(text: 'Loading...Please wait',title: 'Select Subject',) : const CustomCard(text: 'At First Select Course',title: 'Select Subject');
+                      },
+                    ),
                     SizedBox(height: height * 0.02),
-                    ShadowDropDown(dropDownItem: const ['Chapter 1','Chapter 2'], hintText: 'Select Chapter', title: 'Select Chapter', initialValue: '', onChanged: (value) {}),
+                    Consumer<AllChapterViewModel>(
+                      builder: (context, allChapterViewModel, child) {
+                        return allChapterViewModel.uiStatus == UiStatus.success && allChapterViewModel.chapterMap.isNotEmpty ?
+                        ShadowDropDown(dropDownItem: allChapterViewModel.chapterMap.keys.toList(), hintText: 'Select Chapter', title: 'Select Chapter', initialValue: '', onChanged: (value) {
+                          flashCardQuestionViewModel!.chapterId = allChapterViewModel.chapterMap[value];
+                          allTopicsViewModel!.chapterId = flashCardQuestionViewModel!.chapterId;
+                          allChapterViewModel.fetchAllchapters();
+                        }):
+                        allChapterViewModel.uiStatus == UiStatus.loading ?
+                        const CustomCard(text: 'Loading...Please wait',title: 'Select Chapter',) : const CustomCard(text: 'At First Select Subject',title: 'Select Chapter');
+                      },
+                    ),
                     SizedBox(height: height * 0.02),
-                    ShadowDropDown(dropDownItem: const ['Introduction','Cell'], hintText: 'Select Topic', title: 'Select Topic', initialValue: '', onChanged: (value) {}),
+                    Consumer<AllTopicsViewModel>(
+                      builder: (context, allTopicsViewModel, child) {
+                        return allTopicsViewModel.uiStatus == UiStatus.success && allTopicsViewModel.topicMap.isNotEmpty ?
+                        ShadowDropDown(dropDownItem: allTopicsViewModel.topicMap.keys.toList(), hintText: 'Select Topic', title: 'Select Topic', initialValue: '', onChanged: (value) {
+                          flashCardQuestionViewModel!.topicId = allTopicsViewModel.topicMap[value];
+                        }):
+                        allTopicsViewModel.uiStatus == UiStatus.loading ?
+                        const CustomCard(text: 'Loading...Please wait',title: 'Select Topic',) : const CustomCard(text: 'At First Select Chapter',title: 'Select Topic');
+                      },
+                    ),
                     SizedBox(height: height * 0.1),
                   ],
                 ),

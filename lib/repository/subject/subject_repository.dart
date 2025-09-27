@@ -9,10 +9,11 @@ class SubjectRepository {
 
   Future<SubjectModel> fetchSubjects(int courseId) async{
     try{
-      var response = await _networkServiceApi.getApi('${ApiEndpoints.allSubject}$courseId');
+      var response = await _networkServiceApi.getApi('${ApiEndpoints.subjectUrl}$courseId');
       return SubjectModel.fromJson(response);
     }on Failure catch(error){
       throw Failure(error.message);
     }
   }
+
 }

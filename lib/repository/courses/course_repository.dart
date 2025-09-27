@@ -10,10 +10,20 @@ class CourseRepository {
 
   Future<CourseModel> fetchCourses(int pageNo,int programId) async{
     try{
-      var response = await _networkServiceApi.getApi('${ApiEndpoints.allCourse}$pageNo&limit=${ConstantData.limit}&program_id=$programId');
+      var response = await _networkServiceApi.getApi('${ApiEndpoints.course}$pageNo&limit=${ConstantData.limit}&program_id=$programId');
       return CourseModel.fromJson(response);
     }on Failure catch(error){
       throw Failure(error.message);
     }
   }
+
+  Future<CourseModel> fetchAllCourses() async{
+    try{
+      var response = await _networkServiceApi.getApi(ApiEndpoints.allCourse);
+      return CourseModel.fromJson(response);
+    }on Failure catch(error){
+      throw Failure(error.message);
+    }
+  }
+
 }

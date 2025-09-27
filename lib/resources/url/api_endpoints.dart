@@ -4,8 +4,8 @@ class ApiEndpoints {
   static String signUp = '$baseUrl/auth/signup';
   static String signIn = '$baseUrl/auth/login';
   static String allProgram = '$baseUrl/programs?page=';
-  static String allCourse = '$baseUrl/courses?page=';
-  static String allSubject = '$baseUrl/course-subject/course/';
+  static String course = '$baseUrl/courses?page=';
+  static String subjectUrl = '$baseUrl/course-subject/course/';
   static String resetPassword = '$baseUrl/auth/reset';
   static String sendOtp = '$baseUrl/auth/forgot/otp';
   static String verifyOtp = '$baseUrl/auth/forgot/verify';
@@ -28,5 +28,8 @@ class ApiEndpoints {
   static String medicalNotice = '$baseUrl/admission-notices?page=';
   static String medicalCollege = '$baseUrl/medical-colleges?page=';
   static String liveExamResult = '$baseUrl/live-test-results/user/';
+  static String allCourse = '$baseUrl/courses?page=1&limit=100000';
+  static String banner = '$baseUrl/banners';
+  static String flashCardQuestion = '$baseUrl/flashcards?subject_id=';
 
 } 
