@@ -26,7 +26,7 @@ class PremiumData {
     }else if(index==2){
       GoRouter.of(context).pushNamed(RouteConstants.doubtClear);
     }else if(index==3){
-      GoRouter.of(context).pushNamed(RouteConstants.topicWiseQuestion);
+      GoRouter.of(context).pushNamed(RouteConstants.topics);
     }else if(index==4){
       GoRouter.of(context).pushNamed(RouteConstants.examMaker);
     }else if(index==5){

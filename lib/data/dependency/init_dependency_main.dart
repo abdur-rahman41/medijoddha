@@ -35,6 +35,8 @@ class InitDependencyMain {
     ChangeNotifierProvider(create: (context) => FlashCardQuestionViewModel()),
     ChangeNotifierProvider(create: (context) => AllChapterViewModel()),
     ChangeNotifierProvider(create: (context) => AllTopicsViewModel()),
+    ChangeNotifierProvider(create: (context) => MnemonicsViewModel()),
+    ChangeNotifierProvider(create: (context) => ChapterQuestionViewModel()),
 
   ];
 }

@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/data/status/ui_status.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/button/primary_button.dart';
@@ -33,7 +31,9 @@ class _FlashCardState extends State<FlashCard> {
   void didChangeDependencies() {
     flashCardQuestionViewModel = Provider.of<FlashCardQuestionViewModel>(context,listen: false);
     courseViewModel = Provider.of<CourseViewModel>(context,listen: false);
+    allChapterViewModel = Provider.of<AllChapterViewModel>(context,listen: false);
     allSubjectViewModel = Provider.of<AllSubjectViewModel>(context,listen: false);
+    allTopicsViewModel = Provider.of<AllTopicsViewModel>(context,listen: false);
     super.didChangeDependencies();
   }
 
@@ -92,7 +92,10 @@ class _FlashCardState extends State<FlashCard> {
                           allChapterViewModel!.fetchAllchapters();
                         }):
                         allSubjectViewModel.uiStatus == UiStatus.loading ?
-                        const CustomCard(text: 'Loading...Please wait',title: 'Select Subject',) : const CustomCard(text: 'At First Select Course',title: 'Select Subject');
+                        const CustomCard(text: 'Loading...Please wait',title: 'Select Subject',) : 
+                        (allSubjectViewModel.uiStatus == UiStatus.success && allSubjectViewModel.subjectMap.isEmpty) ?
+                        const CustomCard(text: 'No Subject Found',title: 'Select Subject'):
+                        const CustomCard(text: 'At First Select Course',title: 'Select Subject');
                       },
                     ),
                     SizedBox(height: height * 0.02),
@@ -102,10 +105,13 @@ class _FlashCardState extends State<FlashCard> {
                         ShadowDropDown(dropDownItem: allChapterViewModel.chapterMap.keys.toList(), hintText: 'Select Chapter', title: 'Select Chapter', initialValue: '', onChanged: (value) {
                           flashCardQuestionViewModel!.chapterId = allChapterViewModel.chapterMap[value];
                           allTopicsViewModel!.chapterId = flashCardQuestionViewModel!.chapterId;
-                          allChapterViewModel.fetchAllchapters();
+                          allTopicsViewModel!.fetchTopics();
                         }):
                         allChapterViewModel.uiStatus == UiStatus.loading ?
-                        const CustomCard(text: 'Loading...Please wait',title: 'Select Chapter',) : const CustomCard(text: 'At First Select Subject',title: 'Select Chapter');
+                        const CustomCard(text: 'Loading...Please wait',title: 'Select Chapter') :
+                        allChapterViewModel.uiStatus == UiStatus.success && allChapterViewModel.chapterMap.isNotEmpty ?
+                        const CustomCard(text: 'No Chapter Found',title: 'Select Chapter'):
+                        const CustomCard(text: 'At First Select Subject',title: 'Select Chapter');
                       },
                     ),
                     SizedBox(height: height * 0.02),
@@ -116,7 +122,10 @@ class _FlashCardState extends State<FlashCard> {
                           flashCardQuestionViewModel!.topicId = allTopicsViewModel.topicMap[value];
                         }):
                         allTopicsViewModel.uiStatus == UiStatus.loading ?
-                        const CustomCard(text: 'Loading...Please wait',title: 'Select Topic',) : const CustomCard(text: 'At First Select Chapter',title: 'Select Topic');
+                        const CustomCard(text: 'Loading...Please wait',title: 'Select Topic',) : 
+                        allTopicsViewModel.uiStatus == UiStatus.success && allTopicsViewModel.topicMap.isEmpty ?
+                        const CustomCard(text: 'No Topic Found',title: 'Select Topic'):
+                        const CustomCard(text: 'At First Select Chapter',title: 'Select Topic');
                       },
                     ),
                     SizedBox(height: height * 0.1),
@@ -131,7 +140,7 @@ class _FlashCardState extends State<FlashCard> {
         padding: EdgeInsetsGeometry.symmetric(horizontal: width * 0.05,vertical: height * 0.05),
         child: PrimaryButton(
           onPressed: (){
-            GoRouter.of(context).pushNamed(RouteConstants.flashCardResult);
+            flashCardQuestionViewModel!.flashCardQuestionOnPressed(context);
           }, 
           title: 'Next',
         ),

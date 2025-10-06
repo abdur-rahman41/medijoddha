@@ -1,13 +1,62 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
+import 'package:medijoddha/data/status/ui_status.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
+import 'package:medijoddha/resources/url/api_endpoints.dart';
 import 'package:medijoddha/reusable/button/primary_button.dart';
 import 'package:medijoddha/reusable/drop_down/shadow_drop_down.dart';
+import 'package:medijoddha/reusable/widgets/custom_card.dart';
 import 'package:medijoddha/reusable/widgets/custom_top.dart';
+import 'package:medijoddha/view_models/chapter/all_chapter_view_model.dart';
+import 'package:medijoddha/view_models/mnemonics/mnemonics_view_model.dart';
+import 'package:medijoddha/view_models/subject/all_subject_view_model.dart';
+import 'package:medijoddha/view_models/topics/all_topics_view_model.dart';
+import 'package:provider/provider.dart';
 
-class Mnemonics extends StatelessWidget {
+class Mnemonics extends StatefulWidget {
   const Mnemonics({super.key});
+
+  @override
+  State<Mnemonics> createState() => _MnemonicsState();
+}
+
+class _MnemonicsState extends State<Mnemonics> {
+
+  MnemonicsViewModel? mnemonicsViewModel;
+  AllSubjectViewModel? allSubjectViewModel;
+  AllChapterViewModel? allChapterViewModel;
+  AllTopicsViewModel? allTopicsViewModel;
+
+  @override
+  void didChangeDependencies() {
+    mnemonicsViewModel = Provider.of<MnemonicsViewModel>(context,listen: false);
+    // courseViewModel = Provider.of<CourseViewModel>(context,listen: false);
+    allChapterViewModel = Provider.of<AllChapterViewModel>(context,listen: false);
+    allSubjectViewModel = Provider.of<AllSubjectViewModel>(context,listen: false);
+    allTopicsViewModel = Provider.of<AllTopicsViewModel>(context,listen: false);
+    super.didChangeDependencies();
+  }
+
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_){
+      allSubjectViewModel!.fetchAllSubjectsWithoutCourse();
+      allChapterViewModel!.fetchAllchaptersWithoutSubjectId();
+      allTopicsViewModel!.fetchAllTopics();
+    });
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    mnemonicsViewModel!.clear();
+    //courseViewModel!.clear();
+    allSubjectViewModel!.clear();
+    allChapterViewModel!.clear();
+    allTopicsViewModel!.clear();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,13 +73,44 @@ class Mnemonics extends StatelessWidget {
                 child: Column(
                   children: [
                     SizedBox(height: height * 0.02),
-                    ShadowDropDown(dropDownItem: const ['SSC','HSC'], hintText: 'Select Class', title: 'Select Class', initialValue: '', onChanged: (value) {}),
+                    Consumer<AllSubjectViewModel>(
+                      builder: (context, allSubjectViewModel, child) {
+                        return allSubjectViewModel.uiStatus == UiStatus.success && allSubjectViewModel.subjectMap.isNotEmpty ?
+                        ShadowDropDown(dropDownItem: allSubjectViewModel.subjectMap.keys.toList(), hintText: 'Select Subject', title: 'Select Subject', initialValue: '', onChanged: (value) {
+                          int subjectId = allSubjectViewModel.subjectMap[value]!;
+                          mnemonicsViewModel!.mnemonicsOnPressed(context, subjectId, ApiEndpoints.subjectMnemonics);
+                        }):
+                        allSubjectViewModel.uiStatus == UiStatus.loading ?
+                        const CustomCard(text: 'Loading...Please wait',title: 'Select Subject') :
+                        const CustomCard(text: 'No Subject Found',title: 'Select Subject');
+                      },
+                    ),
                     SizedBox(height: height * 0.02),
-                    ShadowDropDown(dropDownItem: const ['Biology','Chemistry'], hintText: 'Select Subject', title: 'Select Subject', initialValue: '', onChanged: (value) {}),
+                    Consumer<AllChapterViewModel>(
+                      builder: (context, allChapterViewModel, child) {
+                        return allChapterViewModel.uiStatus == UiStatus.success && allChapterViewModel.chapterMap.isNotEmpty ?
+                        ShadowDropDown(dropDownItem: allChapterViewModel.chapterMap.keys.toList(), hintText: 'Select Chapter', title: 'Select Chapter', initialValue: '', onChanged: (value) {
+                          int chapterId = allChapterViewModel.chapterMap[value]!;
+                          mnemonicsViewModel!.mnemonicsOnPressed(context, chapterId, ApiEndpoints.chapterMnemonics);
+                        }):
+                        allChapterViewModel.uiStatus == UiStatus.loading ?
+                        const CustomCard(text: 'Loading...Please wait',title: 'Select Chapter') :
+                        const CustomCard(text: 'No Chapter Found',title: 'Select Chapter');
+                      },
+                    ),
                     SizedBox(height: height * 0.02),
-                    ShadowDropDown(dropDownItem: const ['Chapter 1','Chapter 2'], hintText: 'Select Chapter', title: 'Select Chapter', initialValue: '', onChanged: (value) {}),
-                    SizedBox(height: height * 0.02),
-                    ShadowDropDown(dropDownItem: const ['Introduction','Cell'], hintText: 'Select Topic', title: 'Select Topic', initialValue: '', onChanged: (value) {}),
+                    Consumer<AllTopicsViewModel>(
+                      builder: (context, allTopicsViewModel, child) {
+                        return allTopicsViewModel.uiStatus == UiStatus.success && allTopicsViewModel.topicMap.isNotEmpty ?
+                        ShadowDropDown(dropDownItem: allTopicsViewModel.topicMap.keys.toList(), hintText: 'Select Topic', title: 'Select Topic', initialValue: '', onChanged: (value) {
+                          int topicId = allTopicsViewModel.topicMap[value]!;
+                          mnemonicsViewModel!.mnemonicsOnPressed(context, topicId, ApiEndpoints.topicMnemonics);
+                        }):
+                        allTopicsViewModel.uiStatus == UiStatus.loading ?
+                        const CustomCard(text: 'Loading...Please wait',title: 'Select Topic',) : 
+                        const CustomCard(text: 'No Topic Found',title: 'Select Topic');
+                      },
+                    ),
                     SizedBox(height: height * 0.1),
                   ],
                 ),

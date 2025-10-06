@@ -60,5 +60,6 @@ class RouteConstants {
   static String modelTest = 'modelTest';
   static String modelTestExam = 'modelTestExam';
   static String liveExamResult = 'liveExamResult';
+  static String chapterExam = 'chapterExam';
 
 } 

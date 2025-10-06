@@ -58,7 +58,7 @@ class _SubjectsState extends State<Subjects> {
                   itemBuilder: (context, index) {
                     return SubjectCard(
                       index: index, 
-                      subjectId: subjectViewModel.subjects.first.subjects![index].id!,
+                      subjectId: subjectViewModel.subjects.first.subjects![index].subjectId!,
                       subjectImage: subjectViewModel.subjects.first.subjects![index].subjectImage.toString(), 
                       subjectName: subjectViewModel.subjects.first.subjects![index].subjectName.toString(), 
                       subjectTitle: subjectViewModel.subjects.first.subjects![index].subjectTitle.toString(),

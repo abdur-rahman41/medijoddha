@@ -17,4 +17,13 @@ class AllChapterRepository {
     }
   }
 
+  Future<ChapterModel> fetchAllChaptersWithoutSubjectId() async{
+    try{
+      var response = await _networkServiceApi.getApi(ApiEndpoints.allChapters);
+      return ChapterModel.fromJson(response);
+    }on Failure catch(error){
+      throw Failure(error.message);
+    }
+  }
+
 }

@@ -7,9 +7,9 @@ class FlashCardQuestionRepository {
 
   final _networkServiceApi = NetworkServiceApi();
 
-  Future<FlashCardQuestionModel> fetchFlashCardQuestions(int subjectId, int courseId, int topicId) async{
+  Future<FlashCardQuestionModel> fetchFlashCardQuestions({required int subjectId, required int courseId, required int topicId, required int chapterId}) async{
     try{
-      var response = await _networkServiceApi.getApi('${ApiEndpoints.flashCardQuestion}$subjectId&course_id=$courseId&topic_id=$topicId');
+      var response = await _networkServiceApi.getApi('${ApiEndpoints.flashCardQuestion}$subjectId&course_id=$courseId&topic_id=$topicId&chapter_id=$chapterId');
       return FlashCardQuestionModel.fromJson(response);
     }on Failure catch(error){
       throw Failure(error.message);

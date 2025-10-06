@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
-import 'package:medijoddha/view_models/subject_chapter_topic_question/subject_chapter_topic_question_view_model.dart';
-import 'package:medijoddha/views/subject_chapter_topic_question/widgets/chapter_options.dart';
+import 'package:medijoddha/view_models/chapter/chapter_question_view_model.dart';
+import 'package:medijoddha/views/chapter/widgets/exam/chapter_option.dart';
 import 'package:provider/provider.dart';
 
 class ChapterExamCard extends StatelessWidget {
@@ -15,8 +15,8 @@ class ChapterExamCard extends StatelessWidget {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
-    final subjectChapterTopicQuestionViewModel = Provider.of<SubjectChapterTopicQuestionViewModel>(context,listen: false);
-    var question = subjectChapterTopicQuestionViewModel.questions.first.questions![index];
+    final chapterQuestionViewModel = Provider.of<ChapterQuestionViewModel>(context,listen: false);
+    var question = chapterQuestionViewModel.questions.first.questions![index];
     return Container(
       width: width,
       margin: EdgeInsets.symmetric(vertical: height * 0.02,horizontal: width * 0.05),
@@ -38,7 +38,7 @@ class ChapterExamCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: CustomText(text: 'Question: ${index+1}/${subjectChapterTopicQuestionViewModel.questions.first.questions!.length}', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w500),
+                child: CustomText(text: 'Question: ${index+1}/${chapterQuestionViewModel.questions.first.questions!.length}', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w500),
               ),
               SizedBox(width: width * 0.05),
               const CustomText(text: 'More', color: Color.fromRGBO(187, 22, 22, 1), fontSize: 12, fontWeight: FontWeight.w600)
@@ -54,10 +54,11 @@ class ChapterExamCard extends StatelessWidget {
               SizedBox(height: height * 0.02),
             ],
           ): const SizedBox(),
-          ChapterOptions(questionId: question.id!, text: question.option1),
-          ChapterOptions(questionId: question.id!, text: question.option2),
-          ChapterOptions(questionId: question.id!, text: question.option3),
-          ChapterOptions(questionId: question.id!, text: question.option4),
+          ChapterOptions(questionId: question.id!, text: question.option1 ?? ''),
+          ChapterOptions(questionId: question.id!, text: question.option2 ?? ''),
+          ChapterOptions(questionId: question.id!, text: question.option3?? ''),
+          ChapterOptions(questionId: question.id!, text: question.option4?? ''),
+          ChapterOptions(questionId: question.id!, text: question.option5?? ''),
         ],
       ),
     );

@@ -16,4 +16,14 @@ class AllTopicsRepository {
       throw Failure(error.message);
     }
   }
+
+  Future<TopicsModel> fetchAllTopics() async{
+    try{
+      var response = await _networkServiceApi.getApi(ApiEndpoints.allTopics);
+      return TopicsModel.fromJson(response);
+    }on Failure catch(error){
+      throw Failure(error.message);
+    }
+  }
+
 }

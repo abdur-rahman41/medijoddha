@@ -10,7 +10,9 @@ class ApiEndpoints {
   static String sendOtp = '$baseUrl/auth/forgot/otp';
   static String verifyOtp = '$baseUrl/auth/forgot/verify';
   static String chapters = '$baseUrl/chapters?page=';
+  static String allChapters = '$baseUrl/chapters';
   static String topics = '$baseUrl/topics?page=';
+  static String allTopics = '$baseUrl/topics';
   static String board = '$baseUrl/boards';
   static String schoolCollegeUrl = '$baseUrl/school-colleges';
   static String university = '$baseUrl/universities';
@@ -18,6 +20,7 @@ class ApiEndpoints {
   static String schoolCollegeQuestion = '$baseUrl/school-college-questions/school/';
   static String universityQuestion = '$baseUrl/university-questions/university/';
   static String subjectChpaterTopicQuestion = '$baseUrl/questions/subject/';
+  static String chapterQuestion = '$baseUrl/questions/subject/';
   static String modelTests = '$baseUrl/model-tests?page=';
   static String modelTestQuestions = '$baseUrl/model-tests/';
   static String doubtClearQuestion = '$baseUrl/doubt-clear-questions';
@@ -31,5 +34,11 @@ class ApiEndpoints {
   static String allCourse = '$baseUrl/courses?page=1&limit=100000';
   static String banner = '$baseUrl/banners';
   static String flashCardQuestion = '$baseUrl/flashcards?subject_id=';
+  static String allSubject = '$baseUrl/course-subject/course/';
+  static String allSubjectWithoutCourseId = '$baseUrl/subjects';
+  static String topicMnemonics = '$baseUrl/mnemonics/topic/';
+  static String chapterMnemonics = '$baseUrl/mnemonics/chapter/';
+  static String subjectMnemonics = '$baseUrl/mnemonics/subject/';
+  static String referenceBook = '$baseUrl/book-refs/subject/';
 
 } 

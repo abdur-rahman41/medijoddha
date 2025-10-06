@@ -3,6 +3,7 @@ import 'package:medijoddha/view_models/auth/student/student_sign_up_view_model.d
 import 'package:medijoddha/view_models/banner/banner_view_model.dart';
 import 'package:medijoddha/view_models/board/board_view_model.dart';
 import 'package:medijoddha/view_models/chapter/all_chapter_view_model.dart';
+import 'package:medijoddha/view_models/chapter/chapter_question_view_model.dart';
 import 'package:medijoddha/view_models/chapter/chapter_view_model.dart';
 import 'package:medijoddha/view_models/constant/id_view_model.dart';
 import 'package:medijoddha/view_models/courses/course_view_model.dart';
@@ -15,6 +16,7 @@ import 'package:medijoddha/view_models/flashcard/flash_card_question_view_model.
 import 'package:medijoddha/view_models/medical_admission/medical_admission_process_view_model.dart';
 import 'package:medijoddha/view_models/medical_admission/medical_college_view_model.dart';
 import 'package:medijoddha/view_models/medical_admission/medical_notice_view_model.dart';
+import 'package:medijoddha/view_models/mnemonics/mnemonics_view_model.dart';
 import 'package:medijoddha/view_models/model_test/model_test_question_view_model.dart';
 import 'package:medijoddha/view_models/model_test/model_test_view_model.dart';
 import 'package:medijoddha/view_models/program/program_view_model.dart';

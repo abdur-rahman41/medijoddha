@@ -5,10 +5,10 @@ import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/subject_chapter_topic_question/subject_chapter_topic_question_view_model.dart';
 import 'package:provider/provider.dart';
 
-class ChapterOptions extends StatelessWidget {
+class ChapterOptions2 extends StatelessWidget {
   final int questionId;
   final String text;
-  const ChapterOptions({super.key, required this.questionId, required this.text});
+  const ChapterOptions2({super.key, required this.questionId, required this.text});
 
   @override
   Widget build(BuildContext context) {

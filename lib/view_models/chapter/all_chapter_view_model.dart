@@ -8,6 +8,7 @@ class AllChapterViewModel extends ChangeNotifier{
 
   List<ChapterModel> chapters = <ChapterModel>[];
   Map<String,int> chapterMap = <String,int>{};
+  Map<int,String> chapterIdMap = <int,String>{};
   UiStatus uiStatus = UiStatus.initial;
   String message = '';
   final _allChapterRepository = AllChapterRepository();
@@ -22,6 +23,31 @@ class AllChapterViewModel extends ChangeNotifier{
       chapters.add(response);
       for(var element in response.chapters!){
         chapterMap[element.name.toString()] = element.id!;
+        chapterIdMap[element.id!] = element.name.toString();
+      }
+      uiStatus = UiStatus.success;
+    }on Failure catch(error){
+      uiStatus = UiStatus.error;
+      message = error.message;
+      debugPrint('Error on fetch chapter: $message');
+    }catch(error){
+      uiStatus = UiStatus.error;
+      message = 'Something went wrong.Please try again.';
+      debugPrint('Error on fetch chapter: $message');
+    }
+    notifyListeners();
+  }
+
+  Future<void> fetchAllchaptersWithoutSubjectId() async{
+    try{
+      uiStatus = UiStatus.loading;
+      notifyListeners();
+      var response = await _allChapterRepository.fetchAllChaptersWithoutSubjectId();
+      chapters.clear();
+      chapters.add(response);
+      for(var element in response.chapters!){
+        chapterMap[element.name.toString()] = element.id!;
+        chapterIdMap[element.id!] = element.name.toString();
       }
       uiStatus = UiStatus.success;
     }on Failure catch(error){
@@ -41,6 +67,7 @@ class AllChapterViewModel extends ChangeNotifier{
     message = '';
     chapters.clear();
     chapterMap.clear();
+    chapterIdMap.clear();
   }
 
 }

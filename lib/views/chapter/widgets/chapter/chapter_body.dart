@@ -3,8 +3,8 @@ import 'package:medijoddha/data/status/ui_status.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/chapter/chapter_view_model.dart';
-import 'package:medijoddha/views/chapter/widgets/chapter_card.dart';
-import 'package:medijoddha/views/chapter/widgets/chapter_loading.dart';
+import 'package:medijoddha/views/chapter/widgets/chapter/chapter_card.dart';
+import 'package:medijoddha/views/chapter/widgets/chapter/chapter_loading.dart';
 import 'package:provider/provider.dart';
 
 class ChapterBody extends StatefulWidget {
@@ -50,6 +50,7 @@ class _ChapterBodyState extends State<ChapterBody> {
           itemBuilder: (context, index) {
             return ChapterCard(
               chapterId: chapterViewModel.chapters.first.chapters![index].id!,
+              subjectId: chapterViewModel.chapters.first.chapters![index].subjectId!,
               title: chapterViewModel.chapters.first.chapters![index].title.toString(),
               description: chapterViewModel.chapters.first.chapters![index].shortDes.toString(),
             );

@@ -23,13 +23,14 @@ class TopicsBody extends StatelessWidget {
             itemCount: topicsViewModel.topics.first.topics!.length,
             padding: EdgeInsets.zero,
             itemBuilder: (context, index) {
-              return topicsViewModel.topics.first.topics![index].chapterId == topicsViewModel.chapterId ?
+              return 
+              //topicsViewModel.topics.first.topics![index].chapterId == topicsViewModel.chapterId ?
               TopicsCard(
                 index: index,
                 topics: Topics(
                   chapterId: topicsViewModel.topics.first.topics![index].chapterId,
                   id: topicsViewModel.topics.first.topics![index].id,
-                  image: topicsViewModel.topics.first.topics![index].image,
+                  image: topicsViewModel.topics.first.topics![index].image.toString(),
                   isDraft: topicsViewModel.topics.first.topics![index].isDraft,
                   isPublished: topicsViewModel.topics.first.topics![index].isPublished,
                   name: topicsViewModel.topics.first.topics![index].name,
@@ -38,7 +39,7 @@ class TopicsBody extends StatelessWidget {
                   updatedAt: topicsViewModel.topics.first.topics![index].updatedAt,
                   createdAt: topicsViewModel.topics.first.topics![index].createdAt,
                 ),
-              ) : const SizedBox();
+              );// : const SizedBox();
             },
           ) : topicsViewModel.uiStatus == UiStatus.loading ?
           const TopicsLoading() :

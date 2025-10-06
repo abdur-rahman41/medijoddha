@@ -37,11 +37,11 @@ class _TopicsState extends State<Topics> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return const Scaffold(
       body: Column(
         children: [
-         CustomTop(title: topicsViewModel!.chapterName),
-         const TopicsBody(),
+         CustomTop(title: 'Topics'),
+         TopicsBody(),
         ],
       ),
     );
