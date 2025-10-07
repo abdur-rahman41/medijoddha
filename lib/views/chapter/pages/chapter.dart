@@ -11,7 +11,7 @@ class Chapter extends StatelessWidget {
     return const Scaffold(
       body: Column(
         children: [
-          CustomTop(title: 'Chapter Wise MCQ'),
+          CustomTop(title: 'Chapters'),
           Expanded(
             child: SingleChildScrollView(
               child: Column(

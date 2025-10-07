@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/model/topics/topics_model.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
-import 'package:medijoddha/view_models/subject_chapter_topic_question/subject_chapter_topic_question_view_model.dart';
+import 'package:medijoddha/view_models/reference_book/book_reference_question_view_model.dart';
 import 'package:provider/provider.dart';
 
 class TopicsCard extends StatelessWidget {
@@ -16,11 +18,11 @@ class TopicsCard extends StatelessWidget {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
-    final subjectChapterTopicQuestionViewModel = Provider.of<SubjectChapterTopicQuestionViewModel>(context,listen: false);
+    final bookReferenceQuestionViewModel = Provider.of<BookReferenceQuestionViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
-        subjectChapterTopicQuestionViewModel.topicId = topics.id!;
-        subjectChapterTopicQuestionViewModel.fetchQuestionsOnPressed(context);
+        bookReferenceQuestionViewModel.topicId = topics.id;
+        GoRouter.of(context).pushNamed(RouteConstants.referenceBook);
       },
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.01),

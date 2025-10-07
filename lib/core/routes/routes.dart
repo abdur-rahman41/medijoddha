@@ -46,6 +46,8 @@ import 'package:medijoddha/views/doubt_clear_question/pages/ask_question.dart';
 import 'package:medijoddha/views/doubt_clear_question/pages/doubt_clear.dart';
 import 'package:medijoddha/views/question_and_answer/pages/question_details.dart';
 import 'package:medijoddha/views/question_and_answer/pages/topic_wise_question.dart';
+import 'package:medijoddha/views/reference_book/pages/reference_book.dart';
+import 'package:medijoddha/views/reference_book/pages/reference_book_exam.dart';
 import 'package:medijoddha/views/reset_password/pages/reset_password.dart';
 import 'package:medijoddha/views/reset_password/pages/send_otp.dart';
 import 'package:medijoddha/views/reset_password/pages/verify_otp.dart';
@@ -953,6 +955,36 @@ final router = GoRouter(
       name: RouteConstants.chapterExam,
       pageBuilder: (context, state) => CustomTransitionPage(
         child: const ChapterExam(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/referenceBook',
+      name: RouteConstants.referenceBook,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const ReferenceBook(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/referenceBookExam',
+      name: RouteConstants.referenceBookExam,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const ReferenceBookExam(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
           return SlideTransition(

@@ -2,6 +2,8 @@ import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/global_navigator.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/images/app_images.dart';
+import 'package:medijoddha/view_models/chapter/chapter_view_model.dart';
+import 'package:provider/provider.dart';
 
 class FreeSectionData {
 
@@ -16,7 +18,9 @@ class FreeSectionData {
   };
 
   static void freeSectionNavigation(int index){
+    final chapterViewModel = Provider.of<ChapterViewModel>(globalNavigatorKey.currentContext!,listen: false);
     if(index==0){
+      chapterViewModel.isTopicPage = false;
       GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.chapter);
     }else if(index==1){
 

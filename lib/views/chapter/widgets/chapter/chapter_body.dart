@@ -53,6 +53,7 @@ class _ChapterBodyState extends State<ChapterBody> {
               subjectId: chapterViewModel.chapters.first.chapters![index].subjectId!,
               title: chapterViewModel.chapters.first.chapters![index].title.toString(),
               description: chapterViewModel.chapters.first.chapters![index].shortDes.toString(),
+              isTopicPage: chapterViewModel.isTopicPage,
             );
           },
         ) : chapterViewModel.uiStatus == UiStatus.loading ?

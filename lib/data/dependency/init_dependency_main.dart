@@ -37,6 +37,8 @@ class InitDependencyMain {
     ChangeNotifierProvider(create: (context) => AllTopicsViewModel()),
     ChangeNotifierProvider(create: (context) => MnemonicsViewModel()),
     ChangeNotifierProvider(create: (context) => ChapterQuestionViewModel()),
-
+    ChangeNotifierProvider(create: (context) => ReferenceBookViewModel()),
+    ChangeNotifierProvider(create: (context) => BookReferenceQuestionViewModel()),
+    ChangeNotifierProvider(create: (context) => StudentProfileViewModel()),
   ];
 }

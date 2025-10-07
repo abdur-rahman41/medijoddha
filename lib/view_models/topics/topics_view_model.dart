@@ -12,6 +12,7 @@ class TopicsViewModel extends ChangeNotifier{
   String message = '';
   final _topicsRepository = TopicsRepository();
   int? chapterId;
+  int? subjectId;
   String chapterName = '';
 
   Future<void> fetchTopics() async{

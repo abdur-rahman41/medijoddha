@@ -40,5 +40,7 @@ class ApiEndpoints {
   static String chapterMnemonics = '$baseUrl/mnemonics/chapter/';
   static String subjectMnemonics = '$baseUrl/mnemonics/subject/';
   static String referenceBook = '$baseUrl/book-refs/subject/';
+  static String referenceBookQuestion = '$baseUrl/questions/topic/';
+  static String studentProfile = '$baseUrl/auth/profile';
 
 } 

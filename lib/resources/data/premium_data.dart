@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/images/app_images.dart';
+import 'package:medijoddha/view_models/chapter/chapter_view_model.dart';
+import 'package:provider/provider.dart';
 
 class PremiumData {
 
@@ -19,6 +21,7 @@ class PremiumData {
   };
 
   static premiumNavigator(int index,BuildContext context){
+    final chapterViewModel = Provider.of<ChapterViewModel>(context,listen: false);
     if(index==0){
 
     }else if(index==1){
@@ -26,7 +29,8 @@ class PremiumData {
     }else if(index==2){
       GoRouter.of(context).pushNamed(RouteConstants.doubtClear);
     }else if(index==3){
-      GoRouter.of(context).pushNamed(RouteConstants.topics);
+      chapterViewModel.isTopicPage = true;
+      GoRouter.of(context).pushNamed(RouteConstants.chapter);
     }else if(index==4){
       GoRouter.of(context).pushNamed(RouteConstants.examMaker);
     }else if(index==5){

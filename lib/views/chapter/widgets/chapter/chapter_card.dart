@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/chapter/chapter_question_view_model.dart';
+import 'package:medijoddha/view_models/topics/topics_view_model.dart';
 import 'package:provider/provider.dart';
 
 class ChapterCard extends StatelessWidget {
@@ -10,7 +13,8 @@ class ChapterCard extends StatelessWidget {
   final int subjectId;
   final String title;
   final String description;
-  const ChapterCard({super.key, required this.chapterId, required this.title, required this.description, required this.subjectId});
+  final bool isTopicPage;
+  const ChapterCard({super.key, required this.chapterId, required this.title, required this.description, required this.subjectId, required this.isTopicPage});
 
   @override
   Widget build(BuildContext context) {
@@ -18,12 +22,18 @@ class ChapterCard extends StatelessWidget {
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
     final chapterQuestionViewModel = Provider.of<ChapterQuestionViewModel>(context,listen: false);
+    final topicsViewModel = Provider.of<TopicsViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
-        chapterQuestionViewModel.chapterId = chapterId;
-        chapterQuestionViewModel.subjectId = subjectId;
-        chapterQuestionViewModel.fetchQuestionsOnPressed(context);
-        
+        if(!isTopicPage){
+          chapterQuestionViewModel.chapterId = chapterId;
+          chapterQuestionViewModel.subjectId = subjectId;
+          chapterQuestionViewModel.fetchQuestionsOnPressed(context);
+        }else{
+          topicsViewModel.chapterId = chapterId;
+          topicsViewModel.subjectId = subjectId;
+          GoRouter.of(context).pushNamed(RouteConstants.topics);
+        } 
       },
       child: Container(
         margin: EdgeInsets.symmetric(vertical: height * 0.01,horizontal: width * 0.05),
