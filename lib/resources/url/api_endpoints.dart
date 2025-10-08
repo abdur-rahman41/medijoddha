@@ -42,5 +42,7 @@ class ApiEndpoints {
   static String referenceBook = '$baseUrl/book-refs/subject/';
   static String referenceBookQuestion = '$baseUrl/questions/topic/';
   static String studentProfile = '$baseUrl/auth/profile';
+  static String studentProfileEdit = '$baseUrl/auth/profile';
+  static String testResultSubmit = '$baseUrl/live-test-results';
 
 } 

@@ -8,15 +8,18 @@ import 'package:provider/provider.dart';
 
 class AppBaseController {
 
-  void fetchRequiredAppInfo(BuildContext context) async{
+  void fetchRequiredAppInfo(BuildContext context,bool isLoading) async{
     final navigator = Navigator.of(context);
     final goRouter = GoRouter.of(context);
     final studentProfileViewModel = Provider.of<StudentProfileViewModel>(context,listen: false);
     await studentProfileViewModel.fetchStudentProfile();
-    navigator.pop();
+    if(isLoading){
+      navigator.pop();
+    }
     if(studentProfileViewModel.uiStatus == UiStatus.success){
-      goRouter.pushNamed(RouteConstants.rootpage);
+      goRouter.goNamed(RouteConstants.rootpage);
     }else{
+      goRouter.goNamed(RouteConstants.signIn);
       errorMessage('Something went wrong.Please try again');
     }
   }

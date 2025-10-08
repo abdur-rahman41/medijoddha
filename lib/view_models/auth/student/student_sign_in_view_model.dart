@@ -28,7 +28,7 @@ class StudentSignInViewModel extends ChangeNotifier{
     );
     await _signIn(signInModel.toJson());
     if(uiStatus == UiStatus.success){
-      appBaseController.fetchRequiredAppInfo(context);
+      appBaseController.fetchRequiredAppInfo(context,true);
     }else{
       navigator.pop();
       errorMessage(message);

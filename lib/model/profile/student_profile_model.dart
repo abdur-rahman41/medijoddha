@@ -19,7 +19,7 @@ class StudentProfileModel {
 class User {
 	int? id;
 	String? fullName;
-	String? image;
+	dynamic image;
 	dynamic institutionType;
 	dynamic institutionName;
 	dynamic className;

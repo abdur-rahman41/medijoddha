@@ -40,5 +40,6 @@ class InitDependencyMain {
     ChangeNotifierProvider(create: (context) => ReferenceBookViewModel()),
     ChangeNotifierProvider(create: (context) => BookReferenceQuestionViewModel()),
     ChangeNotifierProvider(create: (context) => StudentProfileViewModel()),
+    ChangeNotifierProvider(create: (context) => StudentProfileEditViewModel()),
   ];
 }
