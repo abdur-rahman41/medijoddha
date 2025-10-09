@@ -9,15 +9,14 @@ class ModelTestExamBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final modelTestQuestionViewModel = Provider.of<ModelTestQuestionViewModel>(context,listen: false);
-    return Expanded(
-      child: ListView.builder(
-        shrinkWrap: true,
-        itemCount: modelTestQuestionViewModel.questions.first.questions!.length,
-        padding: EdgeInsets.zero,
-        itemBuilder: (context, index) {
-          return ModelTestExamCard(index: index);
-        },
-      ),
+    return ListView.builder(
+      shrinkWrap: true,
+      padding: EdgeInsets.zero,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: modelTestQuestionViewModel.questions.first.questions!.length,
+      itemBuilder: (context, index) {
+        return ModelTestExamCard(index: index);
+      },
     );
   }
 }

@@ -16,10 +16,10 @@ class TestResultSubmitViewModel extends ChangeNotifier{
   final _testResultRepository = TestResultRepository();
   int? userId;
   int? testId;
-  int? rightAnswer;
-  int? wrongAnswer;
-  int? skipped;
-  double? marks;
+  int rightAnswer = 0;
+  int wrongAnswer = 0;
+  int skipped = 0;
+  double marks = 0;
   int? timeDuration;
 
   Future<void> submitAnswerOnPressed(BuildContext context,) async{
@@ -61,6 +61,16 @@ class TestResultSubmitViewModel extends ChangeNotifier{
       message = 'Something went wrong.Please try again later';
       debugPrint('Error on submit test result: $error');
     }
+  }
+
+  void clear(){
+    userId = 0;
+    testId = 0;
+    rightAnswer = 0;
+    wrongAnswer = 0;
+    skipped = 0;
+    marks = 0;
+    timeDuration = 0;
   }
 
 }

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/images/app_images.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/button/primary_button.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/reusable/widgets/app_logo.dart';
+import 'package:medijoddha/reusable/widgets/main_loading.dart';
+import 'package:medijoddha/view_models/app/app_base_controller.dart';
 
 class RegistrationSuccess extends StatelessWidget {
   const RegistrationSuccess({super.key});
@@ -15,6 +15,7 @@ class RegistrationSuccess extends StatelessWidget {
   Widget build(BuildContext context) {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
+    final appBaseController = AppBaseController();
     return Scaffold(
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: width * 0.05),
@@ -32,7 +33,8 @@ class RegistrationSuccess extends StatelessWidget {
             SizedBox(height: height * 0.05),
             PrimaryButton(
               onPressed: (){
-                GoRouter.of(context).pushNamed(RouteConstants.rootpage);
+                mainLoading(context);
+                appBaseController.fetchRequiredAppInfo(context,true);
               }, 
               title: 'Go To Home',
             ),

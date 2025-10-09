@@ -8,7 +8,8 @@ import 'package:provider/provider.dart';
 class ModelTestCard extends StatelessWidget {
   final int modelTestId;
   final String title;
-  const ModelTestCard({super.key, required this.modelTestId, required this.title});
+  final String subTitle;
+  const ModelTestCard({super.key, required this.modelTestId, required this.title, required this.subTitle});
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +20,7 @@ class ModelTestCard extends StatelessWidget {
     return GestureDetector(
       onTap: (){
         modelTestQuestionViewModel.modelTestId = modelTestId;
+         modelTestQuestionViewModel.modelTestName = title;
         modelTestQuestionViewModel.fetchQuestionOnPressed(context);
       },
       child: Container(
@@ -39,7 +41,14 @@ class ModelTestCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
-              child: CustomText(text: title, color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomText(text: title, color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
+                  SizedBox(height: height * 0.002),
+                  CustomText(text: subTitle, color: Colors.red, fontSize: 12, fontWeight: FontWeight.w500),
+                ],
+              ),
             ),
             SizedBox(width: width * 0.05),
             Icon(Icons.arrow_forward_ios_rounded,size: scaleFactor * 20,color: AppColor.boxText),

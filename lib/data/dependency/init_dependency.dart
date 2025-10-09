@@ -32,6 +32,7 @@ import 'package:medijoddha/view_models/school_college_question/school_college_qu
 import 'package:medijoddha/view_models/subject/all_subject_view_model.dart';
 import 'package:medijoddha/view_models/subject/subject_view_model.dart';
 import 'package:medijoddha/view_models/subject_chapter_topic_question/subject_chapter_topic_question_view_model.dart';
+import 'package:medijoddha/view_models/test/timer_controller_view_model.dart';
 import 'package:medijoddha/view_models/topics/all_topics_view_model.dart';
 import 'package:medijoddha/view_models/topics/topics_view_model.dart';
 import 'package:medijoddha/view_models/university/university_view_model.dart';

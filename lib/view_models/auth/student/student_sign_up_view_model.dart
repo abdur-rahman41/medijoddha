@@ -7,6 +7,7 @@ import 'package:medijoddha/model/auth/student/student_sign_up_model.dart';
 import 'package:medijoddha/repository/student/student_sign_up_repository.dart';
 import 'package:medijoddha/reusable/widgets/error_message.dart';
 import 'package:medijoddha/reusable/widgets/main_loading.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class StudentSignUpViewModel extends ChangeNotifier{
 
@@ -29,7 +30,7 @@ class StudentSignUpViewModel extends ChangeNotifier{
     await _studentSignUp(studentSignUpModel.toJson());
     navigator.pop();
     if(uiStatus == UiStatus.success){
-      gorouter.pushNamed(RouteConstants.registrationSuccess);
+      gorouter.goNamed(RouteConstants.registrationSuccess);
     }else{
       errorMessage(message);
     }
@@ -38,8 +39,10 @@ class StudentSignUpViewModel extends ChangeNotifier{
   Future<void> _studentSignUp(var data) async{
     try{
       uiStatus = UiStatus.loading;
+      SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
       notifyListeners();
       var response = await _studentSignUpRepository.studentSignUp(data);
+      sharedPreferences.setString('authorization', response.token.toString());
       message = response.message.toString();
       uiStatus = UiStatus.success;
     }on Failure catch(error){

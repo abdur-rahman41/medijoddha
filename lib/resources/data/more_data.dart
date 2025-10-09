@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/images/app_images.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class MoreData {
 
@@ -21,7 +22,8 @@ class MoreData {
     AppImages.logout : 'Logout',
   };
 
-  static void morePageNavigation(BuildContext context,int index){
+  static void morePageNavigation(BuildContext context,int index) async{
+    final goRouter = GoRouter.of(context);
     if(index==0){
       GoRouter.of(context).pushNamed(RouteConstants.medicalAdmissionInformation);
     }else if(index==1){
@@ -30,6 +32,10 @@ class MoreData {
       GoRouter.of(context).pushNamed(RouteConstants.flashCard);
     }else if(index==3){
       GoRouter.of(context).pushNamed(RouteConstants.mnemonics);
+    }else if(index==12){
+      SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+      sharedPreferences.remove('authorization');
+      goRouter.goNamed(RouteConstants.signIn);
     }
   }
 

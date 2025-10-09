@@ -8,7 +8,8 @@ import 'package:provider/provider.dart';
 class ChapterOptions extends StatelessWidget {
   final int questionId;
   final String text;
-  const ChapterOptions({super.key, required this.questionId, required this.text});
+  final String answer;
+  const ChapterOptions({super.key, required this.questionId, required this.text, required this.answer});
 
   @override
   Widget build(BuildContext context) {

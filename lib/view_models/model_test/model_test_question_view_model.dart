@@ -16,6 +16,7 @@ class ModelTestQuestionViewModel extends ChangeNotifier{
   String message = '';
   final _modelTestQuestionRepository = ModelTestQuestionRepository();
   int? modelTestId;
+  String modelTestName = '';
 
   Future<void> fetchQuestionOnPressed(BuildContext context) async{
     final navigator = Navigator.of(context);
@@ -23,8 +24,10 @@ class ModelTestQuestionViewModel extends ChangeNotifier{
     mainLoading(context);
     await _fetchQuestions();
     navigator.pop();
-    if(uiStatus == UiStatus.success){
+    if(uiStatus == UiStatus.success && questions.first.questions!.isNotEmpty){
       goRouter.pushNamed(RouteConstants.modelTestExam);
+    }else if(uiStatus == UiStatus.success && questions.first.questions!.isEmpty){
+      errorMessage('No Exam Found');
     }else{
       errorMessage(message);
     }

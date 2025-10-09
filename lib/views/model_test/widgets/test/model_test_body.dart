@@ -22,11 +22,11 @@ class ModelTestBody extends StatelessWidget {
             controller: modelTestViewModel.scrollController,
             itemCount: modelTestViewModel.modelTests.first.modelTests!.length,
             padding: EdgeInsets.zero,
-            physics: const NeverScrollableScrollPhysics(),
             itemBuilder: (context, index) {
               return ModelTestCard(
                 modelTestId: modelTestViewModel.modelTests.first.modelTests![index].id!,
                 title: modelTestViewModel.modelTests.first.modelTests![index].title.toString(),
+                subTitle: modelTestViewModel.modelTests.first.modelTests![index].typeName.toString(),
               );
             },
           ) : modelTestViewModel.uiStatus == UiStatus.loading ?
