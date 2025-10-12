@@ -11,6 +11,7 @@ import 'package:medijoddha/view_models/board_question/board_question_view_model.
 import 'package:medijoddha/view_models/doubt_clear_question/add_doubt_clear_question_view_model.dart';
 import 'package:medijoddha/view_models/doubt_clear_question/doubt_question_answer_view_model.dart';
 import 'package:medijoddha/view_models/doubt_clear_question/doubt_question_view_model.dart';
+import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:medijoddha/view_models/exam_maker/exam_maker_view_model.dart';
 import 'package:medijoddha/view_models/flashcard/flash_card_question_view_model.dart';
 import 'package:medijoddha/view_models/medical_admission/medical_admission_process_view_model.dart';

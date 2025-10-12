@@ -20,6 +20,8 @@ class SignInBody extends StatefulWidget {
 class _SignInBodyState extends State<SignInBody> {
 
   StudentSignInViewModel? studentSignInViewModel;
+  final mobileNumber = TextEditingController();
+  final password = TextEditingController();
 
   @override
   void didChangeDependencies() {
@@ -29,6 +31,8 @@ class _SignInBodyState extends State<SignInBody> {
 
   @override
   void dispose() {
+    mobileNumber.dispose();
+    password.dispose();
     studentSignInViewModel!.clear();
     super.dispose();
   }
@@ -42,9 +46,9 @@ class _SignInBodyState extends State<SignInBody> {
       child: Column(
         children: [
           SizedBox(height: height * 0.05),
-          CustomNumberTextField(controller: studentSignInViewModel!.mobileNumber, hintText: 'Mobile Number', title: 'Mobile Number'),
+          CustomNumberTextField(controller: mobileNumber, hintText: 'Mobile Number', title: 'Mobile Number'),
           SizedBox(height: height * 0.02),
-          PasswordTextField(controller: studentSignInViewModel!.password, hintText: 'Password', title: 'Password'),
+          PasswordTextField(controller: password, hintText: 'Password', title: 'Password'),
           SizedBox(height: height * 0.02),
           Align(
             alignment: Alignment.centerRight,
@@ -58,7 +62,7 @@ class _SignInBodyState extends State<SignInBody> {
           SizedBox(height: height * 0.1),
           PrimaryButton(
             onPressed: (){
-              studentSignInViewModel!.studentSignIn(context);
+              studentSignInViewModel!.studentSignIn(context,mobileNumber.text,password.text);
               //GoRouter.of(context).pushNamed(RouteConstants.rootpage);
             },
             title: 'Sign In',

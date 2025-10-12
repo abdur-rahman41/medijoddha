@@ -203,7 +203,7 @@ class NetworkServiceApi extends BaseServiceApi{
       case 201 :
         return jsonDecode(response.body.toString());
       default:
-        throw Failure(res.errors!.first.msg.toString());
+        throw Failure(res.error!.toString());
     }
   }
 

@@ -4,6 +4,7 @@ import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
+import 'package:medijoddha/reusable/exam/exam_mode_dialog.dart';
 import 'package:medijoddha/view_models/chapter/chapter_question_view_model.dart';
 import 'package:medijoddha/view_models/topics/topics_view_model.dart';
 import 'package:provider/provider.dart';
@@ -28,12 +29,11 @@ class ChapterCard extends StatelessWidget {
         if(!isTopicPage){
           chapterQuestionViewModel.chapterId = chapterId;
           chapterQuestionViewModel.subjectId = subjectId;
-          chapterQuestionViewModel.fetchQuestionsOnPressed(context);
         }else{
           topicsViewModel.chapterId = chapterId;
           topicsViewModel.subjectId = subjectId;
-          GoRouter.of(context).pushNamed(RouteConstants.topics);
         } 
+        examModeDialog(context, () => !isTopicPage ? chapterQuestionViewModel.fetchQuestionsOnPressed(context) : GoRouter.of(context).pushNamed(RouteConstants.topics));
       },
       child: Container(
         margin: EdgeInsets.symmetric(vertical: height * 0.01,horizontal: width * 0.05),

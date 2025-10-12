@@ -14,25 +14,30 @@ class StudentSignUpViewModel extends ChangeNotifier{
   String message = '';
   UiStatus uiStatus = UiStatus.initial;
   final _studentSignUpRepository = StudentSignUpRepository();
-  TextEditingController fullName = TextEditingController();
-  TextEditingController mobileNumber = TextEditingController();
-  TextEditingController password = TextEditingController();
 
-  Future<void> studentSignUpOnPressed(BuildContext context) async{
-    final gorouter = GoRouter.of(context);
-    final navigator = Navigator.of(context);
-    mainLoading(context);
-    StudentSignUpModel studentSignUpModel = StudentSignUpModel(
-      fullName: fullName.text,
-      mobileNumber: mobileNumber.text,
-      password: password.text,
-    );
-    await _studentSignUp(studentSignUpModel.toJson());
-    navigator.pop();
-    if(uiStatus == UiStatus.success){
-      gorouter.goNamed(RouteConstants.registrationSuccess);
+  Future<void> studentSignUpOnPressed(BuildContext context,String fullName,String mobileNumber,String password) async{
+    if(fullName.isEmpty){
+      errorMessage("Full name can't be empty");
+    }else if(mobileNumber.isEmpty){
+      errorMessage("Mobile number can't be empty");
+    }else if(password.isEmpty){
+      errorMessage("Password can't be empty");
     }else{
-      errorMessage(message);
+      final gorouter = GoRouter.of(context);
+      final navigator = Navigator.of(context);
+      mainLoading(context);
+      StudentSignUpModel studentSignUpModel = StudentSignUpModel(
+        fullName: fullName,
+        mobileNumber: mobileNumber,
+        password: password,
+      );
+      await _studentSignUp(studentSignUpModel.toJson());
+      navigator.pop();
+      if(uiStatus == UiStatus.success){
+        gorouter.goNamed(RouteConstants.registrationSuccess);
+      }else{
+        errorMessage(message);
+      }
     }
   }
 
@@ -52,15 +57,12 @@ class StudentSignUpViewModel extends ChangeNotifier{
     }catch(error){
       uiStatus = UiStatus.error;
       message = 'Something went wrong.Please try again.';
-      debugPrint('Error on sign up: $message');
+      debugPrint('Error on sign up: $error');
     }
     notifyListeners();
   }
 
   void clear(){
-    fullName.dispose();
-    mobileNumber.dispose();
-    password.dispose();
     message = '';
     uiStatus = UiStatus.initial;
   }

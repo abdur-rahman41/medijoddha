@@ -21,6 +21,9 @@ class SignUpBody extends StatefulWidget {
 class _SignUpBodyState extends State<SignUpBody> {
 
   StudentSignUpViewModel? studentSignUpViewModel;
+  final fullName = TextEditingController();
+  final mobileNumber = TextEditingController();
+  final password = TextEditingController();
 
   @override
   void didChangeDependencies() {
@@ -30,6 +33,9 @@ class _SignUpBodyState extends State<SignUpBody> {
 
   @override
   void dispose() {
+    fullName.dispose();
+    mobileNumber.dispose();
+    password.dispose();
     studentSignUpViewModel!.clear();
     super.dispose();
   }
@@ -43,7 +49,7 @@ class _SignUpBodyState extends State<SignUpBody> {
       child: Column(
         children: [
           SizedBox(height: height * 0.05),
-          CustomTextField(controller: studentSignUpViewModel!.fullName, hintText: 'Full Name', title: 'Full Name'),
+          CustomTextField(controller: fullName, hintText: 'Full Name', title: 'Full Name'),
           // SizedBox(height: height * 0.02),
           // CustomDropDown(dropDownItem: const ['Dhaka College','Ideal College'], hintText: 'Institution', title: 'College/School/Admission', initialValue: '', onChanged: (value){}),
           // SizedBox(height: height * 0.02),
@@ -51,15 +57,15 @@ class _SignUpBodyState extends State<SignUpBody> {
           // SizedBox(height: height * 0.02),
           // CustomDropDown(dropDownItem: const ['10','9','8','7','6'], hintText: 'Select Class', title: 'Select Class', initialValue: '', onChanged: (value){}),
           SizedBox(height: height * 0.02),
-          CustomNumberTextField(controller: studentSignUpViewModel!.mobileNumber, hintText: 'Mobile Number', title: 'Mobile Number'),
+          CustomNumberTextField(controller: mobileNumber, hintText: 'Mobile Number', title: 'Mobile Number'),
           SizedBox(height: height * 0.02),
-          PasswordTextField(controller: studentSignUpViewModel!.password, hintText: 'Password', title: 'Password'),
+          PasswordTextField(controller: password, hintText: 'Password', title: 'Password'),
           // SizedBox(height: height * 0.02),
           // MultilineCustomTextField(controller: TextEditingController(), hintText: 'How do you know about us', title: 'How do you know about us'),
           SizedBox(height: height * 0.1),
           PrimaryButton(
             onPressed: (){
-              studentSignUpViewModel!.studentSignUpOnPressed(context);
+              studentSignUpViewModel!.studentSignUpOnPressed(context,fullName.text,mobileNumber.text,password.text);
             }, 
             title: 'Sign Up',
           ),

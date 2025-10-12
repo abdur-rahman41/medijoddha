@@ -14,7 +14,7 @@ class CourseLoading extends StatelessWidget {
       shrinkWrap: true,
       itemCount: 20,
       physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsets.only(top: height * 0.02),
+      padding: EdgeInsets.only(top: height * 0.0),
       itemBuilder: (context, index) {
         return CustomShimmer(
           child: Container(

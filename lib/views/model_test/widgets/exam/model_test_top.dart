@@ -38,7 +38,7 @@ class _ModelTestTopState extends State<ModelTestTop> {
 
   @override
   void dispose() {
-   // timerControllerViewModel!.formattedTime = '00:00:00';
+    timerControllerViewModel!.disposeTimer();
     super.dispose();
   }
 

@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_flip_card/controllers/flip_card_controllers.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/data/error/failure.dart';
@@ -70,6 +73,55 @@ class FlashCardQuestionViewModel extends ChangeNotifier{
     subjectId = 0;
     chapterId = 0;
     topicId = 0;
+  }
+
+  int flashCardIndex = 0;
+  final flipCardController = FlipCardController();
+  Duration remaining = const Duration(seconds: 0);
+  Timer? _timer;
+
+  void countdownController(int totalSeconds) {
+    remaining = Duration(seconds: totalSeconds);
+  }
+
+  void start() {
+    if(!flipCardController.state!.isFront){
+      flipCardController.flipcard();
+    }
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (remaining.inSeconds > 0) {
+        remaining -= const Duration(seconds: 1);
+        notifyListeners();
+      } else {
+        if(flipCardController.state!.isFront){
+          flipCardController.flipcard();
+        }
+        _timer?.cancel();
+      }
+    });
+  }
+
+  String get formattedTime {
+    String h = remaining.inHours.toString().padLeft(2, '0');
+    String m = (remaining.inMinutes % 60).toString().padLeft(2, '0');
+    String s = (remaining.inSeconds % 60).toString().padLeft(2, '0');
+    return "$h:$m:$s";
+  }
+
+  void nextQuestion(){
+    flashCardIndex++;
+    if(questions.first.flashcards!.length >= flashCardIndex+1){
+      countdownController(questions.first.flashcards![flashCardIndex].timeSeconds!);
+      start();
+    }else{
+      notifyListeners();
+    }
+  }
+
+  void disposeTimer() {
+    flashCardIndex = 0;
+    _timer?.cancel();
   }
 
 }

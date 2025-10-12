@@ -1,0 +1,131 @@
+import 'package:flutter/material.dart';
+import 'package:medijoddha/resources/color/app_color.dart';
+import 'package:medijoddha/resources/data/time_formatter.dart';
+import 'package:medijoddha/resources/responsive/screen.dart';
+import 'package:medijoddha/reusable/exam/exam_details_dialog.dart';
+import 'package:medijoddha/reusable/exam/exam_option.dart';
+import 'package:medijoddha/reusable/exam/exam_report_bottom_sheet.dart';
+import 'package:medijoddha/reusable/text/custom_text.dart';
+import 'package:medijoddha/view_models/exam/exam_view_model.dart';
+import 'package:provider/provider.dart';
+
+class ExamDetailsCard extends StatelessWidget {
+  final String date;
+  final String question;
+  final List<String> options;
+  final String correctAnswer;
+  final String description;
+  const ExamDetailsCard({super.key, required this.date, required this.question, required this.options, required this.description, required this.correctAnswer});
+
+  @override
+  Widget build(BuildContext context) {
+    double height = Screen.screenHeight(context);
+    double width = Screen.screenWidth(context);
+    double scaleFactor = width/Screen.designWidth;
+    return Consumer<ExamViewModel>(
+      builder: (context, examViewModel, child) {
+        return Container(
+          margin: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.01),
+          padding: EdgeInsets.symmetric(horizontal: width * 0.03,vertical: height * 0.01),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(scaleFactor * 8),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.shade200,
+                spreadRadius: 3,
+                blurRadius: 3,
+              )
+            ]
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.calendar_month_rounded,color: AppColor.boxText,size: scaleFactor * 20),
+                  SizedBox(width: width * 0.03),
+                  Expanded(
+                    child: CustomText(text: TimeFormatter.convertDate(date), color: AppColor.boxText, fontSize: 12, fontWeight: FontWeight.w400),
+                  ),
+                  CustomText(text: 'MediJoddha', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w700),
+                ],
+              ),
+              SizedBox(height: height * 0.02),
+              CustomText(text: question, color: AppColor.textColor, fontSize: 16, fontWeight: FontWeight.w700),
+              SizedBox(height: height * 0.01),
+              ListView.builder(
+                shrinkWrap: true,
+                itemCount: options.length,
+                padding: EdgeInsets.zero,
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return ExamOption(slNo: index+1, option: options[index], color: examViewModel.showAnswer && options[index]==correctAnswer ? Colors.lightGreenAccent : Colors.transparent);
+                },
+              ),
+              SizedBox(height: height * 0.005),
+              examViewModel.showDescription ?
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomText(text: 'Description', color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w700),
+                  CustomText(text: description, color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w400),
+                  SizedBox(height: height * 0.02),
+                ],
+              ) : const SizedBox(),
+              examViewModel.showOptions ?
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Flexible(
+                    child: GestureDetector(
+                      onTap: (){
+                        examReportBottomSheet(context);
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.005),
+                        decoration: BoxDecoration(
+                          color: Colors.transparent,
+                          border: Border.all(color: Colors.grey.shade300),
+                          borderRadius: BorderRadius.circular(scaleFactor * 100),
+                        ),
+                        child: CustomText(text: 'Report', color: AppColor.textColor, fontSize: 12, fontWeight: FontWeight.w400),
+                      ),
+                    ),
+                  ),
+                  Flexible(
+                    child: GestureDetector(
+                      onTap: (){
+                        examDetailsDialog(context);
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.005),
+                        decoration: BoxDecoration(
+                          color: Colors.transparent,
+                          border: Border.all(color: Colors.grey.shade300),
+                          borderRadius: BorderRadius.circular(scaleFactor * 100),
+                        ),
+                        child: CustomText(text: 'Details', color: AppColor.textColor, fontSize: 12, fontWeight: FontWeight.w400),
+                      ),
+                    ),
+                  ),
+                  Flexible(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.005),
+                      decoration: BoxDecoration(
+                        color: Colors.transparent,
+                        border: Border.all(color: Colors.grey.shade300),
+                        borderRadius: BorderRadius.circular(scaleFactor * 100),
+                      ),
+                      child: Icon(Icons.favorite_border,size: scaleFactor * 15,color: AppColor.textColor),
+                    ),
+                  ),
+                ],
+              ): const SizedBox(),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

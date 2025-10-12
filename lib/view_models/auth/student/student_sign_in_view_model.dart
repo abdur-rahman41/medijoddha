@@ -15,23 +15,27 @@ class StudentSignInViewModel extends ChangeNotifier{
   UiStatus uiStatus = UiStatus.initial;
   String message = '';
   final appBaseController = AppBaseController();
-  TextEditingController mobileNumber = TextEditingController();
-  TextEditingController password = TextEditingController();
   final _studentSignInRepository = StudentSignInRepository();
 
-  Future<void> studentSignIn(BuildContext context) async{
-    final navigator = Navigator.of(context);
-    mainLoading(context);
-    StudentSignInModel signInModel = StudentSignInModel(
-      mobileNumber: mobileNumber.text, 
-      password: password.text,
-    );
-    await _signIn(signInModel.toJson());
-    if(uiStatus == UiStatus.success){
-      appBaseController.fetchRequiredAppInfo(context,true);
+  Future<void> studentSignIn(BuildContext context,String mobileNumber,String password) async{
+    if(mobileNumber.isEmpty){
+      errorMessage("Mobile number can't be empty");
+    }else if(password.isEmpty){
+      errorMessage("Password can't be empty");
     }else{
-      navigator.pop();
-      errorMessage(message);
+      final navigator = Navigator.of(context);
+      mainLoading(context);
+      StudentSignInModel signInModel = StudentSignInModel(
+        mobileNumber: mobileNumber, 
+        password: password,
+      );
+      await _signIn(signInModel.toJson());
+      if(uiStatus == UiStatus.success){
+        appBaseController.fetchRequiredAppInfo(context,true);
+      }else{
+        navigator.pop();
+        errorMessage(message);
+      }
     }
   }
 
@@ -60,7 +64,5 @@ class StudentSignInViewModel extends ChangeNotifier{
   void clear(){
     message = '';
     uiStatus = UiStatus.initial;
-    mobileNumber.dispose();
-    password.dispose();
   }
 }
