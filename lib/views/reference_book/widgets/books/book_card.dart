@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
+import 'package:medijoddha/reusable/exam/exam_mode_dialog.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/reference_book/book_reference_question_view_model.dart';
 import 'package:provider/provider.dart';
@@ -19,7 +20,14 @@ class BookCard extends StatelessWidget {
     final bookReferenceQuestionViewModel = Provider.of<BookReferenceQuestionViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
-        bookReferenceQuestionViewModel.bookQuestionOnPressed(context, bookReferenceQuestionViewModel.topicId!, bookId);
+        examModeDialog(
+          context, 
+          () async{
+            final navigator = Navigator.of(context);
+            await bookReferenceQuestionViewModel.bookQuestionOnPressed(context, bookReferenceQuestionViewModel.topicId!, bookId);
+            navigator.pop();
+          },
+        );
       },
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.01),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
+import 'package:medijoddha/reusable/exam/exam_mode_dialog.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/school_college_question/school_college_question_view_model.dart';
 import 'package:provider/provider.dart';
@@ -18,7 +19,14 @@ class SchoolCollegeCard extends StatelessWidget {
     final schoolCollegeQuestionViewModel = Provider.of<SchoolCollegeQuestionViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
-        schoolCollegeQuestionViewModel.fetchQuestionOnPressed(context, schoolCollegeId);
+        examModeDialog(
+          context, 
+          () async{
+            final navigator = Navigator.of(context);
+            await schoolCollegeQuestionViewModel.fetchQuestionOnPressed(context, schoolCollegeId);
+            navigator.pop();
+          },
+        );
       },
       child: Container(
         margin: EdgeInsets.symmetric(vertical: height * 0.01,horizontal: width * 0.05),

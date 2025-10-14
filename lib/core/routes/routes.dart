@@ -8,6 +8,7 @@ import 'package:medijoddha/views/auth/pages/sign_in.dart';
 import 'package:medijoddha/views/auth/pages/sign_in_role.dart';
 import 'package:medijoddha/views/auth/pages/sign_up.dart';
 import 'package:medijoddha/views/board/pages/boards.dart';
+import 'package:medijoddha/views/board_question/pages/chapter_wise_board_exam.dart';
 import 'package:medijoddha/views/central_question_archieve/pages/central_question_archieve.dart';
 import 'package:medijoddha/views/central_result/pages/central_result.dart';
 import 'package:medijoddha/views/chapter/pages/chapter_exam.dart';
@@ -35,7 +36,7 @@ import 'package:medijoddha/views/programs/pages/all_programs.dart';
 import 'package:medijoddha/views/buy_premium_program/pages/buy_premium_program.dart';
 import 'package:medijoddha/views/buy_premium_program/pages/buy_premium_program_two.dart';
 import 'package:medijoddha/views/chapter/pages/chapter.dart';
-import 'package:medijoddha/views/course/pages/course_details.dart';
+import 'package:medijoddha/views/menu/pages/menu.dart';
 import 'package:medijoddha/views/course/pages/courses.dart';
 import 'package:medijoddha/views/board_question/pages/exam_mode.dart';
 import 'package:medijoddha/views/board_question/pages/board_exam_page.dart';
@@ -178,10 +179,10 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
-      path: '/courseDetails',
-      name: RouteConstants.courseDetails,
+      path: '/menu',
+      name: RouteConstants.menu,
       pageBuilder: (context, state) => CustomTransitionPage(
-        child: const CourseDetails(),
+        child: const Menu(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
           return SlideTransition(
@@ -985,6 +986,21 @@ final router = GoRouter(
       name: RouteConstants.referenceBookExam,
       pageBuilder: (context, state) => CustomTransitionPage(
         child: const ReferenceBookExam(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/chapterWiseBoardExam',
+      name: RouteConstants.chapterWiseBoardExam,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const ChapterWiseBoardExam(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
           return SlideTransition(

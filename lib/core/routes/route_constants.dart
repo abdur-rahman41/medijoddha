@@ -8,7 +8,7 @@ class RouteConstants {
   static String rootpage = 'rootpage';
   static String allProgram = 'allProgram';
   static String courses = 'courses';
-  static String courseDetails = 'courseDetails';
+  static String menu = 'menu';
   static String chapter = 'chapter';
   static String examSet = 'examSet';
   static String examMode = 'examMode';
@@ -63,5 +63,6 @@ class RouteConstants {
   static String chapterExam = 'chapterExam';
   static String referenceBook = 'referenceBook';
   static String referenceBookExam = 'referenceBookExam';
+  static String chapterWiseBoardExam = 'chapterWiseBoardExam';
 
 } 

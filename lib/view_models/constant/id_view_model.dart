@@ -6,5 +6,6 @@ class IdViewModel extends ChangeNotifier{
   int? subjectId;
   int? programId;
   int? topicsId;
+  int? freeSectionIndex;
   
 }

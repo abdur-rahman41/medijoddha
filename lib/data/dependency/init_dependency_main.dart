@@ -43,5 +43,6 @@ class InitDependencyMain {
     ChangeNotifierProvider(create: (context) => StudentProfileEditViewModel()),
     ChangeNotifierProvider(create: (context) => TimerControllerViewModel()),
     ChangeNotifierProvider(create: (context) => ExamViewModel()),
+    ChangeNotifierProvider(create: (context) => ChapterWiseBoardQuestionViewModel()),
   ];
 }

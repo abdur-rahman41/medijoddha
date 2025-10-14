@@ -2,6 +2,7 @@ import 'package:medijoddha/view_models/auth/student/student_sign_in_view_model.d
 import 'package:medijoddha/view_models/auth/student/student_sign_up_view_model.dart';
 import 'package:medijoddha/view_models/banner/banner_view_model.dart';
 import 'package:medijoddha/view_models/board/board_view_model.dart';
+import 'package:medijoddha/view_models/board_question/chapter_wise_board_question_view_model.dart';
 import 'package:medijoddha/view_models/chapter/all_chapter_view_model.dart';
 import 'package:medijoddha/view_models/chapter/chapter_question_view_model.dart';
 import 'package:medijoddha/view_models/chapter/chapter_view_model.dart';

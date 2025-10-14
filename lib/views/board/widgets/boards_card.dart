@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/resources/url/api_endpoints.dart';
+import 'package:medijoddha/reusable/exam/exam_mode_dialog.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/board_question/board_question_view_model.dart';
 import 'package:provider/provider.dart';
@@ -19,7 +20,14 @@ class BoardsCard extends StatelessWidget {
     final boardQuestionViewModel = Provider.of<BoardQuestionViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
-        boardQuestionViewModel.fetchQuestionsOnPressed(context, '${ApiEndpoints.boardQuestion}$boardId');
+        examModeDialog(
+          context, 
+          () async{
+            final navigator = Navigator.of(context);
+            await boardQuestionViewModel.fetchQuestionsOnPressed(context, '${ApiEndpoints.boardQuestion}$boardId');
+            navigator.pop();
+          }
+        );
       },
       child: Container(
         margin: EdgeInsets.symmetric(vertical: height * 0.01,horizontal: width * 0.05),

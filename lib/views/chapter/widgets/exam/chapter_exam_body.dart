@@ -41,6 +41,7 @@ class ChapterExamBody extends StatelessWidget {
                     ExamDetailsCard(
                       date: DateTime.now().toString(),
                       question: chapterQuestionViewModel.questions.first.questions![index].question.toString(),
+                      image: chapterQuestionViewModel.questions.first.questions![index].image,
                       description: chapterQuestionViewModel.questions.first.questions![index].des.toString(),
                       correctAnswer: chapterQuestionViewModel.questions.first.questions![index].answer.toString(),
                       options: [

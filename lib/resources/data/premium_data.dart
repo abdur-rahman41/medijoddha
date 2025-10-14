@@ -29,7 +29,7 @@ class PremiumData {
     }else if(index==2){
       GoRouter.of(context).pushNamed(RouteConstants.doubtClear);
     }else if(index==3){
-      chapterViewModel.isTopicPage = true;
+      chapterViewModel.navigateIndex = 1;
       GoRouter.of(context).pushNamed(RouteConstants.chapter);
     }else if(index==4){
       GoRouter.of(context).pushNamed(RouteConstants.examMaker);

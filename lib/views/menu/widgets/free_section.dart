@@ -5,7 +5,7 @@ import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/data/free_section_data.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
-import 'package:medijoddha/views/course/widgets/course_details/section_card.dart';
+import 'package:medijoddha/views/menu/widgets/section_card.dart';
 
 class FreeSection extends StatelessWidget {
   const FreeSection({super.key});
@@ -52,7 +52,7 @@ class FreeSection extends StatelessWidget {
               itemBuilder: (context, index) {
                 return GestureDetector(
                   onTap: (){
-                    FreeSectionData.freeSectionNavigation(index);
+                    FreeSectionData.freeSectionIndex(context,index);
                   },
                   child: SectionCard(
                     imageUrl: FreeSectionData.freeSection.values.elementAt(index), 

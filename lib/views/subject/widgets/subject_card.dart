@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
+import 'package:medijoddha/resources/data/free_section_data.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/chapter/chapter_view_model.dart';
@@ -29,7 +28,7 @@ class SubjectCard extends StatelessWidget {
         chapterViewModel.subjectId = subjectId;
         chapterViewModel.subjectName = subjectName;
         subjectChapterTopicQuestionViewModel.subjectId = subjectId;
-        GoRouter.of(context).pushNamed(RouteConstants.courseDetails);
+        FreeSectionData.freeSectionNavigation();
       },
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.01),

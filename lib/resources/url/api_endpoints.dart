@@ -44,5 +44,6 @@ class ApiEndpoints {
   static String studentProfile = '$baseUrl/auth/profile';
   static String studentProfileEdit = '$baseUrl/auth/profile';
   static String testResultSubmit = '$baseUrl/live-test-results';
+  static String chapterWiseBoardQuestion = '$baseUrl/board-questions/subject/';
 
 } 

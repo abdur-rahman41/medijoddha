@@ -3,6 +3,7 @@ import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/button/primary_button.dart';
 import 'package:medijoddha/reusable/question/exam_report.dart';
 import 'package:medijoddha/reusable/widgets/custom_top.dart';
+import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:medijoddha/view_models/university_question/university_question_view_model.dart';
 import 'package:medijoddha/views/university_questions/widgets/university_exam_body.dart';
 import 'package:provider/provider.dart';
@@ -17,15 +18,18 @@ class UniversityExam extends StatefulWidget {
 class _UniversityExamState extends State<UniversityExam> {
 
   UniversityQuestionViewModel? universityQuestionViewModel;
+  ExamViewModel? examViewModel;
 
   @override
   void didChangeDependencies() {
+    examViewModel = Provider.of<ExamViewModel>(context,listen: false);
     universityQuestionViewModel = Provider.of<UniversityQuestionViewModel>(context,listen: false);
     super.didChangeDependencies();
   }
 
   @override
   void dispose() {
+    examViewModel!.clear();
     universityQuestionViewModel!.clear();
     super.dispose();
   }

@@ -12,10 +12,11 @@ import 'package:provider/provider.dart';
 class ExamDetailsCard extends StatelessWidget {
   final String date;
   final String question;
+  final dynamic image;
   final List<String> options;
   final String correctAnswer;
   final String description;
-  const ExamDetailsCard({super.key, required this.date, required this.question, required this.options, required this.description, required this.correctAnswer});
+  const ExamDetailsCard({super.key, required this.date, required this.question, required this.options, required this.description, required this.correctAnswer, this.image});
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +64,9 @@ class ExamDetailsCard extends StatelessWidget {
                   return ExamOption(slNo: index+1, option: options[index], color: examViewModel.showAnswer && options[index]==correctAnswer ? Colors.lightGreenAccent : Colors.transparent);
                 },
               ),
+              SizedBox(height: height * 0.005),
+              image!= null? 
+              Image.network(image,width: width) : const SizedBox(),
               SizedBox(height: height * 0.005),
               examViewModel.showDescription ?
               Column(

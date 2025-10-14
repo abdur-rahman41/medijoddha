@@ -13,7 +13,7 @@ class ChapterViewModel extends ChangeNotifier{
   final _chapterRepository = ChapterRepository();
   int? subjectId;
   String subjectName = '';
-  bool isTopicPage = false;
+  int navigateIndex = 0;
 
   Future<void> fetchchapters() async{
     try{

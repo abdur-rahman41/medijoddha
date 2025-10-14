@@ -96,7 +96,7 @@ class CourseViewModel extends ChangeNotifier{
     uiStatus = UiStatus.initial;
     moreStatus = UiStatus.initial;
     message = '';
-    programId = 0;
+    //programId = 0;
     courses.clear();
     courseMap.clear();
   }

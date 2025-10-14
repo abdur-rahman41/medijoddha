@@ -6,7 +6,7 @@ import 'package:medijoddha/resources/data/premium_data.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/button/secondary_button.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
-import 'package:medijoddha/views/course/widgets/course_details/section_card.dart';
+import 'package:medijoddha/views/menu/widgets/section_card.dart';
 
 class PremiumSection extends StatelessWidget {
   const PremiumSection({super.key});

@@ -1,8 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/global_navigator.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/images/app_images.dart';
 import 'package:medijoddha/view_models/chapter/chapter_view_model.dart';
+import 'package:medijoddha/view_models/constant/id_view_model.dart';
 import 'package:provider/provider.dart';
 
 class FreeSectionData {
@@ -17,22 +19,34 @@ class FreeSectionData {
     'Model Test' : AppImages.modelTest,
   };
 
-  static void freeSectionNavigation(int index){
-    final chapterViewModel = Provider.of<ChapterViewModel>(globalNavigatorKey.currentContext!,listen: false);
+  static void freeSectionIndex(BuildContext context,int index){
+    final idViewModel = Provider.of<IdViewModel>(globalNavigatorKey.currentContext!,listen: false);
+    final chapterViewModel = Provider.of<ChapterViewModel>(globalNavigatorKey.currentContext!,listen: false); 
+    idViewModel.freeSectionIndex = index;
     if(index==0){
-      chapterViewModel.isTopicPage = false;
-      GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.chapter);
+      chapterViewModel.navigateIndex = 0;
+      idViewModel.freeSectionIndex = index;
     }else if(index==1){
+      chapterViewModel.navigateIndex = 2;
+    }
+    GoRouter.of(context).pushNamed(RouteConstants.courses);
+  }
 
-    }else if(index==2){
+  static void freeSectionNavigation(){
+    final idViewModel = Provider.of<IdViewModel>(globalNavigatorKey.currentContext!,listen: false);
+    if(idViewModel.freeSectionIndex==0){
+      GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.chapter);
+    }else if(idViewModel.freeSectionIndex==1){
+      GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.chapter);
+    }else if(idViewModel.freeSectionIndex==2){
       GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.boards);
-    }else if(index==3){
+    }else if(idViewModel.freeSectionIndex==3){
       GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.boards);
-    }else if(index==4){
+    }else if(idViewModel.freeSectionIndex==4){
       GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.schoolAndCollege);
-    }else if(index==5){
+    }else if(idViewModel.freeSectionIndex==5){
       GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.university);
-    }else if(index==6){
+    }else if(idViewModel.freeSectionIndex==6){
       GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.modelTest);
     }
   }

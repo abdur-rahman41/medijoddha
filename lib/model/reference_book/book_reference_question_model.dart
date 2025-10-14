@@ -40,11 +40,11 @@ class Questions {
   bool? isDraft;
   bool? isPublished;
   dynamic image;
-  String? option1;
-  String? option2;
-  String? option3;
+  dynamic option1;
+  dynamic option2;
+  dynamic option3;
   dynamic option4;
-  String? option5;
+  dynamic option5;
   String? createdAt;
   String? updatedAt;
 

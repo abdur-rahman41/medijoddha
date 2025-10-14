@@ -3,6 +3,7 @@ import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/button/primary_button.dart';
 import 'package:medijoddha/reusable/widgets/custom_top.dart';
 import 'package:medijoddha/view_models/board_question/board_question_view_model.dart';
+import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:medijoddha/views/board_question/widgets/exam/exam_body.dart';
 import 'package:medijoddha/reusable/question/exam_report.dart';
 import 'package:provider/provider.dart';
@@ -17,15 +18,18 @@ class BoardExamPage extends StatefulWidget {
 class _BoardExamPageState extends State<BoardExamPage> {
 
   BoardQuestionViewModel? questionViewModel;
+  ExamViewModel? examViewModel;
 
   @override
   void didChangeDependencies() {
+    examViewModel = Provider.of<ExamViewModel>(context,listen: false);
     questionViewModel = Provider.of<BoardQuestionViewModel>(context,listen: false);
     super.didChangeDependencies();
   }
 
   @override
   void dispose() {
+    examViewModel!.clear();
     questionViewModel!.clear();
     super.dispose();
   }

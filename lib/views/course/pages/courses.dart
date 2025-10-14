@@ -4,8 +4,8 @@ import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/reusable/widgets/custom_top.dart';
 import 'package:medijoddha/view_models/courses/course_view_model.dart';
-import 'package:medijoddha/views/course/widgets/course/course_card.dart';
-import 'package:medijoddha/views/course/widgets/course/course_loading.dart';
+import 'package:medijoddha/views/course/widgets/course_card.dart';
+import 'package:medijoddha/views/course/widgets/course_loading.dart';
 import 'package:provider/provider.dart';
 
 class Courses extends StatefulWidget {

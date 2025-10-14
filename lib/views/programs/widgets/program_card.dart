@@ -25,7 +25,7 @@ class ProgramCard extends StatelessWidget {
       onTap: (){
         courseViewModel.programId = programId;
         courseViewModel.programName = programName;
-        GoRouter.of(context).pushNamed(RouteConstants.courses);
+        GoRouter.of(context).pushNamed(RouteConstants.menu);
       },
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.01),

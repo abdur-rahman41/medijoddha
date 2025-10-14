@@ -5,6 +5,7 @@ import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/reusable/exam/exam_mode_dialog.dart';
+import 'package:medijoddha/view_models/board_question/chapter_wise_board_question_view_model.dart';
 import 'package:medijoddha/view_models/chapter/chapter_question_view_model.dart';
 import 'package:medijoddha/view_models/topics/topics_view_model.dart';
 import 'package:provider/provider.dart';
@@ -14,8 +15,8 @@ class ChapterCard extends StatelessWidget {
   final int subjectId;
   final String title;
   final String description;
-  final bool isTopicPage;
-  const ChapterCard({super.key, required this.chapterId, required this.title, required this.description, required this.subjectId, required this.isTopicPage});
+  final int navigateIndex;
+  const ChapterCard({super.key, required this.chapterId, required this.title, required this.description, required this.subjectId, required this.navigateIndex});
 
   @override
   Widget build(BuildContext context) {
@@ -24,16 +25,38 @@ class ChapterCard extends StatelessWidget {
     double scaleFactor = width/Screen.designWidth;
     final chapterQuestionViewModel = Provider.of<ChapterQuestionViewModel>(context,listen: false);
     final topicsViewModel = Provider.of<TopicsViewModel>(context,listen: false);
+    final chapterWiseBoardQuestionViewModel = Provider.of<ChapterWiseBoardQuestionViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
-        if(!isTopicPage){
+        if(navigateIndex==0){
           chapterQuestionViewModel.chapterId = chapterId;
           chapterQuestionViewModel.subjectId = subjectId;
-        }else{
+          examModeDialog(
+            context, 
+            () async{
+              final navigator = Navigator.of(context);
+              await chapterQuestionViewModel.fetchQuestionsOnPressed(context);
+              navigator.pop();
+            }
+          );
+        }else if(navigateIndex==1){
           topicsViewModel.chapterId = chapterId;
           topicsViewModel.subjectId = subjectId;
-        } 
-        examModeDialog(context, () => !isTopicPage ? chapterQuestionViewModel.fetchQuestionsOnPressed(context) : GoRouter.of(context).pushNamed(RouteConstants.topics));
+          GoRouter.of(context).pushNamed(RouteConstants.topics);
+        }else if(navigateIndex==2){
+          // chapterWiseBoardQuestionViewModel.chapterId = chapterId;
+          // chapterWiseBoardQuestionViewModel.subjectId = subjectId;
+          chapterWiseBoardQuestionViewModel.chapterId = 1;
+          chapterWiseBoardQuestionViewModel.subjectId = 1;
+          examModeDialog(
+            context, 
+            () async{
+              final navigator = Navigator.of(context);
+              await chapterWiseBoardQuestionViewModel.fetchQuestionOnPressed(context);
+              navigator.pop();
+            }
+          );
+        }
       },
       child: Container(
         margin: EdgeInsets.symmetric(vertical: height * 0.01,horizontal: width * 0.05),
