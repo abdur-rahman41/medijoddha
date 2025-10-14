@@ -44,10 +44,8 @@ class ChapterCard extends StatelessWidget {
           topicsViewModel.subjectId = subjectId;
           GoRouter.of(context).pushNamed(RouteConstants.topics);
         }else if(navigateIndex==2){
-          // chapterWiseBoardQuestionViewModel.chapterId = chapterId;
-          // chapterWiseBoardQuestionViewModel.subjectId = subjectId;
-          chapterWiseBoardQuestionViewModel.chapterId = 1;
-          chapterWiseBoardQuestionViewModel.subjectId = 1;
+          chapterWiseBoardQuestionViewModel.chapterId = chapterId;
+          chapterWiseBoardQuestionViewModel.subjectId = subjectId;
           examModeDialog(
             context, 
             () async{
