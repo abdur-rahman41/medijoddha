@@ -41,7 +41,7 @@ class ChapterExamCard extends StatelessWidget {
                 child: CustomText(text: 'Question: ${index+1}/${chapterQuestionViewModel.questions.first.questions!.length}', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w500),
               ),
               SizedBox(width: width * 0.05),
-              const CustomText(text: 'More', color: Color.fromRGBO(187, 22, 22, 1), fontSize: 12, fontWeight: FontWeight.w600)
+              CustomText(text: 'MediJoddha', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w600)
             ],
           ),
           SizedBox(height: height * 0.02),
@@ -54,11 +54,11 @@ class ChapterExamCard extends StatelessWidget {
               SizedBox(height: height * 0.02),
             ],
           ): const SizedBox(),
-          question.option1 != null ? ChapterOptions(questionId: question.id!, text: question.option1.toString(), answer: question.answer ?? '') : const SizedBox(),
-          question.option2 != null ? ChapterOptions(questionId: question.id!, text: question.option2.toString(), answer: question.answer ?? '') : const SizedBox(),
-          question.option3 != null ? ChapterOptions(questionId: question.id!, text: question.option3.toString(), answer: question.answer ?? '') : const SizedBox(),
-          question.option4 != null ? ChapterOptions(questionId: question.id!, text: question.option4.toString(), answer: question.answer ?? '') : const SizedBox(),
-          question.option5 != null ? ChapterOptions(questionId: question.id!, text: question.option5.toString(), answer: question.answer ?? '') : const SizedBox(),
+          question.option1 != null ? ChapterOptions(slNo: 1,questionId: question.id!, text: question.option1.toString(), answer: question.answer ?? '') : const SizedBox(),
+          question.option2 != null ? ChapterOptions(slNo: 2,questionId: question.id!, text: question.option2.toString(), answer: question.answer ?? '') : const SizedBox(),
+          question.option3 != null ? ChapterOptions(slNo: 3,questionId: question.id!, text: question.option3.toString(), answer: question.answer ?? '') : const SizedBox(),
+          question.option4 != null ? ChapterOptions(slNo: 4,questionId: question.id!, text: question.option4.toString(), answer: question.answer ?? '') : const SizedBox(),
+          question.option5 != null ? ChapterOptions(slNo: 5,questionId: question.id!, text: question.option5.toString(), answer: question.answer ?? '') : const SizedBox(),
         ],
       ),
     );

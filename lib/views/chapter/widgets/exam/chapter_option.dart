@@ -7,9 +7,10 @@ import 'package:provider/provider.dart';
 
 class ChapterOptions extends StatelessWidget {
   final int questionId;
+  final int slNo;
   final String text;
   final String answer;
-  const ChapterOptions({super.key, required this.questionId, required this.text, required this.answer});
+  const ChapterOptions({super.key, required this.questionId, required this.slNo, required this.text, required this.answer});
 
   @override
   Widget build(BuildContext context) {
@@ -27,23 +28,30 @@ class ChapterOptions extends StatelessWidget {
         builder: (context, chapterQuestionViewModel, child) {
           return Container(
             width: width,
-            margin: EdgeInsets.only(bottom: height * 0.02),
-            padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.015),
+            padding: EdgeInsets.symmetric(horizontal: width * 0.03,vertical: height * 0.01),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(scaleFactor * 5),
               gradient: LinearGradient(
                 colors: chapterQuestionViewModel.answeredQuestions.containsKey(questionId) && chapterQuestionViewModel.answeredQuestions[questionId] == text ? [const Color.fromRGBO(127, 174, 244, 1),const Color.fromRGBO(72, 111, 202, 1)] : [Colors.white,Colors.white],
               ),
-              boxShadow: const [
-                BoxShadow(
-                  color:Color.fromRGBO(0, 0, 0, 0.25),
-                  blurRadius: 5,
-                  spreadRadius: 1,
-                )
-              ]
+              // boxShadow: const [
+              //   BoxShadow(
+              //     color:Color.fromRGBO(0, 0, 0, 0.25),
+              //     blurRadius: 5,
+              //     spreadRadius: 1,
+              //   )
+              // ]
             ),
-            child: CustomText(text: text, color: chapterQuestionViewModel.answeredQuestions.containsKey(questionId) && chapterQuestionViewModel.answeredQuestions[questionId] == text  ? Colors.white : AppColor.boxText, fontSize: 14, fontWeight: FontWeight.w500),
+            child: Row(
+              children: [
+                CustomText(text: '$slNo.', color: chapterQuestionViewModel.answeredQuestions.containsKey(questionId) && chapterQuestionViewModel.answeredQuestions[questionId] == text  ? Colors.white : AppColor.boxText, fontSize: 14, fontWeight: FontWeight.w500),
+                SizedBox(width: width * 0.03),
+                Expanded(
+                  child: CustomText(text: text, color: chapterQuestionViewModel.answeredQuestions.containsKey(questionId) && chapterQuestionViewModel.answeredQuestions[questionId] == text  ? Colors.white : AppColor.boxText, fontSize: 14, fontWeight: FontWeight.w500)
+                ),
+              ],
+            ),
           );
         },
       ),

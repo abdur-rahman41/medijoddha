@@ -72,7 +72,7 @@ class _HomepageProgramsState extends State<HomepagePrograms> {
             const ProgramLoading() :
             Padding(
               padding: EdgeInsetsGeometry.symmetric(vertical: height * 0.05),
-              child: const CustomText(text: 'Currently no program available', color: Colors.red, fontSize: 16, fontWeight: FontWeight.w600),
+              child: CustomText(text: 'Currently no program available ${programViewModel.message}', color: Colors.red, fontSize: 16, fontWeight: FontWeight.w600),
             );
           },
         ),

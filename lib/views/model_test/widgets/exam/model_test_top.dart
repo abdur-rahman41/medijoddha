@@ -46,7 +46,6 @@ class _ModelTestTopState extends State<ModelTestTop> {
   Widget build(BuildContext context) {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
-    
     var question = modelTestQuestionViewModel!.questions.first.questions![0];
     String currentDate = DateFormat('hh:mm a').format(DateTime.now());
     String futureTime = TimeFormatter.calculateFutureTime(question.timeSeconds.toString());
@@ -72,7 +71,7 @@ class _ModelTestTopState extends State<ModelTestTop> {
           Expanded(
             child: Column(
               children: [
-                const CustomText(text: 'Time Remain', color: Colors.blue, fontSize: 14, fontWeight: FontWeight.w600),
+                const CustomText(text: 'Time Remaining', color: Colors.blue, fontSize: 14, fontWeight: FontWeight.w600),
                 SizedBox(height: height * 0.002),
                 Consumer<TimerControllerViewModel>(
                   builder: (context, timerControllerViewModel, child) {

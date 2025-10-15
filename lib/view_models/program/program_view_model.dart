@@ -10,7 +10,7 @@ class ProgramViewModel extends ChangeNotifier{
   Map<String,int> programMap = <String,int>{};
   UiStatus uiStatus = UiStatus.initial;
   UiStatus moreStatus = UiStatus.initial;
-  String message = '';
+  String message = 'Error';
   final _programRepository = ProgramRepository();
 
   Future<void> fetchPrograms() async{

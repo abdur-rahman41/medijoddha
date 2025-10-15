@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/images/app_images.dart';
 import 'package:medijoddha/view_models/chapter/chapter_view_model.dart';
+import 'package:medijoddha/view_models/constant/id_view_model.dart';
 import 'package:provider/provider.dart';
 
 class PremiumData {
@@ -21,6 +22,7 @@ class PremiumData {
   };
 
   static premiumNavigator(int index,BuildContext context){
+    final idViewModel = Provider.of<IdViewModel>(context,listen: false);
     final chapterViewModel = Provider.of<ChapterViewModel>(context,listen: false);
     if(index==0){
 
@@ -29,8 +31,9 @@ class PremiumData {
     }else if(index==2){
       GoRouter.of(context).pushNamed(RouteConstants.doubtClear);
     }else if(index==3){
+      idViewModel.freeSectionIndex = 1;
       chapterViewModel.navigateIndex = 1;
-      GoRouter.of(context).pushNamed(RouteConstants.chapter);
+      GoRouter.of(context).pushNamed(RouteConstants.courses);
     }else if(index==4){
       GoRouter.of(context).pushNamed(RouteConstants.examMaker);
     }else if(index==5){

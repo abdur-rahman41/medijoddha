@@ -1,6 +1,8 @@
 
 // ignore_for_file: use_build_context_synchronously
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
@@ -30,7 +32,7 @@ class _SplashScreenState extends State<SplashScreen> {
     if(sharedPreferences.containsKey('authorization')){
       _appBaseController.fetchRequiredAppInfo(context, false);
     }else{
-      GoRouter.of(context).pushNamed(RouteConstants.signIn);
+      Timer(const Duration(seconds: 2), () => GoRouter.of(context).pushNamed(RouteConstants.signIn));
     }
   }
 

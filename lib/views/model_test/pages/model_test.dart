@@ -24,7 +24,7 @@ class _ModelTestState extends State<ModelTest> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_){
-      modelTestViewModel!.addListener(modelTestViewModel!.onMaxScroll);
+      modelTestViewModel!.scrollController.addListener(modelTestViewModel!.onMaxScroll);
       modelTestViewModel!.fetchModelTests();
     });
     super.initState();
