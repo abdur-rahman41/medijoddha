@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/data/status/ui_status.dart';
+import 'package:medijoddha/resources/images/app_images.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/button/primary_button.dart';
 import 'package:medijoddha/reusable/drop_down/shadow_drop_down.dart';
@@ -128,7 +129,9 @@ class _FlashCardState extends State<FlashCard> {
                         const CustomCard(text: 'At First Select Chapter',title: 'Select Topic');
                       },
                     ),
-                    SizedBox(height: height * 0.1),
+                    SizedBox(height: height * 0.05),
+                    Image.asset(AppImages.quiz,width: width * 0.4),
+                    SizedBox(height: height * 0.05),
                   ],
                 ),
               ),

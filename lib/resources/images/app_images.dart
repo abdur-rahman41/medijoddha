@@ -54,5 +54,7 @@ class AppImages {
   static String modelTest = '$baseUrl/model_test.png';
   static String universityIcon = '$baseUrl/university_icon.png';
   static String qAndA = '$baseUrl/q_&_a.png';
+  static String search = '$iconBaseUrl/search.gif';
+  static String quiz = '$iconBaseUrl/quiz.gif';
 
 }

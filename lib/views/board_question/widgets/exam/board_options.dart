@@ -6,9 +6,10 @@ import 'package:medijoddha/view_models/board_question/board_question_view_model.
 import 'package:provider/provider.dart';
 
 class BoardOptions extends StatelessWidget {
+  final int slNo;
   final int questionId;
   final String text;
-  const BoardOptions({super.key, required this.questionId, required this.text});
+  const BoardOptions({super.key, required this.slNo, required this.questionId, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -26,23 +27,30 @@ class BoardOptions extends StatelessWidget {
         builder: (context, boardQuestionViewModel, child) {
           return Container(
             width: width,
-            margin: EdgeInsets.only(bottom: height * 0.02),
-            padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.015),
+            padding: EdgeInsets.symmetric(horizontal: width * 0.03,vertical: height * 0.01),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(scaleFactor * 5),
               gradient: LinearGradient(
                 colors: boardQuestionViewModel.answeredQuestions.containsKey(questionId) && boardQuestionViewModel.answeredQuestions[questionId] == text ? [const Color.fromRGBO(127, 174, 244, 1),const Color.fromRGBO(72, 111, 202, 1)] : [Colors.white,Colors.white],
               ),
-              boxShadow: const [
-                BoxShadow(
-                  color:Color.fromRGBO(0, 0, 0, 0.25),
-                  blurRadius: 5,
-                  spreadRadius: 1,
-                )
-              ]
+              // boxShadow: const [
+              //   BoxShadow(
+              //     color:Color.fromRGBO(0, 0, 0, 0.25),
+              //     blurRadius: 5,
+              //     spreadRadius: 1,
+              //   )
+              // ]
             ),
-            child: CustomText(text: text, color: boardQuestionViewModel.answeredQuestions.containsKey(questionId) && boardQuestionViewModel.answeredQuestions[questionId] == text  ? Colors.white : AppColor.boxText, fontSize: 14, fontWeight: FontWeight.w500),
+            child: Row(
+              children: [
+                CustomText(text: '$slNo.', color: boardQuestionViewModel.answeredQuestions.containsKey(questionId) && boardQuestionViewModel.answeredQuestions[questionId] == text  ? Colors.white : AppColor.boxText, fontSize: 14, fontWeight: FontWeight.w500),
+                SizedBox(width: width * 0.03),
+                Expanded(
+                  child: CustomText(text: text, color: boardQuestionViewModel.answeredQuestions.containsKey(questionId) && boardQuestionViewModel.answeredQuestions[questionId] == text  ? Colors.white : AppColor.boxText, fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ],
+            ),
           );
         },
       ),

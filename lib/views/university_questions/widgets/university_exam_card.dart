@@ -41,7 +41,7 @@ class UniversityExamCard extends StatelessWidget {
                 child: CustomText(text: 'Question: ${index+1}/${universityQuestionViewModel.questions.first.data!.length}', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w500),
               ),
               SizedBox(width: width * 0.05),
-              const CustomText(text: 'More', color: Color.fromRGBO(187, 22, 22, 1), fontSize: 12, fontWeight: FontWeight.w600)
+              CustomText(text: 'MediJoddha', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w600)
             ],
           ),
           SizedBox(height: height * 0.02),
@@ -54,10 +54,11 @@ class UniversityExamCard extends StatelessWidget {
               SizedBox(height: height * 0.02),
             ],
           ): const SizedBox(),
-          UniversityExamOptions(questionId: question.questionId!, text: question.option1),
-          UniversityExamOptions(questionId: question.questionId!, text: question.option2),
-          UniversityExamOptions(questionId: question.questionId!, text: question.option3),
-          UniversityExamOptions(questionId: question.questionId!, text: question.option4),
+          UniversityExamOptions(slNo: 1,questionId: question.questionId!, text: question.option1),
+          UniversityExamOptions(slNo: 2,questionId: question.questionId!, text: question.option2),
+          UniversityExamOptions(slNo: 3,questionId: question.questionId!, text: question.option3),
+          UniversityExamOptions(slNo: 4,questionId: question.questionId!, text: question.option4),
+          UniversityExamOptions(slNo: 5,questionId: question.questionId!, text: question.option4),
         ],
       ),
     );

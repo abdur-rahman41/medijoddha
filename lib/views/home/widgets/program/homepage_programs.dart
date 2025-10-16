@@ -54,10 +54,10 @@ class _HomepageProgramsState extends State<HomepagePrograms> {
         SizedBox(height: height * 0.02),
         Consumer<ProgramViewModel>(
           builder: (context, programViewModel, child) {
-            return programViewModel.uiStatus == UiStatus.success && programViewModel.programs.first.programs!.isNotEmpty?
+            return programViewModel.uiStatus == UiStatus.success && programViewModel.programs.first.programs!.isNotEmpty ?
             ListView.builder(
               shrinkWrap: true,
-              itemCount: programViewModel.programs.first.programs!.length,
+              itemCount: programViewModel.programs.first.programs!.length >= 4 ? 4 : programViewModel.programs.first.programs!.length,
               padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {

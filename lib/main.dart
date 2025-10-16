@@ -12,7 +12,7 @@ void main() async{
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.dark,
       statusBarBrightness: Brightness.dark,
-    )
+    ),
   );
   runApp(const Medijoddha());
 }

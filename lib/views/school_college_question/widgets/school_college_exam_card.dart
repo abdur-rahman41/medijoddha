@@ -41,7 +41,7 @@ class SchoolCollegeExamCard extends StatelessWidget {
                 child: CustomText(text: 'Question: ${index+1}/${schoolCollegeQuestionViewModel.questions.first.data!.length}', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w500),
               ),
               SizedBox(width: width * 0.05),
-              const CustomText(text: 'More', color: Color.fromRGBO(187, 22, 22, 1), fontSize: 12, fontWeight: FontWeight.w600)
+              CustomText(text: 'MediJoddha', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w600)
             ],
           ),
           SizedBox(height: height * 0.02),
@@ -54,10 +54,11 @@ class SchoolCollegeExamCard extends StatelessWidget {
               SizedBox(height: height * 0.02),
             ],
           ): const SizedBox(),
-          SchoolCollegeOptions(questionId: question.questionId!, text: question.option1),
-          SchoolCollegeOptions(questionId: question.questionId!, text: question.option2),
-          SchoolCollegeOptions(questionId: question.questionId!, text: question.option3),
-          SchoolCollegeOptions(questionId: question.questionId!, text: question.option4),
+          SchoolCollegeOptions(slNo: 1,questionId: question.questionId!, text: question.option1),
+          SchoolCollegeOptions(slNo: 2,questionId: question.questionId!, text: question.option2),
+          SchoolCollegeOptions(slNo: 3,questionId: question.questionId!, text: question.option3),
+          SchoolCollegeOptions(slNo: 4,questionId: question.questionId!, text: question.option4),
+          SchoolCollegeOptions(slNo: 5,questionId: question.questionId!, text: question.option5),
         ],
       ),
     );
