@@ -4,6 +4,8 @@ import 'package:medijoddha/resources/images/app_images.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/reusable/widgets/app_logo.dart';
+import 'package:medijoddha/view_models/profile/student_profile_view_model.dart';
+import 'package:provider/provider.dart';
 
 class HomepageTop extends StatelessWidget {
   const HomepageTop({super.key});
@@ -60,11 +62,16 @@ class HomepageTop extends StatelessWidget {
                   ),
                 ),
                 SizedBox(width: width * 0.05),
-                CircleAvatar(
-                  radius: scaleFactor * 20,
-                  backgroundColor: Colors.grey.shade200,
-                  backgroundImage: AssetImage(AppImages.userAvatar),
-                )
+                Consumer<StudentProfileViewModel>(
+                  builder: (context, studentProfileViewModel, child) {
+                    return CircleAvatar(
+                      radius: scaleFactor * 20,
+                      backgroundColor: Colors.grey.shade100,
+                      backgroundImage: studentProfileViewModel.profile.first.user!.image == null || studentProfileViewModel.profile.first.user!.image.toString().isNotEmpty ?
+                      AssetImage(AppImages.userAvatar) : NetworkImage(studentProfileViewModel.profile.first.user!.image.toString()),
+                    );
+                  },
+                ),
               ],
             )
           ),

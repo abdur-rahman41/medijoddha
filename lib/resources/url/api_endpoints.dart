@@ -11,8 +11,8 @@ class ApiEndpoints {
   static String verifyOtp = '$baseUrl/auth/forgot/verify';
   static String chapters = '$baseUrl/chapters?page=';
   static String allChapters = '$baseUrl/chapters';
-  static String topics = '$baseUrl/topics?page=';
-  static String allTopics = '$baseUrl/topics';
+  static String topics = '$baseUrl/topics?';
+  static String allTopics = '$baseUrl/topics?chapter_id=';
   static String board = '$baseUrl/boards';
   static String schoolCollegeUrl = '$baseUrl/school-colleges';
   static String university = '$baseUrl/universities';
@@ -31,7 +31,8 @@ class ApiEndpoints {
   static String medicalNotice = '$baseUrl/admission-notices?page=';
   static String medicalCollege = '$baseUrl/medical-colleges?page=';
   static String liveExamResult = '$baseUrl/live-test-results/user/';
-  static String allCourse = '$baseUrl/courses?page=1&limit=100000';
+  static String allCourse = '$baseUrl/courses';
+  static String courseByProgramId = '$baseUrl/courses?program_id=';
   static String banner = '$baseUrl/banners';
   static String flashCardQuestion = '$baseUrl/flashcards?subject_id=';
   static String allSubject = '$baseUrl/course-subject/course/';
@@ -45,5 +46,5 @@ class ApiEndpoints {
   static String studentProfileEdit = '$baseUrl/auth/profile';
   static String testResultSubmit = '$baseUrl/live-test-results';
   static String chapterWiseBoardQuestion = '$baseUrl/board-questions/subject/';
-
+  static String submitTestResult = '$baseUrl/live-test-results';
 } 

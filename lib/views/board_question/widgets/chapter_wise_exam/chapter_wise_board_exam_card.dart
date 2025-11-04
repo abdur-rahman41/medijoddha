@@ -35,15 +35,7 @@ class ChapterWiseBoardExamCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: CustomText(text: 'Question: ${index+1}/${chapterWiseBoardQuestionViewModel.questions.first.data!.length}', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w500),
-              ),
-              SizedBox(width: width * 0.05),
-              CustomText(text: 'MediJoddha', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w600)
-            ],
-          ),
+          CustomText(text: 'Question: ${index+1}/${chapterWiseBoardQuestionViewModel.questions.first.data!.length}', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w500),
           SizedBox(height: height * 0.02),
           CustomText(text: question.questionText.toString(), color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
           SizedBox(height: height * 0.02),

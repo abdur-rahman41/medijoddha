@@ -8,9 +8,9 @@ class TopicsRepository {
 
   final _networkServiceApi = NetworkServiceApi();
 
-  Future<TopicsModel> fetchTopics(int pageNo) async{
+  Future<TopicsModel> fetchTopics(int pageNo,int chapterId) async{
     try{
-      var response = await _networkServiceApi.getApi('${ApiEndpoints.topics}$pageNo&limit=${ConstantData.limit}');
+      var response = await _networkServiceApi.getApi('${ApiEndpoints.topics}chapter_id=$chapterId&page=$pageNo&limit=${ConstantData.limit}');
       return TopicsModel.fromJson(response);
     }on Failure catch(error){
       throw Failure(error.message);

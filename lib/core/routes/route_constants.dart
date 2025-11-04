@@ -34,6 +34,7 @@ class RouteConstants {
   static String medicalAdmissionInformation = 'medicalAdmissionInformation';
   static String medicalAdmissionProcess = 'medicalAdmissionProcess';
   static String medicalAdmissionNotice= 'medicalAdmissionNotice';
+  static String medicalAdmissionNoticeDetails = 'medicalAdmissionNoticeDetails';
   static String medicalColleges = 'medicalColleges';
   static String medicalCollegeDetails = 'medicalCollegeDetails';
   static String eligiblityCheck = 'eligiblityCheck';
@@ -59,10 +60,12 @@ class RouteConstants {
   static String subjectChapterTopicExam = 'subjectChapterTopicExam';
   static String modelTest = 'modelTest';
   static String modelTestExam = 'modelTestExam';
+  static String liveExam = 'liveExam';
   static String liveExamResult = 'liveExamResult';
   static String chapterExam = 'chapterExam';
   static String referenceBook = 'referenceBook';
   static String referenceBookExam = 'referenceBookExam';
   static String chapterWiseBoardExam = 'chapterWiseBoardExam';
+  static String medicalImageView = 'medicalImageView';
 
 } 

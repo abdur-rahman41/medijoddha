@@ -19,7 +19,7 @@ class ChapterExamCard extends StatelessWidget {
     var question = chapterQuestionViewModel.questions.first.questions![index];
     return Container(
       width: width,
-      margin: EdgeInsets.symmetric(vertical: height * 0.02,horizontal: width * 0.05),
+      margin: EdgeInsets.symmetric(vertical: height * 0.01,horizontal: width * 0.05),
       padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.02),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -35,15 +35,7 @@ class ChapterExamCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: CustomText(text: 'Question: ${index+1}/${chapterQuestionViewModel.questions.first.questions!.length}', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w500),
-              ),
-              SizedBox(width: width * 0.05),
-              CustomText(text: 'MediJoddha', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w600)
-            ],
-          ),
+          CustomText(text: 'Question: ${index+1}/${chapterQuestionViewModel.questions.first.questions!.length}', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w500),
           SizedBox(height: height * 0.02),
           CustomText(text: question.question.toString(), color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
           SizedBox(height: height * 0.02),

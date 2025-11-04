@@ -22,13 +22,8 @@ class _LiveExamResultState extends State<LiveExamResult> {
   @override
   void didChangeDependencies() {
     liveExamResultViewModel = Provider.of<LiveExamResultViewModel>(context,listen: false);
-    super.didChangeDependencies();
-  }
-
-  @override
-  void initState() {
     liveExamResultViewModel!.fetchResult();
-    super.initState();
+    super.didChangeDependencies();
   }
 
   @override

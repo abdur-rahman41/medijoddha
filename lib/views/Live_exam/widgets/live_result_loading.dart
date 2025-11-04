@@ -34,15 +34,19 @@ class LiveResultLoading extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Container(height: height * 0.02,width: width * 0.3,color: Colors.grey.shade200),
+                Expanded(
+                  child: Container(height: height * 0.02,width: width,color: Colors.grey.shade200),
+                ),
                 SizedBox(width: width * 0.05),
                 Container(height: height * 0.02,width: width * 0.1,color: Colors.grey.shade200),
                 SizedBox(width: width * 0.05),
-                Container(height: height * 0.02,width: width * 0.3,color: Colors.grey.shade200),
-                SizedBox(width: width * 0.05),
                 Expanded(
                   child: Container(height: height * 0.02,width: width,color: Colors.grey.shade200),
-                )
+                ),
+                // SizedBox(width: width * 0.05),
+                // Expanded(
+                //   child: Container(height: height * 0.02,width: width,color: Colors.grey.shade200),
+                // )
               ],
             ),
           ),

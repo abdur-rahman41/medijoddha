@@ -39,6 +39,7 @@ class ChapterExamBody extends StatelessWidget {
                     return examViewModel.isExamMode ?
                     ChapterExamCard(index: index):
                     ExamDetailsCard(
+                      id: chapterQuestionViewModel.questions.first.questions![index].id!,
                       date: DateTime.now().toString(),
                       question: chapterQuestionViewModel.questions.first.questions![index].question.toString(),
                       image: chapterQuestionViewModel.questions.first.questions![index].image,

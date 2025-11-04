@@ -32,7 +32,7 @@ class BuyPremiumProgramBody extends StatelessWidget {
         contentseparator: 0,
         trailingRotation: 180,
         trailing: Icon(Icons.keyboard_arrow_down_rounded,size: scaleFactor * 25,color: Colors.white),
-        title: CustomText(text: title, color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600),
+        title: CustomText(text: title, color: Colors.white, fontSize: 15, fontWeight: FontWeight.w600),
         content: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

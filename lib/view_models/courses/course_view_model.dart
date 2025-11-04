@@ -21,6 +21,7 @@ class CourseViewModel extends ChangeNotifier{
       notifyListeners();
       var response = await _courseRepository.fetchCourses(1, programId!);
       courses.clear();
+      courseMap.clear();
       courses.add(response);
       for(var element in response.courses!){
         courseMap[element.name.toString()] = element.id!;
@@ -75,6 +76,31 @@ class CourseViewModel extends ChangeNotifier{
       notifyListeners();
       var response = await _courseRepository.fetchAllCourses();
       courses.clear();
+      courseMap.clear();
+      courses.add(response);
+      for(var element in response.courses!){
+        courseMap[element.name.toString()] = element.id!;
+      }
+      uiStatus = UiStatus.success;
+    }on Failure catch(error){
+      uiStatus = UiStatus.error;
+      message = error.message;
+      debugPrint('Error on fetch courses: $message');
+    }catch(error){
+      uiStatus = UiStatus.error;
+      message = error.toString();
+      debugPrint('Error on fetch courses: $message');
+    }
+    notifyListeners();
+  }
+
+  Future<void> fetchAllCourseByProgramId() async{
+    try{
+      uiStatus = UiStatus.loading;
+      notifyListeners();
+      var response = await _courseRepository.fetchAllCourseByProgramId(programId!);
+      courses.clear();
+      courseMap.clear();
       courses.add(response);
       for(var element in response.courses!){
         courseMap[element.name.toString()] = element.id!;

@@ -26,4 +26,13 @@ class CourseRepository {
     }
   }
 
+  Future<CourseModel> fetchAllCourseByProgramId(int programId) async{
+    try{
+      var response = await _networkServiceApi.getApi('${ApiEndpoints.courseByProgramId}$programId');
+      return CourseModel.fromJson(response);
+    }on Failure catch(error){
+      throw Failure(error.message);
+    }
+  }
+
 }

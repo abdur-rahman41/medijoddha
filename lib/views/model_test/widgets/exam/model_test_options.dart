@@ -3,13 +3,15 @@ import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/model_test/model_test_question_view_model.dart';
+import 'package:medijoddha/view_models/test/test_result_submit_view_model.dart';
 import 'package:provider/provider.dart';
 
 class ModelTestOptions extends StatelessWidget {
   final int slNo;
   final int questionId;
   final String text;
-  const ModelTestOptions({super.key, required this.slNo, required this.questionId, required this.text});
+  final String correctAnswer;
+  const ModelTestOptions({super.key, required this.slNo, required this.questionId, required this.text, required this.correctAnswer});
 
   @override
   Widget build(BuildContext context) {
@@ -17,10 +19,12 @@ class ModelTestOptions extends StatelessWidget {
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
     final modelTestQuestionViewModel = Provider.of<ModelTestQuestionViewModel>(context,listen: false);
+    final testResultSubmitViewModel = Provider.of<TestResultSubmitViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
         if(!modelTestQuestionViewModel.answeredQuestions.containsKey(questionId)){
           modelTestQuestionViewModel.answer(questionId,text);
+          testResultSubmitViewModel.checkAnswer(text, correctAnswer);
         }
       },
       child: Consumer<ModelTestQuestionViewModel>(

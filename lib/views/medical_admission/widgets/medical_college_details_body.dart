@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_collage/image_collage.dart';
+import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/images/app_images.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
@@ -47,7 +49,7 @@ class MedicalCollegeDetailsBody extends StatelessWidget {
               Img(image: AppImages.medicalThree,source: ImageSource.assets),
             ],
             onClick: (clickedImg, images){
-
+              GoRouter.of(context).pushNamed(RouteConstants.medicalImageView);
             }
           ),   
           SizedBox(height: height * 0.02),

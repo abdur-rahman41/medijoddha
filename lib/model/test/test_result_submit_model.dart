@@ -1,7 +1,7 @@
 class TestResultSubmitModel {
   int? userId;
   int? testId;
-  double? marks;
+  dynamic marks;
   int? timeDuration;
   int? rightAnswer;
   int? wrongAnswer;
@@ -65,7 +65,7 @@ class Record {
   int? id;
   int? userId;
   int? testId;
-  double? marks;
+  dynamic marks;
   int? timeDuration;
   int? rightAnswer;
   int? wrongAnswer;

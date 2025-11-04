@@ -7,6 +7,8 @@ import 'package:medijoddha/model/test/test_result_submit_model.dart';
 import 'package:medijoddha/repository/test/test_result_repository.dart';
 import 'package:medijoddha/reusable/widgets/error_message.dart';
 import 'package:medijoddha/reusable/widgets/main_loading.dart';
+import 'package:medijoddha/view_models/profile/student_profile_view_model.dart';
+import 'package:provider/provider.dart';
 
 class TestResultSubmitViewModel extends ChangeNotifier{
 
@@ -14,37 +16,38 @@ class TestResultSubmitViewModel extends ChangeNotifier{
   UiStatus uiStatus = UiStatus.initial;
   String message = '';
   final _testResultRepository = TestResultRepository();
-  int? userId;
   int? testId;
+  int totalQuestion = 0;
   int rightAnswer = 0;
   int wrongAnswer = 0;
-  int skipped = 0;
-  double marks = 0;
+  int totalAnswered = 0;
+  dynamic negativeMarkPercentage = 0;
   int? timeDuration;
 
   Future<void> submitAnswerOnPressed(BuildContext context,) async{
     final navigator = Navigator.of(context);
     final goRouter = GoRouter.of(context);
+    final studentProfileViewModel = Provider.of<StudentProfileViewModel>(context,listen: false);
     mainLoading(context);
     TestResultSubmitModel testResultSubmitModel = TestResultSubmitModel(
       testId: testId,
-      userId: userId,
+      userId: studentProfileViewModel.profile.first.user!.id,
       rightAnswer: rightAnswer,
       wrongAnswer: wrongAnswer,
-      skipped: skipped,
-      marks: marks,
+      skipped: (totalQuestion - totalAnswered),
+      marks: (rightAnswer - (wrongAnswer * negativeMarkPercentage)),
       timeDuration: timeDuration,
     );
-    await _submitresult(testResultSubmitModel.toJson());
+    await _submitTestResult(testResultSubmitModel.toJson());
     navigator.pop();
     if(uiStatus == UiStatus.success){
-      goRouter.pushNamed(RouteConstants.examSuccessful);
+      goRouter.goNamed(RouteConstants.examSuccessful);
     }else{
       errorMessage(message);
     }
   }
 
-  Future<void> _submitresult(var data) async{
+  Future<void> _submitTestResult(var data) async{
     try{
       uiStatus = UiStatus.loading;
       var response = await _testResultRepository.submitAnswer(data);
@@ -63,13 +66,22 @@ class TestResultSubmitViewModel extends ChangeNotifier{
     }
   }
 
+  void checkAnswer(String answer, String correctAnswer){
+    totalAnswered += 1;
+    if(answer == correctAnswer){
+      rightAnswer+=1;
+    }else{
+      wrongAnswer+=1;
+    }
+  }
+
   void clear(){
-    userId = 0;
     testId = 0;
+    totalQuestion = 0;
     rightAnswer = 0;
     wrongAnswer = 0;
-    skipped = 0;
-    marks = 0;
+    totalAnswered = 0;
+    negativeMarkPercentage = 0;
     timeDuration = 0;
   }
 

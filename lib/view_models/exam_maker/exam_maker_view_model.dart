@@ -16,12 +16,12 @@ class ExamMakerViewModel extends ChangeNotifier{
 
   UiStatus uiStatus = UiStatus.initial;
   String message = '';
-  final _examMakerRepository = ExamMakerRepository();
   final duration = TextEditingController();
   final numberOfQuestions = TextEditingController();
+  final _examMakerRepository = ExamMakerRepository();
   String? questionTypes;
-  String? subjectName;
   String? courseName;
+  String? subjectName;
   String? programName;
 
   void selectQuestionType(String? value){

@@ -11,7 +11,7 @@ class TimerControllerViewModel extends ChangeNotifier{
     remaining = Duration(seconds: totalSeconds);
   }
 
-  void start() {
+  void start(VoidCallback submitFuction) {
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (remaining.inSeconds > 0) {
@@ -19,9 +19,17 @@ class TimerControllerViewModel extends ChangeNotifier{
         notifyListeners();
       } else {
         _timer?.cancel();
+        submitFuction();
       }
     });
   }
+   
+  void cancel(){
+    if(_timer!.isActive){
+      _timer!.cancel();
+    }
+  }
+
 
   String get formattedTime {
     String h = remaining.inHours.toString().padLeft(2, '0');

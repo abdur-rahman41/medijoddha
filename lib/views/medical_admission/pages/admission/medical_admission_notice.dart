@@ -46,6 +46,7 @@ class _MedicalAdmissionNoticeState extends State<MedicalAdmissionNotice> {
               itemBuilder: (context, index) {
                 var notice = medicalNoticeViewModel!.notices.first.notices![index];
                 return AdmissionNoticeCard(
+                  index: index,
                   title: notice.title.toString(), 
                   description: notice.description.toString(),
                   image: notice.image ?? '',

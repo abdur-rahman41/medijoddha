@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/images/app_images.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
@@ -12,28 +14,33 @@ class LiveExamCard extends StatelessWidget {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
-    return Container(
-      margin: EdgeInsets.symmetric(vertical: height * 0.04,horizontal: width * 0.05),
-      padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.01),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(scaleFactor * 5),
-        boxShadow: const [
-          BoxShadow(
-            color: Color.fromRGBO(0, 0, 0, 0.15),
-            blurRadius: 5,
-            spreadRadius: 0,
-          ),
-        ]
-      ),
-      child: Row(
-        children: [
-          Image.asset(AppImages.live,width: width * 0.1),
-          SizedBox(width: width * 0.05),
-          Expanded(child: CustomText(text: 'Live Exam', color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w500)),
-          SizedBox(width: width * 0.05),
-          Icon(Icons.arrow_forward_ios_rounded,size: scaleFactor * 20,color: AppColor.textColor),
-        ],
+    return GestureDetector(
+      onTap: (){
+        GoRouter.of(context).pushNamed(RouteConstants.liveExam);
+      },
+      child: Container(
+        margin: EdgeInsets.symmetric(vertical: height * 0.04,horizontal: width * 0.05),
+        padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.01),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(scaleFactor * 5),
+          boxShadow: const [
+            BoxShadow(
+              color: Color.fromRGBO(0, 0, 0, 0.15),
+              blurRadius: 5,
+              spreadRadius: 0,
+            ),
+          ]
+        ),
+        child: Row(
+          children: [
+            Image.asset(AppImages.live,width: width * 0.1),
+            SizedBox(width: width * 0.05),
+            Expanded(child: CustomText(text: 'Live Exam', color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w500)),
+            SizedBox(width: width * 0.05),
+            Icon(Icons.arrow_forward_ios_rounded,size: scaleFactor * 20,color: AppColor.textColor),
+          ],
+        ),
       ),
     );
   }

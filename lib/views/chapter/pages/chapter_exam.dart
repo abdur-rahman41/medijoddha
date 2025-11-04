@@ -45,14 +45,19 @@ class _ChapterExamState extends State<ChapterExam> {
           ChapterExamBody(),
         ],
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsetsGeometry.symmetric(horizontal: width * 0.05,vertical: height * 0.02),
-        child: PrimaryButton(
-          onPressed: (){
-            
-          }, 
-          title: 'Submit'
-        ),
+      bottomNavigationBar: Consumer<ExamViewModel>(
+        builder: (context, examViewModel, child) {
+          return examViewModel.isExamMode ?
+          Padding(
+            padding: EdgeInsetsGeometry.symmetric(horizontal: width * 0.05,vertical: height * 0.02),
+            child: PrimaryButton(
+              onPressed: (){
+                
+              }, 
+              title: 'Submit'
+            ),
+          ): const SizedBox();
+        },
       ),
     );
   }

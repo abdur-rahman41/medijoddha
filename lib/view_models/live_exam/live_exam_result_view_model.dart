@@ -24,8 +24,9 @@ class LiveExamResultViewModel extends ChangeNotifier{
     }catch(error){
       uiStatus = UiStatus.error;
       message = 'Something went wrong.Please try again';
-      debugPrint('Error on fetch exam result: $message');
+      debugPrint('Error on fetch exam result: $error');
     }
+    notifyListeners();
   }
 
   void clear(){

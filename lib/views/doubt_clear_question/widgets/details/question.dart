@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
+import 'package:medijoddha/resources/data/time_formatter.dart';
 import 'package:medijoddha/resources/images/app_images.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
@@ -43,16 +45,21 @@ class Question extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomText(text: 'MediJoddha App', color: AppColor.primaryColor, fontSize: 13, fontWeight: FontWeight.w600),
-                    SizedBox(height: height * 0.005),
-                    CustomText(text: 'Rashidatul Kobra', color: AppColor.textColor, fontSize: 10, fontWeight: FontWeight.w500),
+                    CustomText(text: doubtQuestionViewModel.doubtQuestions.first.questions![doubtQuestionViewModel.questionIndex!].name.toString(), color: AppColor.primaryColor, fontSize: 13, fontWeight: FontWeight.w600),
+                    SizedBox(height: height * 0.002),
+                    CustomText(text: TimeFormatter.convertBackendDate(doubtQuestionViewModel.doubtQuestions.first.questions![doubtQuestionViewModel.questionIndex!].createdAt.toString()), color: AppColor.textColor, fontSize: 10, fontWeight: FontWeight.w500),
                   ],
                 ),
               ),
+              // SizedBox(width: width * 0.03),
+              // Icon(Icons.more_horiz,color: AppColor.textColor,size: scaleFactor * 20),
               SizedBox(width: width * 0.03),
-              Icon(Icons.more_horiz,color: AppColor.textColor,size: scaleFactor * 20),
-              SizedBox(width: width * 0.03),
-              Icon(Icons.clear,color: AppColor.textColor,size: scaleFactor * 20),
+              GestureDetector(
+                onTap: (){
+                  GoRouter.of(context).pop();
+                },
+                child: Icon(Icons.clear,color: AppColor.textColor,size: scaleFactor * 20),
+              ),
             ],
           ),
           SizedBox(height: height * 0.02),

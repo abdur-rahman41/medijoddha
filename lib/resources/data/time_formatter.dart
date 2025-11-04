@@ -24,6 +24,15 @@ class TimeFormatter {
 
     return '$day ${months[month.toString()]} $year';
   }
+  static String convertBackendDate(String dateTime){
+    
+    String date = dateTime.split('T')[0].toString();
+    String year = date.split('-')[0];
+    String month = date.split('-')[1];
+    String day = date.split('-')[2];
+
+    return '$day ${months[month.toString()]} $year';
+  }
 
   static String convertSecondtoMinute(String seconds){
 

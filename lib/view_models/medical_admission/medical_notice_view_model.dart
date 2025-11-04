@@ -14,6 +14,7 @@ class MedicalNoticeViewModel extends ChangeNotifier{
   UiStatus uiStatus = UiStatus.initial;
   UiStatus moreStatus = UiStatus.initial;
   String message = '';
+  int noticeIndex = 0;
   final _medicalNoticeRepository = MedicalNoticeRepository();
 
   Future<void> fetchMedicalAdmissionProcessOnPressed(BuildContext context) async{

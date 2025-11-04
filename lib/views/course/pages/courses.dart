@@ -29,6 +29,7 @@ class _CoursesState extends State<Courses> {
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_){
       courseViewModel!.fetchCourses();
+      courseViewModel!.scrollController.addListener(courseViewModel!.onMaxScroll);
     });
     super.initState();
   }
@@ -55,6 +56,7 @@ class _CoursesState extends State<Courses> {
                   shrinkWrap: true,
                   itemCount: courseViewModel.courses.first.courses!.length,
                   padding: EdgeInsets.zero,
+                  controller: courseViewModel.scrollController,
                   itemBuilder: (context, index) {
                     return CourseCard(
                       index: index, 

@@ -25,6 +25,7 @@ class _TopicsState extends State<Topics> {
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_){
       topicsViewModel!.fetchTopics();
+      topicsViewModel!.scrollController.addListener(topicsViewModel!.onMaxScroll);
     });
     super.initState();
   }

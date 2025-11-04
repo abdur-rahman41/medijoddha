@@ -41,7 +41,7 @@ class _FlashCardState extends State<FlashCard> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_){
-      courseViewModel!.fetchAllCourses();
+      courseViewModel!.fetchAllCourseByProgramId();
     });
     super.initState();
   }

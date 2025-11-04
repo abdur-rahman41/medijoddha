@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
+import 'package:medijoddha/views/buy_premium_program/pages/buy_premium_program.dart';
 import 'package:medijoddha/views/home/page/homepage.dart';
 import 'package:medijoddha/views/more/pages/more.dart';
 import 'package:medijoddha/views/profile/pages/student/my_profile.dart';
-import 'package:medijoddha/views/profile/pages/teacher/teacher_profile.dart';
 
 class Rootpage extends StatefulWidget {
   const Rootpage({super.key});
@@ -20,14 +20,14 @@ class _RootpageState extends State<Rootpage> {
 
   Map<IconData,String> bottomNavBar = {
     Icons.home : 'Home',
-    Icons.manage_accounts : 'Teacher',
+    Icons.local_offer_sharp  : 'Package',
     Icons.person : 'Profile',
     Icons.apps_outlined : 'More',
   };
 
   List<Widget> pages = const [
     Homepage(),
-    TeacherProfile(),
+    BuyPremiumProgram(),
     MyProfile(),
     More(),
   ];

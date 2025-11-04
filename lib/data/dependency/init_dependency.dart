@@ -15,6 +15,7 @@ import 'package:medijoddha/view_models/doubt_clear_question/doubt_question_view_
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:medijoddha/view_models/exam_maker/exam_maker_view_model.dart';
 import 'package:medijoddha/view_models/flashcard/flash_card_question_view_model.dart';
+import 'package:medijoddha/view_models/live_exam/live_exam_result_view_model.dart';
 import 'package:medijoddha/view_models/medical_admission/medical_admission_process_view_model.dart';
 import 'package:medijoddha/view_models/medical_admission/medical_college_view_model.dart';
 import 'package:medijoddha/view_models/medical_admission/medical_notice_view_model.dart';
@@ -34,6 +35,7 @@ import 'package:medijoddha/view_models/school_college_question/school_college_qu
 import 'package:medijoddha/view_models/subject/all_subject_view_model.dart';
 import 'package:medijoddha/view_models/subject/subject_view_model.dart';
 import 'package:medijoddha/view_models/subject_chapter_topic_question/subject_chapter_topic_question_view_model.dart';
+import 'package:medijoddha/view_models/test/test_result_submit_view_model.dart';
 import 'package:medijoddha/view_models/test/timer_controller_view_model.dart';
 import 'package:medijoddha/view_models/topics/all_topics_view_model.dart';
 import 'package:medijoddha/view_models/topics/topics_view_model.dart';

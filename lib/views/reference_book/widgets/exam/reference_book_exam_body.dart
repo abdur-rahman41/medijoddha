@@ -39,6 +39,7 @@ class ReferenceBookExamBody extends StatelessWidget {
                     return examViewModel.isExamMode ?
                     BookExamCard(index: index):
                     ExamDetailsCard(
+                      id: bookReferenceQuestionViewModel.questions.first.questions![index].id!,
                       date: bookReferenceQuestionViewModel.questions.first.questions![index].createdAt.toString(), 
                       question: bookReferenceQuestionViewModel.questions.first.questions![index].question.toString(), 
                       image: bookReferenceQuestionViewModel.questions.first.questions![index].image,

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/button/primary_button.dart';
 import 'package:medijoddha/reusable/question/exam_report.dart';
-import 'package:medijoddha/reusable/widgets/custom_top.dart';
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:medijoddha/view_models/university_question/university_question_view_model.dart';
 import 'package:medijoddha/views/university_questions/widgets/university_exam_body.dart';
+import 'package:medijoddha/views/university_questions/widgets/university_exam_top.dart';
 import 'package:provider/provider.dart';
 
 class UniversityExam extends StatefulWidget {
@@ -41,18 +41,23 @@ class _UniversityExamState extends State<UniversityExam> {
     return Scaffold(
       body: const Column(
         children: [
-          CustomTop(title: 'University Exam'),
+          UniversityExamTop(),
           UniversityExamBody(),
         ],
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsetsGeometry.symmetric(horizontal: width * 0.05,vertical: height * 0.02),
-        child: PrimaryButton(
-          onPressed: (){
-            examReport(context);
-          }, 
-          title: 'Submit'
-        ),
+      bottomNavigationBar: Consumer<ExamViewModel>(
+        builder: (context, examViewModel, child) {
+          return examViewModel.isExamMode ?
+          Padding(
+            padding: EdgeInsetsGeometry.symmetric(horizontal: width * 0.05,vertical: height * 0.02),
+            child: PrimaryButton(
+              onPressed: (){
+                examReport(context);
+              }, 
+              title: 'Submit',
+            ),
+          ): const SizedBox();
+        },
       ),
     );
   }

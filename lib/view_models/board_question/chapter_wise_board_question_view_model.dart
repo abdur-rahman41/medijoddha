@@ -34,7 +34,8 @@ class ChapterWiseBoardQuestionViewModel extends ChangeNotifier{
   Future<void> _fetchQuestion() async{
     try{
       uiStatus = UiStatus.loading;
-      var response = await _chapterWiseBoardQuestionRepository.fetchQuestions(subjectId!, chapterId!);
+      //var response = await _chapterWiseBoardQuestionRepository.fetchQuestions(subjectId!, chapterId!);
+      var response = await _chapterWiseBoardQuestionRepository.fetchQuestions(1, 1);
       questions.clear();
       questions.add(response);
       uiStatus = UiStatus.success;

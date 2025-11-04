@@ -39,6 +39,7 @@ class UniversityExamBody extends StatelessWidget {
                     return examViewModel.isExamMode ?
                     UniversityExamCard(index: index):
                     ExamDetailsCard(
+                      id: universityQuestionViewModel.questions.first.data![index].id!,
                       date: DateTime.now().toString(), 
                       question: universityQuestionViewModel.questions.first.data![index].questionText.toString(), 
                       image: universityQuestionViewModel.questions.first.data![index].questionImage,

@@ -20,6 +20,8 @@ class AllSubjectViewModel extends ChangeNotifier{
       notifyListeners();
       var response = await _allSubjectRepository.fetchAllSubjects(courseId!);
       subjects.clear();
+      subjectMap.clear();
+      subjectIdMap.clear();
       subjects.add(response);
       for(var element in response.subjects!){
         subjectMap[element.subjectName.toString()] = element.subjectId!;

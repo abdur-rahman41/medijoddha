@@ -22,6 +22,7 @@ class TopicsBody extends StatelessWidget {
             shrinkWrap: true,
             itemCount: topicsViewModel.topics.first.topics!.length,
             padding: EdgeInsets.zero,
+            controller: topicsViewModel.scrollController,
             itemBuilder: (context, index) {
               return 
               topicsViewModel.topics.first.topics![index].chapterId == topicsViewModel.chapterId ?

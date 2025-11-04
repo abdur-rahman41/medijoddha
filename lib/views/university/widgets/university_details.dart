@@ -15,6 +15,7 @@ class UniversityDetails extends StatelessWidget {
     double scaleFactor = width/Screen.designWidth;
     final chapterViewModel = Provider.of<ChapterViewModel>(context,listen: false);
     return Container(
+      width: width,
       margin: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.01),
       padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.02),
       decoration: BoxDecoration(
@@ -29,39 +30,39 @@ class UniversityDetails extends StatelessWidget {
         ],
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           CustomText(text: chapterViewModel.subjectName, color: AppColor.primaryColor, fontSize: 16, fontWeight: FontWeight.w600),
-          SizedBox(height: height * 0.01),
-          Row(
-            children: [
-              Expanded(
-                child: CustomText(text: 'Class Nine Ten', color: AppColor.textColor, fontSize: 13, fontWeight: FontWeight.w500),
-              ),
-              SizedBox(width: width * 0.03),
-              Expanded(
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: CustomText(text: 'Total MCQ Test-20', color: AppColor.textColor, fontSize: 13, fontWeight: FontWeight.w500),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: height * 0.005),
-          Row(
-            children: [
-              Expanded(
-                child: CustomText(text: 'Total Chapters-12', color: AppColor.textColor, fontSize: 13, fontWeight: FontWeight.w500),
-              ),
-              SizedBox(width: width * 0.03),
-              Expanded(
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: CustomText(text: 'Time : 20 min', color: AppColor.textColor, fontSize: 13, fontWeight: FontWeight.w500),
-                ),
-              ),
-            ],
-          ),
+          // SizedBox(height: height * 0.01),
+          // Row(
+          //   children: [
+          //     Expanded(
+          //       child: CustomText(text: 'Class Nine Ten', color: AppColor.textColor, fontSize: 13, fontWeight: FontWeight.w500),
+          //     ),
+          //     SizedBox(width: width * 0.03),
+          //     Expanded(
+          //       child: Align(
+          //         alignment: Alignment.centerRight,
+          //         child: CustomText(text: 'Total MCQ Test-20', color: AppColor.textColor, fontSize: 13, fontWeight: FontWeight.w500),
+          //       ),
+          //     ),
+          //   ],
+          // ),
+          // SizedBox(height: height * 0.005),
+          // Row(
+          //   children: [
+          //     Expanded(
+          //       child: CustomText(text: 'Total Chapters-12', color: AppColor.textColor, fontSize: 13, fontWeight: FontWeight.w500),
+          //     ),
+          //     SizedBox(width: width * 0.03),
+          //     Expanded(
+          //       child: Align(
+          //         alignment: Alignment.centerRight,
+          //         child: CustomText(text: 'Time : 20 min', color: AppColor.textColor, fontSize: 13, fontWeight: FontWeight.w500),
+          //       ),
+          //     ),
+          //   ],
+          // ),
         ],
       ),
     );

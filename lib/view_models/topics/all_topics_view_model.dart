@@ -3,7 +3,6 @@ import 'package:medijoddha/data/error/failure.dart';
 import 'package:medijoddha/data/status/ui_status.dart';
 import 'package:medijoddha/model/topics/topics_model.dart';
 import 'package:medijoddha/repository/topics/all_topics_repository.dart';
-import 'package:medijoddha/repository/topics/topics_repository.dart';
 
 class AllTopicsViewModel extends ChangeNotifier{
 
@@ -12,7 +11,6 @@ class AllTopicsViewModel extends ChangeNotifier{
   Map<int,String> topicIdMap = <int,String>{};
   UiStatus uiStatus = UiStatus.initial;
   String message = '';
-  final _topicsRepository = TopicsRepository();
   final _allTopicsRepository = AllTopicsRepository();
   int? chapterId;
   String chapterName = '';
@@ -21,8 +19,10 @@ class AllTopicsViewModel extends ChangeNotifier{
     try{
       uiStatus = UiStatus.loading;
       notifyListeners();
-      var response = await _topicsRepository.fetchTopics(1);
+      var response = await _allTopicsRepository.fetchAllTopics(chapterId!);
       topics.clear();
+      topicMap.clear();
+      topicIdMap.clear();
       topics.add(response);
       for(var value in response.topics!){
         topicMap[value.name.toString()] = value.id!;
@@ -45,7 +45,7 @@ class AllTopicsViewModel extends ChangeNotifier{
     try{
       uiStatus = UiStatus.loading;
       notifyListeners();
-      var response = await _allTopicsRepository.fetchAllTopics();
+      var response = await _allTopicsRepository.fetchAllTopics(chapterId!);
       topics.clear();
       topics.add(response);
       for(var value in response.topics!){

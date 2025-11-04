@@ -13,6 +13,7 @@ class InitDependencyMain {
     ChangeNotifierProvider(create: (context) => SendOtpViewModel()),
     ChangeNotifierProvider(create: (context) => VerifyOtpViewModel()),
     ChangeNotifierProvider(create: (context) => ResetPasswordViewModel()),
+    ChangeNotifierProvider(create: (context) => TestResultSubmitViewModel()),
     ChangeNotifierProvider(create: (context) => BoardViewModel()),
     ChangeNotifierProvider(create: (context) => SchoolCollegeViewModel()),
     ChangeNotifierProvider(create: (context) => UniversityViewModel()),
@@ -43,6 +44,7 @@ class InitDependencyMain {
     ChangeNotifierProvider(create: (context) => StudentProfileEditViewModel()),
     ChangeNotifierProvider(create: (context) => TimerControllerViewModel()),
     ChangeNotifierProvider(create: (context) => ExamViewModel()),
+    ChangeNotifierProvider(create: (context) => LiveExamResultViewModel()),
     ChangeNotifierProvider(create: (context) => ChapterWiseBoardQuestionViewModel()),
   ];
 }

@@ -10,13 +10,14 @@ import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:provider/provider.dart';
 
 class ExamDetailsCard extends StatelessWidget {
+  final int id;
   final String date;
   final String question;
   final dynamic image;
   final List<String> options;
   final String correctAnswer;
   final String description;
-  const ExamDetailsCard({super.key, required this.date, required this.question, required this.options, required this.description, required this.correctAnswer, this.image});
+  const ExamDetailsCard({super.key, required this.id, required this.date, required this.question, required this.options, required this.description, required this.correctAnswer, this.image});
 
   @override
   Widget build(BuildContext context) {
@@ -87,41 +88,80 @@ class ExamDetailsCard extends StatelessWidget {
                         examReportBottomSheet(context);
                       },
                       child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.005),
+                        padding: EdgeInsets.symmetric(horizontal: width * 0.03,vertical: height * 0.005),
                         decoration: BoxDecoration(
                           color: Colors.transparent,
                           border: Border.all(color: Colors.grey.shade300),
                           borderRadius: BorderRadius.circular(scaleFactor * 100),
                         ),
-                        child: CustomText(text: 'Report', color: AppColor.textColor, fontSize: 12, fontWeight: FontWeight.w400),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CustomText(text: 'Report', color: AppColor.textColor, fontSize: 10, fontWeight: FontWeight.w400),
+                            SizedBox(width: width * 0.02),
+                            Icon(Icons.flag,color: Colors.red,size: scaleFactor * 12),
+                          ],
+                        ),
                       ),
                     ),
                   ),
+                  SizedBox(width: width * 0.01),
+                  Flexible(
+                    child: GestureDetector(
+                      onTap: (){
+                        examReportBottomSheet(context);
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: width * 0.03,vertical: height * 0.005),
+                        decoration: BoxDecoration(
+                          color: Colors.transparent,
+                          border: Border.all(color: Colors.grey.shade300),
+                          borderRadius: BorderRadius.circular(scaleFactor * 100),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CustomText(text: 'Statics', color: AppColor.textColor, fontSize: 10, fontWeight: FontWeight.w400),
+                            SizedBox(width: width * 0.02),
+                            Icon(Icons.trending_up,color: Colors.green,size: scaleFactor * 12),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: width * 0.01),
                   Flexible(
                     child: GestureDetector(
                       onTap: (){
                         examDetailsDialog(context);
                       },
                       child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.005),
+                        padding: EdgeInsets.symmetric(horizontal: width * 0.03,vertical: height * 0.005),
                         decoration: BoxDecoration(
                           color: Colors.transparent,
                           border: Border.all(color: Colors.grey.shade300),
                           borderRadius: BorderRadius.circular(scaleFactor * 100),
                         ),
-                        child: CustomText(text: 'Details', color: AppColor.textColor, fontSize: 12, fontWeight: FontWeight.w400),
+                        child: Row(
+                          children: [
+                            CustomText(text: 'Details', color: AppColor.textColor, fontSize: 10, fontWeight: FontWeight.w400),
+                            SizedBox(width: width * 0.02),
+                            Icon(Icons.format_align_right_outlined,color: AppColor.primaryColor,size: scaleFactor * 12),
+                          ],
+                        ),
                       ),
                     ),
                   ),
+                  SizedBox(width: width * 0.01),
                   Flexible(
                     child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.005),
+                      padding: EdgeInsets.symmetric(horizontal: width * 0.04,vertical: height * 0.005),
                       decoration: BoxDecoration(
                         color: Colors.transparent,
                         border: Border.all(color: Colors.grey.shade300),
                         borderRadius: BorderRadius.circular(scaleFactor * 100),
                       ),
-                      child: Icon(Icons.favorite_border,size: scaleFactor * 15,color: AppColor.textColor),
+                      child: Icon(Icons.favorite_border,size: scaleFactor * 15,color: Colors.pink),
                     ),
                   ),
                 ],

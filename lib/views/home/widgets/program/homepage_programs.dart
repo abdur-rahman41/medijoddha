@@ -57,7 +57,7 @@ class _HomepageProgramsState extends State<HomepagePrograms> {
             return programViewModel.uiStatus == UiStatus.success && programViewModel.programs.first.programs!.isNotEmpty ?
             ListView.builder(
               shrinkWrap: true,
-              itemCount: programViewModel.programs.first.programs!.length >= 4 ? 4 : programViewModel.programs.first.programs!.length,
+              itemCount: programViewModel.programs.first.programs!.length,
               padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {

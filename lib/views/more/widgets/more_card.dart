@@ -37,7 +37,7 @@ class MoreCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Image.asset(imageUrl,width: width * 0.07,color: (index==10) ? AppColor.primaryColor : null), 
+            Image.asset(imageUrl,width: width * 0.07,color: (index==9) ? AppColor.primaryColor : null), 
             SizedBox(width: width * 0.05),
             Expanded(
               child: CustomText(text: title, color: AppColor.textColor, fontSize: 12, fontWeight: FontWeight.w400),

@@ -25,7 +25,7 @@ class LiveTests {
   int? id;
   int? userId;
   int? testId;
-  double? marks;
+  dynamic marks;
   int? timeDuration;
   int? rightAnswer;
   int? wrongAnswer;

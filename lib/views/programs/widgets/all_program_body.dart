@@ -55,7 +55,6 @@ class _AllProgramBodyState extends State<AllProgramBody> {
                   controller: programViewModel.scrollController,
                   itemCount: programViewModel.programs.first.programs!.length,
                   padding: EdgeInsets.zero,
-                  physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
                     return ProgramCard(
                       programId: programViewModel.programs.first.programs![index].id!,

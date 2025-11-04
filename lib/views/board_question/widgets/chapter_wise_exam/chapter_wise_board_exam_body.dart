@@ -39,6 +39,7 @@ class ChapterWiseBoardExamBody extends StatelessWidget {
                     return examViewModel.isExamMode ?
                     ChapterWiseBoardExamCard(index: index):
                     ExamDetailsCard(
+                      id: chapterWiseBoardQuestionViewModel.questions.first.data![index].id!,
                       date: DateTime.now().toString(),
                       question: chapterWiseBoardQuestionViewModel.questions.first.data![index].questionText.toString(), 
                       image: chapterWiseBoardQuestionViewModel.questions.first.data![index].questionImage,

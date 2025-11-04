@@ -60,15 +60,21 @@ class _MedicalAdmissionProcessState extends State<MedicalAdmissionProcess> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      CustomText(text: medicalProcess.title.toString(), color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w400),
                       medicalProcess.image != null ?
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(scaleFactor * 5),
-                        child: Image.network(medicalProcess.image.toString(),width: width),
+                      Column(
+                        children: [
+                          SizedBox(height: height * 0.02),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(scaleFactor * 5),
+                            child: Image.network(medicalProcess.image.toString(),width: width),
+                          ),
+                        ],
                       ): const SizedBox(),
                       SizedBox(height: height * 0.02),
                       CustomText(text: 'Description', color: AppColor.textColor, fontSize: 16, fontWeight: FontWeight.w600),
                       SizedBox(height: height * 0.02),
-                      CustomText(text: medicalProcess.title.toString(), color: AppColor.boxText, fontSize: 14, fontWeight: FontWeight.w400),
+                      CustomText(text: medicalProcess.description.toString(), color: AppColor.boxText, fontSize: 14, fontWeight: FontWeight.w400),
                       SizedBox(height: height * 0.02),
                     ],
                   ),

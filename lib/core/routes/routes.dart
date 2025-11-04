@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/global_navigator.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
+import 'package:medijoddha/views/Live_exam/pages/live_exam.dart';
 import 'package:medijoddha/views/Live_exam/pages/live_exam_result.dart';
 import 'package:medijoddha/views/auth/pages/registration_success.dart';
 import 'package:medijoddha/views/auth/pages/sign_in.dart';
@@ -17,6 +18,8 @@ import 'package:medijoddha/views/exam_maker/pages/exam_maker.dart';
 import 'package:medijoddha/views/flash_card/pages/flash_card.dart';
 import 'package:medijoddha/views/flash_card/pages/flash_card_result.dart';
 import 'package:medijoddha/views/flash_card/pages/flash_card_successful.dart';
+import 'package:medijoddha/views/medical_admission/pages/admission/medical_admission_notice_details.dart';
+import 'package:medijoddha/views/medical_admission/pages/colleges/medical_image_view.dart';
 import 'package:medijoddha/views/medical_admission/pages/eligiblity/eligiblity_check.dart';
 import 'package:medijoddha/views/medical_admission/pages/admission/medical_admission_information.dart';
 import 'package:medijoddha/views/medical_admission/pages/admission/medical_admission_notice.dart';
@@ -610,6 +613,21 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
+      path: '/medicalAdmissionNoticeDetails',
+      name: RouteConstants.medicalAdmissionNoticeDetails,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const MedicalAdmissionNoticeDetails(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
       path: '/medicalColleges',
       name: RouteConstants.medicalColleges,
       pageBuilder: (context, state) => CustomTransitionPage(
@@ -952,6 +970,20 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
+      path: '/liveExam',
+      name: RouteConstants.liveExam,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const LiveExam(), 
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
       path: '/chapterExam',
       name: RouteConstants.chapterExam,
       pageBuilder: (context, state) => CustomTransitionPage(
@@ -1001,6 +1033,21 @@ final router = GoRouter(
       name: RouteConstants.chapterWiseBoardExam,
       pageBuilder: (context, state) => CustomTransitionPage(
         child: const ChapterWiseBoardExam(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/medicalImageView',
+      name: RouteConstants.medicalImageView,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const MedicalImageView(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
           return SlideTransition(

@@ -23,7 +23,7 @@ class MyProfileTop extends StatelessWidget {
             builder: (context, studentProfileViewModel, child) {
               return CircleAvatar(
                 radius: scaleFactor * 40,
-                backgroundColor: Colors.grey.shade200,
+                backgroundColor: Colors.grey.shade100,
                 backgroundImage: studentProfileViewModel.profile.first.user!.image == null || studentProfileViewModel.profile.first.user!.image.toString().isNotEmpty ?
                 AssetImage(AppImages.userAvatar) : NetworkImage(studentProfileViewModel.profile.first.user!.image.toString()),
               );
@@ -34,6 +34,12 @@ class MyProfileTop extends StatelessWidget {
         Consumer<StudentProfileViewModel>(
           builder: (context, studentProfileViewModel, child) {
             return CustomText(text: studentProfileViewModel.profile.first.user!.fullName.toString(), color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600);
+          },
+        ),
+        SizedBox(height: height * 0.001),
+        Consumer<StudentProfileViewModel>(
+          builder: (context, studentProfileViewModel, child) {
+            return CustomText(text: 'Student ID: ${studentProfileViewModel.profile.first.user!.id.toString()}', color: AppColor.boxText, fontSize: 12, fontWeight: FontWeight.w500);
           },
         ),
         SizedBox(height: height * 0.02),

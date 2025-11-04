@@ -19,7 +19,7 @@ class TopicsViewModel extends ChangeNotifier{
     try{
       uiStatus = UiStatus.loading;
       notifyListeners();
-      var response = await _topicsRepository.fetchTopics(1);
+      var response = await _topicsRepository.fetchTopics(1,chapterId!);
       topics.add(response);
       uiStatus = UiStatus.success;
     }on Failure catch(error){
@@ -47,7 +47,7 @@ class TopicsViewModel extends ChangeNotifier{
       try{
         moreStatus = UiStatus.loading;
         notifyListeners();
-        var response = await _topicsRepository.fetchTopics(topics.first.pagination!.currentPage! + 1);
+        var response = await _topicsRepository.fetchTopics(topics.first.pagination!.currentPage! + 1,chapterId!);
         for(var data in response.topics!){
           topics.first.topics!.add(data);
         }

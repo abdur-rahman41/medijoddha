@@ -17,7 +17,7 @@ class LiveResultCard extends StatelessWidget {
     double scaleFactor = width/Screen.designWidth;
     return Container(
       margin: EdgeInsets.only(bottom: height * 0.015,left: width * 0.05,right: width * 0.05),
-      padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.02),
+      padding: EdgeInsets.symmetric(horizontal: width * 0.05,vertical: height * 0.01),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(scaleFactor * 5),
