@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
-import 'package:medijoddha/reusable/exam/exam_details_card.dart';
 import 'package:medijoddha/reusable/exam/exam_filter.dart';
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:medijoddha/view_models/university_question/university_question_view_model.dart';
@@ -37,22 +36,22 @@ class UniversityExamBody extends StatelessWidget {
                 return Consumer<ExamViewModel>(
                   builder: (context, examViewModel, child) {
                     return examViewModel.isExamMode ?
-                    UniversityExamCard(index: index):
-                    ExamDetailsCard(
-                      id: universityQuestionViewModel.questions.first.data![index].id!,
-                      date: DateTime.now().toString(), 
-                      question: universityQuestionViewModel.questions.first.data![index].questionText.toString(), 
-                      image: universityQuestionViewModel.questions.first.data![index].questionImage,
-                      options: [
-                        universityQuestionViewModel.questions.first.data![index].option1.toString(),
-                        universityQuestionViewModel.questions.first.data![index].option2.toString(),
-                        universityQuestionViewModel.questions.first.data![index].option3.toString(),
-                        universityQuestionViewModel.questions.first.data![index].option4.toString(),
-                        universityQuestionViewModel.questions.first.data![index].option5.toString(),
-                      ], 
-                      description: universityQuestionViewModel.questions.first.data![index].questionDescription.toString(), 
-                      correctAnswer: universityQuestionViewModel.questions.first.data![index].answer.toString(),
-                    );
+                    UniversityExamCard(index: index): const SizedBox();
+                    // ExamDetailsCard(
+                    //   id: universityQuestionViewModel.questions.first.data![index].id!,
+                    //   date: DateTime.now().toString(), 
+                    //   question: universityQuestionViewModel.questions.first.data![index].questionText.toString(), 
+                    //   image: universityQuestionViewModel.questions.first.data![index].questionImage,
+                    //   options: [
+                    //     universityQuestionViewModel.questions.first.data![index].option1.toString(),
+                    //     universityQuestionViewModel.questions.first.data![index].option2.toString(),
+                    //     universityQuestionViewModel.questions.first.data![index].option3.toString(),
+                    //     universityQuestionViewModel.questions.first.data![index].option4.toString(),
+                    //     universityQuestionViewModel.questions.first.data![index].option5.toString(),
+                    //   ], 
+                    //   description: universityQuestionViewModel.questions.first.data![index].questionDescription.toString(), 
+                    //   correctAnswer: universityQuestionViewModel.questions.first.data![index].answer.toString(),
+                    // );
                   },
                 );
               },

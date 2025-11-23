@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
-import 'package:medijoddha/reusable/exam/exam_details_card.dart';
 import 'package:medijoddha/reusable/exam/exam_filter.dart';
 import 'package:medijoddha/view_models/board_question/board_question_view_model.dart';
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
@@ -37,22 +36,22 @@ class ExamBody extends StatelessWidget {
                 return Consumer<ExamViewModel>(
                   builder: (context, examViewModel, child) {
                     return examViewModel.isExamMode ?
-                    ExamCard(index: index):
-                    ExamDetailsCard(
-                      id: questionViewModel.questions.first.data![index].id!,
-                      date: DateTime.now().toString(),
-                      question: questionViewModel.questions.first.data![index].questionText.toString(), 
-                      image: questionViewModel.questions.first.data![index].questionImage,
-                      options: [
-                        questionViewModel.questions.first.data![index].option1.toString(),
-                        questionViewModel.questions.first.data![index].option2.toString(),
-                        questionViewModel.questions.first.data![index].option3.toString(),
-                        questionViewModel.questions.first.data![index].option4.toString(),
-                        questionViewModel.questions.first.data![index].option5.toString(),
-                      ], 
-                      description: questionViewModel.questions.first.data![index].questionDescription.toString(), 
-                      correctAnswer: questionViewModel.questions.first.data![index].answer.toString(),
-                    );
+                    ExamCard(index: index): const SizedBox();
+                    // ExamDetailsCard(
+                    //   id: questionViewModel.questions.first.data![index].id!,
+                    //   date: DateTime.now().toString(),
+                    //   question: questionViewModel.questions.first.data![index].questionText.toString(), 
+                    //   image: questionViewModel.questions.first.data![index].questionImage,
+                    //   options: [
+                    //     questionViewModel.questions.first.data![index].option1.toString(),
+                    //     questionViewModel.questions.first.data![index].option2.toString(),
+                    //     questionViewModel.questions.first.data![index].option3.toString(),
+                    //     questionViewModel.questions.first.data![index].option4.toString(),
+                    //     questionViewModel.questions.first.data![index].option5.toString(),
+                    //   ], 
+                    //   description: questionViewModel.questions.first.data![index].questionDescription.toString(), 
+                    //   correctAnswer: questionViewModel.questions.first.data![index].answer.toString(),
+                    // );
                   },
                 );
               },

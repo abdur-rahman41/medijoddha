@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
+import 'package:medijoddha/reusable/exam/exam_image_loader.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/chapter/chapter_question_view_model.dart';
 import 'package:medijoddha/views/chapter/widgets/exam/chapter_option.dart';
@@ -39,18 +40,25 @@ class ChapterExamCard extends StatelessWidget {
           SizedBox(height: height * 0.02),
           CustomText(text: question.question.toString(), color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
           SizedBox(height: height * 0.02),
-          (question.image != null)?
+          (question.questionImage != null)?
           Column(
             children: [
-              Image.network(question.image,width: width),
+              Image.network(
+                question.questionImage,
+                width: width,
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) return child;
+                  return const ExamImageLoader();
+                },
+              ),
               SizedBox(height: height * 0.02),
             ],
           ): const SizedBox(),
-          question.option1 != null ? ChapterOptions(slNo: 1,questionId: question.id!, text: question.option1.toString(), answer: question.answer ?? '') : const SizedBox(),
-          question.option2 != null ? ChapterOptions(slNo: 2,questionId: question.id!, text: question.option2.toString(), answer: question.answer ?? '') : const SizedBox(),
-          question.option3 != null ? ChapterOptions(slNo: 3,questionId: question.id!, text: question.option3.toString(), answer: question.answer ?? '') : const SizedBox(),
-          question.option4 != null ? ChapterOptions(slNo: 4,questionId: question.id!, text: question.option4.toString(), answer: question.answer ?? '') : const SizedBox(),
-          question.option5 != null ? ChapterOptions(slNo: 5,questionId: question.id!, text: question.option5.toString(), answer: question.answer ?? '') : const SizedBox(),
+          (question.option1 != null || question.option1Image != null) ? ChapterOptions(slNo: 'A',questionId: question.id!, text: question.option1 ?? '', answerOption: question.answer ?? '', optionImage: question.option1Image ?? '') : const SizedBox(),
+          (question.option2 != null || question.option2Image != null) ? ChapterOptions(slNo: 'B',questionId: question.id!, text: question.option2 ?? '', answerOption: question.answer ?? '', optionImage: question.option2Image ?? '') : const SizedBox(),
+          (question.option3 != null || question.option3Image != null) ? ChapterOptions(slNo: 'C',questionId: question.id!, text: question.option3 ?? '', answerOption: question.answer ?? '', optionImage: question.option3Image ?? '') : const SizedBox(),
+          (question.option4 != null || question.option4Image != null) ? ChapterOptions(slNo: 'D',questionId: question.id!, text: question.option4 ?? '', answerOption: question.answer ?? '', optionImage: question.option4Image ?? '') : const SizedBox(),
+          (question.option5 != null || question.option5Image != null) ? ChapterOptions(slNo: 'E',questionId: question.id!, text: question.option5 ?? '', answerOption: question.answer ?? '', optionImage: question.option5Image ?? '') : const SizedBox(),
         ],
       ),
     );

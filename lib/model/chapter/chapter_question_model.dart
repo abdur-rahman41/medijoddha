@@ -30,43 +30,60 @@ class ChapterQuestionModel {
 
 class Questions {
   int? id;
-  int? subjectId;
-  int? chapterId;
-  int? topicId;
+  dynamic subjectId;
+  dynamic chapterId;
+  dynamic topicId;
   dynamic bookRefId;
-  String? question;
+  dynamic question;
+  dynamic questionImage;
   String? answer;
+  dynamic answerImage;
   String? des;
+  dynamic desImage;
   bool? isDraft;
   bool? isPublished;
   dynamic image;
-  String? option1;
-  String? option2;
-  String? option3;
-  String? option4;
-  String? option5;
+  dynamic option1;
+  dynamic option2;
+  dynamic option3;
+  dynamic option4;
+  dynamic option5;
+  dynamic option1Image;
+  dynamic option2Image;
+  dynamic option3Image;
+  dynamic option4Image;
+  dynamic option5Image;
   String? createdAt;
   String? updatedAt;
 
-  Questions(
-      {this.id,
-      this.subjectId,
-      this.chapterId,
-      this.topicId,
-      this.bookRefId,
-      this.question,
-      this.answer,
-      this.des,
-      this.isDraft,
-      this.isPublished,
-      this.image,
-      this.option1,
-      this.option2,
-      this.option3,
-      this.option4,
-      this.option5,
-      this.createdAt,
-      this.updatedAt});
+  Questions({
+    this.id,
+    this.subjectId,
+    this.chapterId,
+    this.topicId,
+    this.bookRefId,
+    this.question,
+    this.questionImage,
+    this.answer,
+    this.answerImage,
+    this.des,
+    this.desImage,
+    this.isDraft,
+    this.isPublished,
+    this.image,
+    this.option1,
+    this.option2,
+    this.option3,
+    this.option4,
+    this.option5,
+    this.option1Image,
+    this.option2Image,
+    this.option3Image,
+    this.option4Image,
+    this.option5Image,
+    this.createdAt,
+    this.updatedAt
+  });
 
   Questions.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -75,8 +92,11 @@ class Questions {
     topicId = json['topic_id'];
     bookRefId = json['book_ref_id'];
     question = json['question'];
+    questionImage = json['question_image'];
     answer = json['answer'];
+    answerImage = json['answer_image'];
     des = json['des'];
+    desImage = json['des_image'];
     isDraft = json['is_draft'];
     isPublished = json['is_published'];
     image = json['image'];
@@ -85,6 +105,11 @@ class Questions {
     option3 = json['option3'];
     option4 = json['option4'];
     option5 = json['option5'];
+    option1Image = json['option1_image'];
+    option2Image = json['option2_image'];
+    option3Image = json['option3_image'];
+    option4Image = json['option4_image'];
+    option5Image = json['option5_image'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
   }
@@ -97,8 +122,11 @@ class Questions {
     data['topic_id'] = topicId;
     data['book_ref_id'] = bookRefId;
     data['question'] = question;
+    data['question_image'] = questionImage;
     data['answer'] = answer;
+    data['answer_image'] = answerImage;
     data['des'] = des;
+    data['des_image'] = desImage;
     data['is_draft'] = isDraft;
     data['is_published'] = isPublished;
     data['image'] = image;
@@ -107,6 +135,11 @@ class Questions {
     data['option3'] = option3;
     data['option4'] = option4;
     data['option5'] = option5;
+    data['option1_image'] = option1Image;
+    data['option2_image'] = option2Image;
+    data['option3_image'] = option3Image;
+    data['option4_image'] = option4Image;
+    data['option5_image'] = option5Image;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
     return data;

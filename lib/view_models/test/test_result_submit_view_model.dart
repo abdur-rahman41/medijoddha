@@ -66,9 +66,9 @@ class TestResultSubmitViewModel extends ChangeNotifier{
     }
   }
 
-  void checkAnswer(String answer, String correctAnswer){
+  void checkAnswer({required String option, required String correctOption}){
     totalAnswered += 1;
-    if(answer == correctAnswer){
+    if(option == correctOption){
       rightAnswer+=1;
     }else{
       wrongAnswer+=1;

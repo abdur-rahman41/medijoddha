@@ -7,6 +7,8 @@ import 'package:medijoddha/model/chapter/chapter_question_model.dart';
 import 'package:medijoddha/repository/chapter/chapter_question_repository.dart';
 import 'package:medijoddha/reusable/widgets/error_message.dart';
 import 'package:medijoddha/reusable/widgets/main_loading.dart';
+import 'package:medijoddha/view_models/test/test_result_submit_view_model.dart';
+import 'package:provider/provider.dart';
 
 class ChapterQuestionViewModel extends ChangeNotifier{
 
@@ -21,11 +23,18 @@ class ChapterQuestionViewModel extends ChangeNotifier{
   Future<void> fetchQuestionsOnPressed(BuildContext context) async{
     final navigator = Navigator.of(context);
     final goRouter = GoRouter.of(context);
+    final testResultSubmitViewModel = Provider.of<TestResultSubmitViewModel>(context,listen: false);
     mainLoading(context);
     await _fetchQuestions();
     navigator.pop();
-    if(uiStatus == UiStatus.success){
+    if(uiStatus == UiStatus.success && questions.isNotEmpty && questions.first.questions!.isNotEmpty){
+      testResultSubmitViewModel.testId = questions.first.questions!.first.id;
+      testResultSubmitViewModel.timeDuration = questions.first.questions!.length * 40; // need to be changed
+      testResultSubmitViewModel.totalQuestion = questions.first.questions!.length;
+      testResultSubmitViewModel.negativeMarkPercentage = double.parse("0.25"); //need to be changed
       goRouter.pushNamed(RouteConstants.chapterExam);
+    }else if(uiStatus == UiStatus.success && questions.first.questions!.isEmpty){
+      errorMessage('No Exam Found');
     }else{
       errorMessage(message);
     }
@@ -48,8 +57,8 @@ class ChapterQuestionViewModel extends ChangeNotifier{
     }
   }
 
-  void answer(int questionId,String answer){
-    answeredQuestions[questionId] = answer;
+  void answer(int questionId,String slNo){
+    answeredQuestions[questionId] = slNo;
     notifyListeners();
   }
   

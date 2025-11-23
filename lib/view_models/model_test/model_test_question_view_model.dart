@@ -34,6 +34,8 @@ class ModelTestQuestionViewModel extends ChangeNotifier{
         testResultSubmitViewModel.totalQuestion = questions.first.questions!.length;
         testResultSubmitViewModel.negativeMarkPercentage = double.parse(questions.first.questions!.first.negativeMarkingPercent.toString());
         goRouter.pushNamed(RouteConstants.modelTestExam);
+      }else{
+        errorMessage('No question available right now');
       }
     }else if(uiStatus == UiStatus.success && questions.first.questions!.isEmpty){
       errorMessage('No Exam Found');

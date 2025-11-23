@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
+import 'package:medijoddha/reusable/exam/exam_image_loader.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 
 class ExamOption extends StatelessWidget {
-  final int slNo;
+  final String slNo;
   final String option;
+  final String optionImage;
   final Color color;
-  const ExamOption({super.key, required this.slNo, required this.option, required this.color});
+  const ExamOption({super.key, required this.slNo, required this.option, required this.optionImage, required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +25,23 @@ class ExamOption extends StatelessWidget {
           CustomText(text: '$slNo.', color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
           SizedBox(width: width * 0.03),
           Expanded(
-            child: CustomText(text: option, color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w500),
+            child: Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  (option.isNotEmpty) ? CustomText(text: option, color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w500) : const SizedBox(),
+                  SizedBox(height: (optionImage.isNotEmpty) ? height * 0.01 : 0),
+                  (optionImage.isNotEmpty) ? Image.network(
+                    optionImage,
+                    width: width * 0.3,
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) return child;
+                      return const ExamImageLoader(heightSize: 0.1);
+                    },
+                  ): const SizedBox(),
+                ],
+              )
+            ),
           ),
         ],
       ),

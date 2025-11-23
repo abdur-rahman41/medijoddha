@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
+import 'package:medijoddha/reusable/exam/exam_image_loader.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/chapter/chapter_question_view_model.dart';
+import 'package:medijoddha/view_models/test/test_result_submit_view_model.dart';
 import 'package:provider/provider.dart';
 
 class ChapterOptions extends StatelessWidget {
   final int questionId;
-  final int slNo;
+  final String slNo;
   final String text;
-  final String answer;
-  const ChapterOptions({super.key, required this.questionId, required this.slNo, required this.text, required this.answer});
+  final String optionImage;
+  final String answerOption;
+  const ChapterOptions({super.key, required this.questionId, required this.slNo, required this.text, required this.answerOption, required this.optionImage});
 
   @override
   Widget build(BuildContext context) {
@@ -18,10 +21,12 @@ class ChapterOptions extends StatelessWidget {
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
     final chapterQuestionViewModel = Provider.of<ChapterQuestionViewModel>(context,listen: false);
+    final testResultSubmitViewModel = Provider.of<TestResultSubmitViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
         if(!chapterQuestionViewModel.answeredQuestions.containsKey(questionId)){
-          chapterQuestionViewModel.answer(questionId,text);
+          chapterQuestionViewModel.answer(questionId,slNo);
+           testResultSubmitViewModel.checkAnswer(option: slNo, correctOption: answerOption);
         }
       },
       child: Consumer<ChapterQuestionViewModel>(
@@ -33,22 +38,29 @@ class ChapterOptions extends StatelessWidget {
               color: Colors.white,
               borderRadius: BorderRadius.circular(scaleFactor * 5),
               gradient: LinearGradient(
-                colors: chapterQuestionViewModel.answeredQuestions.containsKey(questionId) && chapterQuestionViewModel.answeredQuestions[questionId] == text ? [const Color.fromRGBO(127, 174, 244, 1),const Color.fromRGBO(72, 111, 202, 1)] : [Colors.white,Colors.white],
+                colors: chapterQuestionViewModel.answeredQuestions.containsKey(questionId) && chapterQuestionViewModel.answeredQuestions[questionId] == slNo ? [const Color.fromRGBO(127, 174, 244, 1),const Color.fromRGBO(72, 111, 202, 1)] : [Colors.white,Colors.white],
               ),
-              // boxShadow: const [
-              //   BoxShadow(
-              //     color:Color.fromRGBO(0, 0, 0, 0.25),
-              //     blurRadius: 5,
-              //     spreadRadius: 1,
-              //   )
-              // ]
             ),
             child: Row(
               children: [
-                CustomText(text: '$slNo.', color: chapterQuestionViewModel.answeredQuestions.containsKey(questionId) && chapterQuestionViewModel.answeredQuestions[questionId] == text  ? Colors.white : AppColor.boxText, fontSize: 14, fontWeight: FontWeight.w500),
+                CustomText(text: '$slNo.', color: chapterQuestionViewModel.answeredQuestions.containsKey(questionId) && chapterQuestionViewModel.answeredQuestions[questionId] == slNo  ? Colors.white : AppColor.boxText, fontSize: 14, fontWeight: FontWeight.w500),
                 SizedBox(width: width * 0.03),
                 Expanded(
-                  child: CustomText(text: text, color: chapterQuestionViewModel.answeredQuestions.containsKey(questionId) && chapterQuestionViewModel.answeredQuestions[questionId] == text  ? Colors.white : AppColor.boxText, fontSize: 14, fontWeight: FontWeight.w500)
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      (text.isNotEmpty) ? CustomText(text: text, color: chapterQuestionViewModel.answeredQuestions.containsKey(questionId) && chapterQuestionViewModel.answeredQuestions[questionId] == slNo  ? Colors.white : AppColor.boxText, fontSize: 14, fontWeight: FontWeight.w500) : const SizedBox(),
+                      SizedBox(height: (optionImage.isNotEmpty) ? height * 0.01 : 0),
+                      (optionImage.isNotEmpty) ? Image.network(
+                        optionImage,
+                        width: width * 0.3,
+                        loadingBuilder: (context, child, loadingProgress) {
+                          if (loadingProgress == null) return child;
+                          return const ExamImageLoader(heightSize: 0.1);
+                        },
+                      ): const SizedBox(),
+                    ],
+                  )
                 ),
               ],
             ),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
-import 'package:medijoddha/reusable/exam/exam_details_card.dart';
 import 'package:medijoddha/reusable/exam/exam_filter.dart';
 import 'package:medijoddha/view_models/board_question/chapter_wise_board_question_view_model.dart';
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
@@ -37,22 +36,22 @@ class ChapterWiseBoardExamBody extends StatelessWidget {
                 return Consumer<ExamViewModel>(
                   builder: (context, examViewModel, child) {
                     return examViewModel.isExamMode ?
-                    ChapterWiseBoardExamCard(index: index):
-                    ExamDetailsCard(
-                      id: chapterWiseBoardQuestionViewModel.questions.first.data![index].id!,
-                      date: DateTime.now().toString(),
-                      question: chapterWiseBoardQuestionViewModel.questions.first.data![index].questionText.toString(), 
-                      image: chapterWiseBoardQuestionViewModel.questions.first.data![index].questionImage,
-                      options: [
-                        chapterWiseBoardQuestionViewModel.questions.first.data![index].option1.toString(),
-                        chapterWiseBoardQuestionViewModel.questions.first.data![index].option2.toString(),
-                        chapterWiseBoardQuestionViewModel.questions.first.data![index].option3.toString(),
-                        chapterWiseBoardQuestionViewModel.questions.first.data![index].option4.toString(),
-                        chapterWiseBoardQuestionViewModel.questions.first.data![index].option5.toString(),
-                      ], 
-                      description: chapterWiseBoardQuestionViewModel.questions.first.data![index].questionDescription.toString(), 
-                      correctAnswer: chapterWiseBoardQuestionViewModel.questions.first.data![index].answer.toString(),
-                    );
+                    ChapterWiseBoardExamCard(index: index): const SizedBox();
+                    // ExamDetailsCard(
+                    //   id: chapterWiseBoardQuestionViewModel.questions.first.data![index].id!,
+                    //   date: DateTime.now().toString(),
+                    //   question: chapterWiseBoardQuestionViewModel.questions.first.data![index].questionText.toString(), 
+                    //   image: chapterWiseBoardQuestionViewModel.questions.first.data![index].questionImage,
+                    //   options: [
+                    //     chapterWiseBoardQuestionViewModel.questions.first.data![index].option1.toString(),
+                    //     chapterWiseBoardQuestionViewModel.questions.first.data![index].option2.toString(),
+                    //     chapterWiseBoardQuestionViewModel.questions.first.data![index].option3.toString(),
+                    //     chapterWiseBoardQuestionViewModel.questions.first.data![index].option4.toString(),
+                    //     chapterWiseBoardQuestionViewModel.questions.first.data![index].option5.toString(),
+                    //   ], 
+                    //   description: chapterWiseBoardQuestionViewModel.questions.first.data![index].questionDescription.toString(), 
+                    //   correctAnswer: chapterWiseBoardQuestionViewModel.questions.first.data![index].answer.toString(),
+                    // );
                   },
                 );
               },

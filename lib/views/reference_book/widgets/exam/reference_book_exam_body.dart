@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
-import 'package:medijoddha/reusable/exam/exam_details_card.dart';
 import 'package:medijoddha/reusable/exam/exam_filter.dart';
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:medijoddha/view_models/reference_book/book_reference_question_view_model.dart';
@@ -37,22 +36,22 @@ class ReferenceBookExamBody extends StatelessWidget {
                 return Consumer<ExamViewModel>(
                   builder: (context, examViewModel, child) {
                     return examViewModel.isExamMode ?
-                    BookExamCard(index: index):
-                    ExamDetailsCard(
-                      id: bookReferenceQuestionViewModel.questions.first.questions![index].id!,
-                      date: bookReferenceQuestionViewModel.questions.first.questions![index].createdAt.toString(), 
-                      question: bookReferenceQuestionViewModel.questions.first.questions![index].question.toString(), 
-                      image: bookReferenceQuestionViewModel.questions.first.questions![index].image,
-                      options: [
-                        bookReferenceQuestionViewModel.questions.first.questions![index].option1.toString(),
-                        bookReferenceQuestionViewModel.questions.first.questions![index].option2.toString(),
-                        bookReferenceQuestionViewModel.questions.first.questions![index].option3.toString(),
-                        bookReferenceQuestionViewModel.questions.first.questions![index].option4.toString(),
-                        bookReferenceQuestionViewModel.questions.first.questions![index].option5.toString(),
-                      ], 
-                      description: bookReferenceQuestionViewModel.questions.first.questions![index].des.toString(), 
-                      correctAnswer: bookReferenceQuestionViewModel.questions.first.questions![index].answer.toString(),
-                    );
+                    BookExamCard(index: index): const SizedBox();
+                    // ExamDetailsCard(
+                    //   id: bookReferenceQuestionViewModel.questions.first.questions![index].id!,
+                    //   date: bookReferenceQuestionViewModel.questions.first.questions![index].createdAt.toString(), 
+                    //   question: bookReferenceQuestionViewModel.questions.first.questions![index].question.toString(), 
+                    //   image: bookReferenceQuestionViewModel.questions.first.questions![index].image,
+                    //   options: [
+                    //     bookReferenceQuestionViewModel.questions.first.questions![index].option1.toString(),
+                    //     bookReferenceQuestionViewModel.questions.first.questions![index].option2.toString(),
+                    //     bookReferenceQuestionViewModel.questions.first.questions![index].option3.toString(),
+                    //     bookReferenceQuestionViewModel.questions.first.questions![index].option4.toString(),
+                    //     bookReferenceQuestionViewModel.questions.first.questions![index].option5.toString(),
+                    //   ], 
+                    //   description: bookReferenceQuestionViewModel.questions.first.questions![index].des.toString(), 
+                    //   correctAnswer: bookReferenceQuestionViewModel.questions.first.questions![index].answer.toString(),
+                    // );
                   },
                 );
               },

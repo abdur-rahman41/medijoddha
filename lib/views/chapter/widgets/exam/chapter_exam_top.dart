@@ -5,6 +5,7 @@ import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/reusable/widgets/custom_top.dart';
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
+import 'package:medijoddha/view_models/test/test_result_submit_view_model.dart';
 import 'package:medijoddha/view_models/test/timer_controller_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -18,19 +19,25 @@ class ChapterExamTop extends StatefulWidget {
 class _ChapterExamTopState extends State<ChapterExamTop> {
 
   TimerControllerViewModel? timerControllerViewModel;
+  TestResultSubmitViewModel? testResultSubmitViewModel;
+  ExamViewModel? examViewModel;
 
   @override
   void didChangeDependencies() {
     timerControllerViewModel = Provider.of<TimerControllerViewModel>(context,listen: false);
+    testResultSubmitViewModel = Provider.of<TestResultSubmitViewModel>(context,listen: false);
+    examViewModel = Provider.of<ExamViewModel>(context,listen: false);
     super.didChangeDependencies();
   }
 
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_){
-      // time need to change
-      timerControllerViewModel!.countdownController(50);
-      timerControllerViewModel!.start((){});
+      //need to be changed
+      if(examViewModel!.isExamMode){
+        timerControllerViewModel!.countdownController(testResultSubmitViewModel!.timeDuration!);
+        timerControllerViewModel!.start(()=>testResultSubmitViewModel!.submitAnswerOnPressed(context));
+      }
     });
     super.initState();
   }

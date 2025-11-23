@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class ExamViewModel extends ChangeNotifier{
 
-  bool isExamMode = false;
+  bool isExamMode = true;
   bool showAnswer = true;
   bool showDescription = true;
   bool showOptions = true;
