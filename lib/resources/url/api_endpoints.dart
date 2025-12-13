@@ -47,4 +47,9 @@ class ApiEndpoints {
   static String testResultSubmit = '$baseUrl/live-test-results';
   static String chapterWiseBoardQuestion = '$baseUrl/board-questions/subject/';
   static String submitTestResult = '$baseUrl/live-test-results';
+  static String favourite = '$baseUrl/question-favorites/user/';
+  static String addTofavourite = '$baseUrl/question-favorites';
+  static String practiceExam = '$baseUrl/questions/random?';
+  static String submitPracticeExam = '$baseUrl/exam-histories';
+
 } 

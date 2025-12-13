@@ -13,14 +13,12 @@ class Chapter extends StatelessWidget {
         children: [
           CustomTop(title: 'Chapters'),
           Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  ChapterDetails(),
-                  ChapterBody(),
-                ],
-              ),
-            )
+            child: Column(
+              children: [
+                ChapterDetails(),
+                ChapterBody(),
+              ],
+            ),
           ),
         ],
       ),

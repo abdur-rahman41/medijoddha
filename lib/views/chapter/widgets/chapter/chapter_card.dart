@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
+import 'package:medijoddha/model/practice_exam/practice_exam_model.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
-import 'package:medijoddha/reusable/exam/exam_mode_dialog.dart';
+import 'package:medijoddha/reusable/exam/live/exam_mode_dialog.dart';
 import 'package:medijoddha/view_models/board_question/chapter_wise_board_question_view_model.dart';
-import 'package:medijoddha/view_models/chapter/chapter_question_view_model.dart';
+import 'package:medijoddha/view_models/constant/id_view_model.dart';
+import 'package:medijoddha/view_models/practice_exam/practice_exam_view_model.dart';
 import 'package:medijoddha/view_models/topics/topics_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -23,19 +25,25 @@ class ChapterCard extends StatelessWidget {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
-    final chapterQuestionViewModel = Provider.of<ChapterQuestionViewModel>(context,listen: false);
+    final idViewModel = Provider.of<IdViewModel>(context, listen: false);
+    final practiceExamViewModel = Provider.of<PracticeExamViewModel>(context,listen: false);
     final topicsViewModel = Provider.of<TopicsViewModel>(context,listen: false);
     final chapterWiseBoardQuestionViewModel = Provider.of<ChapterWiseBoardQuestionViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
+        idViewModel.chapterId = chapterId;
+        PracticeExamId practiceExamId = PracticeExamId(
+          subjectId: subjectId,
+          chapterId: chapterId,
+          isBoard: false,
+          totalQuestion: 5,
+        );
         if(navigateIndex==0){
-          chapterQuestionViewModel.chapterId = chapterId;
-          chapterQuestionViewModel.subjectId = subjectId;
           examModeDialog(
             context, 
             () async{
               final navigator = Navigator.of(context);
-              await chapterQuestionViewModel.fetchQuestionsOnPressed(context);
+              await practiceExamViewModel.fetchQuestionsOnPressed(context, practiceExamId);
               navigator.pop();
             }
           );

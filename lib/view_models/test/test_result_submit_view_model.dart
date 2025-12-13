@@ -3,9 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/data/error/failure.dart';
 import 'package:medijoddha/data/status/ui_status.dart';
+import 'package:medijoddha/model/test/test_model.dart';
 import 'package:medijoddha/model/test/test_result_submit_model.dart';
 import 'package:medijoddha/repository/test/test_result_repository.dart';
-import 'package:medijoddha/reusable/widgets/error_message.dart';
 import 'package:medijoddha/reusable/widgets/main_loading.dart';
 import 'package:medijoddha/view_models/profile/student_profile_view_model.dart';
 import 'package:provider/provider.dart';
@@ -13,6 +13,8 @@ import 'package:provider/provider.dart';
 class TestResultSubmitViewModel extends ChangeNotifier{
 
   List<TestResultResponse> result = <TestResultResponse>[];
+  List<TestQuestions> questions = <TestQuestions>[];
+  Map<int,String> answeredQuestions = <int,String>{};
   UiStatus uiStatus = UiStatus.initial;
   String message = '';
   final _testResultRepository = TestResultRepository();
@@ -41,9 +43,10 @@ class TestResultSubmitViewModel extends ChangeNotifier{
     await _submitTestResult(testResultSubmitModel.toJson());
     navigator.pop();
     if(uiStatus == UiStatus.success){
-      goRouter.goNamed(RouteConstants.examSuccessful);
+      goRouter.pushNamed(RouteConstants.examSuccessful);
     }else{
-      errorMessage(message);
+      goRouter.pushNamed(RouteConstants.examSuccessful);
+      //errorMessage(message);//need to be changed
     }
   }
 
@@ -66,12 +69,42 @@ class TestResultSubmitViewModel extends ChangeNotifier{
     }
   }
 
-  void checkAnswer({required String option, required String correctOption}){
+  void checkAnswer({required int questionId, required String slNo, required String correctOption}){
     totalAnswered += 1;
-    if(option == correctOption){
+    if(slNo == correctOption){
       rightAnswer+=1;
     }else{
       wrongAnswer+=1;
+    }
+    answeredQuestions[questionId] = slNo;
+  }
+
+
+  Future<void> convertQuestion(List originalQuestion) async{
+    questions.clear();
+    for(var value in originalQuestion){
+      questions.add(
+        TestQuestions(
+          id: value.id,
+          question: value.question,
+          answer: value.answer,
+          des: value.des,
+          image: value.image,
+          questionImage: value.questionImage,
+          answerImage: value.answerImage,
+          desImage: value.desImage,
+          option1: value.option1,
+          option2: value.option2,
+          option3: value.option3,
+          option4: value.option4,
+          option5: value.option5,
+          option1Image: value.option1Image,
+          option2Image: value.option2Image,
+          option3Image: value.option3Image,
+          option4Image: value.option4Image,
+          option5Image: value.option5Image,
+        )
+      );
     }
   }
 
@@ -83,6 +116,9 @@ class TestResultSubmitViewModel extends ChangeNotifier{
     totalAnswered = 0;
     negativeMarkPercentage = 0;
     timeDuration = 0;
+    result.clear();
+    questions.clear();
+    answeredQuestions.clear();
   }
 
 }

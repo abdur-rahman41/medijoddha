@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/button/primary_button.dart';
-import 'package:medijoddha/reusable/question/exam_report.dart';
+import 'package:medijoddha/reusable/exam/live/exam_report.dart';
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:medijoddha/view_models/school_college_question/school_college_question_view_model.dart';
 import 'package:medijoddha/views/school_college_question/widgets/school_college_exam_body.dart';

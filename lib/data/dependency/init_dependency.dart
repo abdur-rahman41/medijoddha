@@ -22,6 +22,8 @@ import 'package:medijoddha/view_models/medical_admission/medical_notice_view_mod
 import 'package:medijoddha/view_models/mnemonics/mnemonics_view_model.dart';
 import 'package:medijoddha/view_models/model_test/model_test_question_view_model.dart';
 import 'package:medijoddha/view_models/model_test/model_test_view_model.dart';
+import 'package:medijoddha/view_models/practice_exam/practice_exam_submit_view_model.dart';
+import 'package:medijoddha/view_models/practice_exam/practice_exam_view_model.dart';
 import 'package:medijoddha/view_models/profile/student_profile_edit_view_model.dart';
 import 'package:medijoddha/view_models/profile/student_profile_view_model.dart';
 import 'package:medijoddha/view_models/program/program_view_model.dart';

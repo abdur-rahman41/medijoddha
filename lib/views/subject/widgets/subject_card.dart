@@ -4,6 +4,7 @@ import 'package:medijoddha/resources/data/free_section_data.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/chapter/chapter_view_model.dart';
+import 'package:medijoddha/view_models/constant/id_view_model.dart';
 import 'package:medijoddha/view_models/subject_chapter_topic_question/subject_chapter_topic_question_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -21,10 +22,12 @@ class SubjectCard extends StatelessWidget {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
+    final idViewModel = Provider.of<IdViewModel>(context, listen: false);
     final chapterViewModel = Provider.of<ChapterViewModel>(context,listen: false);
     final subjectChapterTopicQuestionViewModel = Provider.of<SubjectChapterTopicQuestionViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
+        idViewModel.subjectId = subjectId;
         chapterViewModel.subjectId = subjectId;
         chapterViewModel.subjectName = subjectName;
         subjectChapterTopicQuestionViewModel.subjectId = subjectId;

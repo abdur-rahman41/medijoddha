@@ -67,5 +67,9 @@ class RouteConstants {
   static String referenceBookExam = 'referenceBookExam';
   static String chapterWiseBoardExam = 'chapterWiseBoardExam';
   static String medicalImageView = 'medicalImageView';
+  static String testSolveSheet = 'testSolveSheet';
+  static String practiceExam = 'practiceExam';
+  static String practiceExamSuccess = 'practiceExamSuccess';
+  static String practiceExamSolveSheet = 'practiceExamSolveSheet';
 
 } 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/global_navigator.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
+import 'package:medijoddha/reusable/exam/practice/practice_exam_successful.dart';
 import 'package:medijoddha/views/Live_exam/pages/live_exam.dart';
 import 'package:medijoddha/views/Live_exam/pages/live_exam_result.dart';
 import 'package:medijoddha/views/auth/pages/registration_success.dart';
@@ -32,6 +33,7 @@ import 'package:medijoddha/views/mnemonics/pages/mnemonics_result.dart';
 import 'package:medijoddha/views/model_test/pages/model_test.dart';
 import 'package:medijoddha/views/model_test/pages/model_test_exam.dart';
 import 'package:medijoddha/views/more/pages/more.dart';
+import 'package:medijoddha/views/practice_exam/pages/practice_exam.dart';
 import 'package:medijoddha/views/profile/pages/student/edit_profile.dart';
 import 'package:medijoddha/views/profile/pages/student/my_profile.dart';
 import 'package:medijoddha/views/profile/pages/teacher/teacher_edit_profile.dart';
@@ -44,7 +46,7 @@ import 'package:medijoddha/views/course/pages/courses.dart';
 import 'package:medijoddha/views/board_question/pages/exam_mode.dart';
 import 'package:medijoddha/views/board_question/pages/board_exam_page.dart';
 import 'package:medijoddha/views/board_question/pages/exam_set.dart';
-import 'package:medijoddha/reusable/question/exam_successful.dart';
+import 'package:medijoddha/reusable/exam/live/exam_successful.dart';
 import 'package:medijoddha/views/buy_premium_program/pages/premium_program_buy_successful.dart';
 import 'package:medijoddha/views/doubt_clear_question/pages/ask_question.dart';
 import 'package:medijoddha/views/doubt_clear_question/pages/doubt_clear.dart';
@@ -64,6 +66,8 @@ import 'package:medijoddha/views/splash_screen/pages/splash_screen.dart';
 import 'package:medijoddha/views/subject/pages/subjects.dart';
 import 'package:medijoddha/views/subject_chapter_topic_question/pages/subject_chapter_topic_exam.dart';
 import 'package:medijoddha/views/suggetion_group/pages/suggetion_group.dart';
+import 'package:medijoddha/views/test/pages/practice_exam_solve_sheet.dart';
+import 'package:medijoddha/views/test/pages/test_solve_sheet.dart';
 import 'package:medijoddha/views/topic/pages/topics.dart';
 import 'package:medijoddha/views/university/pages/university.dart';
 import 'package:medijoddha/views/university_questions/pages/university_exam.dart';
@@ -306,6 +310,20 @@ final router = GoRouter(
       name: RouteConstants.examSuccessful,
       pageBuilder: (context, state) => CustomTransitionPage(
         child: const ExamSuccessful(), 
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/practiceExamSuccess',
+      name: RouteConstants.practiceExamSuccess,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const PracticeExamSuccessful(), 
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           return FadeTransition(
             key: state.pageKey,
@@ -1048,6 +1066,49 @@ final router = GoRouter(
       name: RouteConstants.medicalImageView,
       pageBuilder: (context, state) => CustomTransitionPage(
         child: const MedicalImageView(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/testSolveSheet',
+      name: RouteConstants.testSolveSheet,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const TestSolveSheet(), 
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/practiceExamSolveSheet',
+      name: RouteConstants.practiceExamSolveSheet,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const PracticeExamSolveSheet(), 
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/practiceExam',
+      name: RouteConstants.practiceExam,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const PracticeExam(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
           return SlideTransition(

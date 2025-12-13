@@ -5,7 +5,7 @@ import 'package:medijoddha/view_models/board_question/board_question_view_model.
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:medijoddha/views/board_question/widgets/exam/board_exam_top.dart';
 import 'package:medijoddha/views/board_question/widgets/exam/exam_body.dart';
-import 'package:medijoddha/reusable/question/exam_report.dart';
+import 'package:medijoddha/reusable/exam/live/exam_report.dart';
 import 'package:provider/provider.dart';
 
 class BoardExamPage extends StatefulWidget {

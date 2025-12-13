@@ -38,7 +38,9 @@ class ChapterViewModel extends ChangeNotifier{
 
   void onMaxScroll(){
     if(scrollController.position.pixels == scrollController.position.maxScrollExtent){
-      _loadMoreChapter();
+      if(moreStatus != UiStatus.loading){
+        _loadMoreChapter();
+      }
     }
   }
 

@@ -4,6 +4,7 @@ import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
+import 'package:medijoddha/view_models/constant/id_view_model.dart';
 import 'package:medijoddha/view_models/subject/subject_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -20,9 +21,11 @@ class CourseCard extends StatelessWidget {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
+    final idViewModel = Provider.of<IdViewModel>(context, listen: false);
     final subjectViewModel = Provider.of<SubjectViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
+        idViewModel.courseId = courseId;
         subjectViewModel.courseId = courseId;
         subjectViewModel.courseName = courseName;
         GoRouter.of(context).pushNamed(RouteConstants.subjects);

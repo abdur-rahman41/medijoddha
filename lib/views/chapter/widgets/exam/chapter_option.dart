@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
-import 'package:medijoddha/reusable/exam/exam_image_loader.dart';
+import 'package:medijoddha/reusable/exam/live/exam_image_loader.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/chapter/chapter_question_view_model.dart';
 import 'package:medijoddha/view_models/test/test_result_submit_view_model.dart';
@@ -26,7 +26,7 @@ class ChapterOptions extends StatelessWidget {
       onTap: (){
         if(!chapterQuestionViewModel.answeredQuestions.containsKey(questionId)){
           chapterQuestionViewModel.answer(questionId,slNo);
-           testResultSubmitViewModel.checkAnswer(option: slNo, correctOption: answerOption);
+          testResultSubmitViewModel.checkAnswer(questionId: questionId, slNo: slNo, correctOption: answerOption);
         }
       },
       child: Consumer<ChapterQuestionViewModel>(

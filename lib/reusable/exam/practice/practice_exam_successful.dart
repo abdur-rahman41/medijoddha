@@ -7,19 +7,19 @@ import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/button/primary_button.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/reusable/widgets/app_logo.dart';
+import 'package:medijoddha/view_models/practice_exam/practice_exam_submit_view_model.dart';
 import 'package:medijoddha/view_models/profile/student_profile_view_model.dart';
-import 'package:medijoddha/view_models/test/test_result_submit_view_model.dart';
 import 'package:provider/provider.dart';
 
-class ExamSuccessful extends StatelessWidget {
-  const ExamSuccessful({super.key});
+class PracticeExamSuccessful extends StatelessWidget {
+  const PracticeExamSuccessful({super.key});
 
   @override
   Widget build(BuildContext context) {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
-    final testResultSubmitViewModel = Provider.of<TestResultSubmitViewModel>(context,listen: false);
+    final practiceExamSubmitViewModel = Provider.of<PracticeExamSubmitViewModel>(context,listen: false);
     final studentProfileViewModel = Provider.of<StudentProfileViewModel>(context,listen: false);
     return PopScope(
       canPop: false,
@@ -49,7 +49,7 @@ class ExamSuccessful extends StatelessWidget {
                       children: [
                         const CustomText(text: 'Your Score', color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600),
                         SizedBox(height: height * 0.01),
-                        CustomText(text: '${(testResultSubmitViewModel.rightAnswer - (testResultSubmitViewModel.wrongAnswer * testResultSubmitViewModel.negativeMarkPercentage)).toStringAsFixed(1)}/${testResultSubmitViewModel.totalQuestion}', color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600),
+                        CustomText(text: '${num.parse((practiceExamSubmitViewModel.rightAnswer - (practiceExamSubmitViewModel.wrongAnswer * practiceExamSubmitViewModel.negativeMarkPercentage)).toStringAsFixed(2))}/${practiceExamSubmitViewModel.totalQuestion}', color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600),
                       ],
                     ),
                   ),
@@ -61,7 +61,7 @@ class ExamSuccessful extends StatelessWidget {
                 SizedBox(height: height * 0.1),
                 GestureDetector(
                   onTap: (){
-      
+                    GoRouter.of(context).pushNamed(RouteConstants.practiceExamSolveSheet);
                   },
                   child: Container(
                     width: width,

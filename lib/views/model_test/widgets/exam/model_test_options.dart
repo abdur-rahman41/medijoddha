@@ -24,7 +24,7 @@ class ModelTestOptions extends StatelessWidget {
       onTap: (){
         if(!modelTestQuestionViewModel.answeredQuestions.containsKey(questionId)){
           modelTestQuestionViewModel.answer(questionId,text);
-          testResultSubmitViewModel.checkAnswer(option: text,correctOption: correctAnswer);
+          testResultSubmitViewModel.checkAnswer(questionId: questionId, slNo: text, correctOption: correctAnswer);
         }
       },
       child: Consumer<ModelTestQuestionViewModel>(

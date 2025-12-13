@@ -46,5 +46,7 @@ class InitDependencyMain {
     ChangeNotifierProvider(create: (context) => ExamViewModel()),
     ChangeNotifierProvider(create: (context) => LiveExamResultViewModel()),
     ChangeNotifierProvider(create: (context) => ChapterWiseBoardQuestionViewModel()),
+    ChangeNotifierProvider(create: (context) => PracticeExamSubmitViewModel()),
+    ChangeNotifierProvider(create: (context) => PracticeExamViewModel()),
   ];
 }

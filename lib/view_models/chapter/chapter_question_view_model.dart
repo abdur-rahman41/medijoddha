@@ -32,7 +32,8 @@ class ChapterQuestionViewModel extends ChangeNotifier{
       testResultSubmitViewModel.timeDuration = questions.first.questions!.length * 40; // need to be changed
       testResultSubmitViewModel.totalQuestion = questions.first.questions!.length;
       testResultSubmitViewModel.negativeMarkPercentage = double.parse("0.25"); //need to be changed
-      goRouter.pushNamed(RouteConstants.chapterExam);
+      await testResultSubmitViewModel.convertQuestion(questions.first.questions!);
+      goRouter.pushNamed(RouteConstants.practiceExam);
     }else if(uiStatus == UiStatus.success && questions.first.questions!.isEmpty){
       errorMessage('No Exam Found');
     }else{
@@ -60,6 +61,10 @@ class ChapterQuestionViewModel extends ChangeNotifier{
   void answer(int questionId,String slNo){
     answeredQuestions[questionId] = slNo;
     notifyListeners();
+  }
+
+  Future<void> convertQuestions(BuildContext context) async{
+
   }
   
   void clear(){

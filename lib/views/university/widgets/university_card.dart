@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
-import 'package:medijoddha/reusable/exam/exam_mode_dialog.dart';
+import 'package:medijoddha/reusable/exam/live/exam_mode_dialog.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/university_question/university_question_view_model.dart';
 import 'package:provider/provider.dart';

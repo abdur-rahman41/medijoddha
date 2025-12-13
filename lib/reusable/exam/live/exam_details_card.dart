@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/data/time_formatter.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
-import 'package:medijoddha/reusable/exam/exam_details_dialog.dart';
-import 'package:medijoddha/reusable/exam/exam_image_loader.dart';
-import 'package:medijoddha/reusable/exam/exam_option.dart';
-import 'package:medijoddha/reusable/exam/exam_report_bottom_sheet.dart';
+import 'package:medijoddha/reusable/exam/live/exam_details_dialog.dart';
+import 'package:medijoddha/reusable/exam/live/exam_image_loader.dart';
+import 'package:medijoddha/reusable/exam/live/exam_option.dart';
+import 'package:medijoddha/reusable/exam/live/exam_report_bottom_sheet.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:provider/provider.dart';
@@ -81,7 +81,7 @@ class ExamDetailsCard extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   return (options[index].isEmpty  && optionImages[index].isEmpty) ? const SizedBox() :
-                  ExamOption(slNo: optionsSl[index], option: options[index], optionImage: optionImages[index], color: examViewModel.showAnswer && optionsSl[index]==correctAnswer ? Colors.lightGreenAccent : Colors.transparent);
+                  ExamOption(slNo: optionsSl[index], option: options[index], optionImage: optionImages[index], isCorrectAnswer: examViewModel.showAnswer && optionsSl[index]==correctAnswer);
                 },
               ),
               SizedBox(height: height * 0.01),
