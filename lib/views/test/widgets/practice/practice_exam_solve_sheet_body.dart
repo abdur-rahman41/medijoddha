@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:medijoddha/view_models/constant/id_view_model.dart';
 import 'package:medijoddha/view_models/practice_exam/practice_exam_submit_view_model.dart';
 import 'package:medijoddha/views/test/widgets/practice/practice_exam_solve_sheet_card.dart';
 import 'package:provider/provider.dart';
@@ -8,6 +9,7 @@ class PracticeExamSolveSheetBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final idViewModel = Provider.of<IdViewModel>(context,listen: false);
     final practiceExamSubmitViewModel = Provider.of<PracticeExamSubmitViewModel>(context,listen: false);
     return Expanded(
       child: ListView.builder(
@@ -18,6 +20,7 @@ class PracticeExamSolveSheetBody extends StatelessWidget {
           var question = practiceExamSubmitViewModel.questions[index];
           return PracticeExamSolveSheetCard(
             id: question.id!,
+            subjectId: idViewModel.subjectId!,
             date: DateTime.now().toString(),
             question: question.question ?? '',
             questionImage: question.questionImage ?? '',

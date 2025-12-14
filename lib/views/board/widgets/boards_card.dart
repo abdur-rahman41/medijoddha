@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:medijoddha/model/practice_exam/practice_exam_model.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
-import 'package:medijoddha/resources/url/api_endpoints.dart';
 import 'package:medijoddha/reusable/exam/live/exam_mode_dialog.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
-import 'package:medijoddha/view_models/board_question/board_question_view_model.dart';
+import 'package:medijoddha/view_models/constant/id_view_model.dart';
+import 'package:medijoddha/view_models/practice_exam/practice_exam_view_model.dart';
 import 'package:provider/provider.dart';
 
 class BoardsCard extends StatelessWidget {
@@ -17,14 +18,24 @@ class BoardsCard extends StatelessWidget {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
-    final boardQuestionViewModel = Provider.of<BoardQuestionViewModel>(context,listen: false);
+    final idViewModel = Provider.of<IdViewModel>(context, listen: false);
+    final practiceExamViewModel = Provider.of<PracticeExamViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
+        idViewModel.boardId = boardId;
+        PracticeExamId practiceExamId = PracticeExamId(
+          subjectId: idViewModel.subjectId,
+          chapterId: idViewModel.chapterId,
+          topicId: idViewModel.topicsId,
+          isBoard: true,
+          boardId: boardId,
+          totalQuestion: practiceExamViewModel.totalQuestion,
+        );
         examModeDialog(
           context, 
           () async{
             final navigator = Navigator.of(context);
-            await boardQuestionViewModel.fetchQuestionsOnPressed(context, '${ApiEndpoints.boardQuestion}$boardId');
+            await practiceExamViewModel.fetchQuestionsOnPressed(context, practiceExamId);
             navigator.pop();
           }
         );

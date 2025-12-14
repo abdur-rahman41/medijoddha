@@ -1,23 +1,19 @@
-class AddToFavouriteModel {
+class ToggleFavouriteModel {
+
   int? userId;
   int? questionId;
   int? subjectId;
-  int? courseId;
-  int? chapterId;
 
-  AddToFavouriteModel(
+  ToggleFavouriteModel(
       {this.userId,
       this.questionId,
-      this.subjectId,
-      this.courseId,
-      this.chapterId});
+      this.subjectId
+    });
 
-  AddToFavouriteModel.fromJson(Map<String, dynamic> json) {
+  ToggleFavouriteModel.fromJson(Map<String, dynamic> json) {
     userId = json['user_id'];
     questionId = json['question_id'];
     subjectId = json['subject_id'];
-    courseId = json['course_id'];
-    chapterId = json['chapter_id'];
   }
 
   Map<String, dynamic> toJson() {
@@ -25,19 +21,17 @@ class AddToFavouriteModel {
     data['user_id'] = userId;
     data['question_id'] = questionId;
     data['subject_id'] = subjectId;
-    data['course_id'] = courseId;
-    data['chapter_id'] = chapterId;
     return data;
   }
 }
 
-class AddToFavouriteResponse {
+class ToggleFavouriteResponse {
   String? message;
   Favorite? favorite;
 
-  AddToFavouriteResponse({this.message, this.favorite});
+  ToggleFavouriteResponse({this.message, this.favorite});
 
-  AddToFavouriteResponse.fromJson(Map<String, dynamic> json) {
+  ToggleFavouriteResponse.fromJson(Map<String, dynamic> json) {
     message = json['message'];
     favorite = json['favorite'] != null
         ? Favorite.fromJson(json['favorite'])
@@ -59,10 +53,10 @@ class Favorite {
   int? userId;
   int? questionId;
   int? subjectId;
-  int? courseId;
-  int? chapterId;
-  String? updatedAt;
+  dynamic courseId;
+  dynamic chapterId;
   String? createdAt;
+  String? updatedAt;
 
   Favorite(
       {this.id,
@@ -71,8 +65,8 @@ class Favorite {
       this.subjectId,
       this.courseId,
       this.chapterId,
-      this.updatedAt,
-      this.createdAt});
+      this.createdAt,
+      this.updatedAt});
 
   Favorite.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -81,8 +75,8 @@ class Favorite {
     subjectId = json['subject_id'];
     courseId = json['course_id'];
     chapterId = json['chapter_id'];
-    updatedAt = json['updated_at'];
     createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
   }
 
   Map<String, dynamic> toJson() {
@@ -93,8 +87,8 @@ class Favorite {
     data['subject_id'] = subjectId;
     data['course_id'] = courseId;
     data['chapter_id'] = chapterId;
-    data['updated_at'] = updatedAt;
     data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }

@@ -8,10 +8,12 @@ import 'package:medijoddha/reusable/exam/live/exam_option.dart';
 import 'package:medijoddha/reusable/exam/live/exam_report_bottom_sheet.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
+import 'package:medijoddha/views/favourite/widgets/favourite_icon.dart';
 import 'package:provider/provider.dart';
 
 class ExamDetailsCard extends StatelessWidget {
   final int id;
+  final int subjectId;
   final String date;
   final String question;
   final String questionImage;
@@ -20,7 +22,7 @@ class ExamDetailsCard extends StatelessWidget {
   final String correctAnswer;
   final String description;
   final String descriptionImage;
-  const ExamDetailsCard({super.key, required this.id, required this.date, required this.question, required this.questionImage, required this.options, required this.optionImages, required this.description, required this.correctAnswer, required this.descriptionImage});
+  const ExamDetailsCard({super.key, required this.id, required this.subjectId, required this.date, required this.question, required this.questionImage, required this.options, required this.optionImages, required this.description, required this.correctAnswer, required this.descriptionImage});
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +56,8 @@ class ExamDetailsCard extends StatelessWidget {
                   Expanded(
                     child: CustomText(text: TimeFormatter.convertDate(date), color: AppColor.boxText, fontSize: 12, fontWeight: FontWeight.w400),
                   ),
+                  SizedBox(width: width * 0.03),
+                  FavouriteIcon(subjectId: subjectId, questionId: id),
                   //CustomText(text: 'MediJoddha', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w700),
                 ],
               ),

@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
-import 'package:medijoddha/resources/data/time_formatter.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/exam/live/exam_image_loader.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:medijoddha/view_models/practice_exam/practice_exam_submit_view_model.dart';
+import 'package:medijoddha/views/favourite/widgets/favourite_icon.dart';
 import 'package:medijoddha/views/test/widgets/practice/practice_exam_solve_sheet_option.dart';
 import 'package:provider/provider.dart';
 
 class PracticeExamSolveSheetCard extends StatelessWidget {
   final int id;
+  final int subjectId;
   final String date;
   final String question;
   final String questionImage;
@@ -19,7 +20,7 @@ class PracticeExamSolveSheetCard extends StatelessWidget {
   final String correctAnswer;
   final String description;
   final String descriptionImage;
-  const PracticeExamSolveSheetCard({super.key, required this.id, required this.date, required this.question, required this.questionImage, required this.options, required this.optionImages, required this.description, required this.correctAnswer, required this.descriptionImage});
+  const PracticeExamSolveSheetCard({super.key, required this.id, required this.subjectId, required this.date, required this.question, required this.questionImage, required this.options, required this.optionImages, required this.description, required this.correctAnswer, required this.descriptionImage});
 
   @override
   Widget build(BuildContext context) {
@@ -48,17 +49,19 @@ class PracticeExamSolveSheetCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Icon(Icons.calendar_month_rounded,color: AppColor.boxText,size: scaleFactor * 20),
-                  SizedBox(width: width * 0.03),
-                  Expanded(
-                    child: CustomText(text: TimeFormatter.convertDate(date), color: AppColor.boxText, fontSize: 12, fontWeight: FontWeight.w400),
-                  ),
+                  // Icon(Icons.calendar_month_rounded,color: AppColor.boxText,size: scaleFactor * 20),
+                  // SizedBox(width: width * 0.03),
+                  // Expanded(
+                  //   child: CustomText(text: TimeFormatter.convertDate(date), color: AppColor.boxText, fontSize: 12, fontWeight: FontWeight.w400),
+                  // ),
                   (!practiceExamSubmitViewModel.answeredQuestions.containsKey(id)) ?
                   const CustomText(text: 'Skipped', color: Colors.grey, fontSize: 12, fontWeight: FontWeight.w700) :
                   (practiceExamSubmitViewModel.answeredQuestions.containsKey(id) && practiceExamSubmitViewModel.answeredQuestions[id] == correctAnswer) ?
                   const CustomText(text: 'Correct', color: Colors.green, fontSize: 12, fontWeight: FontWeight.w700) :
                   const CustomText(text: 'Wrong', color: Colors.red, fontSize: 12, fontWeight: FontWeight.w700),
+                  FavouriteIcon(subjectId: subjectId, questionId: id),
                 ],
               ),
               SizedBox(height: height * 0.02),

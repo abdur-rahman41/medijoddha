@@ -48,5 +48,7 @@ class InitDependencyMain {
     ChangeNotifierProvider(create: (context) => ChapterWiseBoardQuestionViewModel()),
     ChangeNotifierProvider(create: (context) => PracticeExamSubmitViewModel()),
     ChangeNotifierProvider(create: (context) => PracticeExamViewModel()),
+    ChangeNotifierProvider(create: (context) => FavouriteViewModel()),
+    ChangeNotifierProvider(create: (context) => ToggleFavouriteViewModel()),
   ];
 }

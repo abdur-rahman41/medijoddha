@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/images/app_images.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
@@ -26,6 +28,13 @@ class HomepageTop extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
+                GestureDetector(
+                  onTap: () {
+                    GoRouter.of(context).pushNamed(RouteConstants.favourite);
+                  },
+                  child: Icon(Icons.favorite, size: scaleFactor * 30, color: AppColor.primaryColor),
+                ),
+                SizedBox(width: width * 0.03),
                 GestureDetector(
                   onTap: (){
                     //GoRouter.of(context).pushNamed(RouteConstants.notificationPage);

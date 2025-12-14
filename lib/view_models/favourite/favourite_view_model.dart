@@ -3,22 +3,35 @@ import 'package:medijoddha/data/error/failure.dart';
 import 'package:medijoddha/data/status/ui_status.dart';
 import 'package:medijoddha/model/favourite/favourite_model.dart';
 import 'package:medijoddha/repository/favourite/favourite_repository.dart';
+import 'package:medijoddha/view_models/profile/student_profile_view_model.dart';
+import 'package:provider/provider.dart';
 
 class FavouriteViewModel extends ChangeNotifier{
 
   List<FavouriteModel> favourites = <FavouriteModel>[];
+  Map<int,bool> favouritesMap = <int, bool>{};
   UiStatus uiStatus = UiStatus.initial;
   UiStatus moreStatus = UiStatus.initial;
   String message = '';
   final _favouriteRepository = FavouriteRepository();
   int? userId;
 
+  void setUserId(BuildContext context){
+    final studentProfileViewModel = Provider.of<StudentProfileViewModel>(context,listen: false);
+    userId = studentProfileViewModel.profile.first.user!.id!;
+  }
+
   Future<void> fetchFavourites() async{
     try{
       uiStatus = UiStatus.loading;
       notifyListeners();
       var response = await _favouriteRepository.fetchFavourites(userId!, 1);
+      favourites.clear();
+      favouritesMap.clear();
       favourites.add(response);
+      for(var data in response.favorites!){
+        favouritesMap[data.questionId!] = true;
+      }
       uiStatus = UiStatus.success;
     }on Failure catch(error){
       uiStatus = UiStatus.error;
@@ -50,6 +63,7 @@ class FavouriteViewModel extends ChangeNotifier{
         var response = await _favouriteRepository.fetchFavourites(userId!, favourites.first.pagination!.currentPage! + 1);
         for(var data in response.favorites!){
           favourites.first.favorites!.add(data);
+          favouritesMap[data.questionId!] = true;
         }
         favourites.first.pagination = response.pagination;
         moreStatus = UiStatus.success;
@@ -62,6 +76,10 @@ class FavouriteViewModel extends ChangeNotifier{
       }
       notifyListeners();
     }
+  }
+
+  void addOrRemove(int questionId){
+    
   }
 
   void clear(){

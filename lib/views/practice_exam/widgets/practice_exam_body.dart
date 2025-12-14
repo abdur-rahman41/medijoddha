@@ -40,6 +40,7 @@ class PracticeExamBody extends StatelessWidget {
                     PracticeExamCard(index: index):
                     ExamDetailsCard(
                       id: practiceExamViewModel.questions.first.questions![index].id!,
+                      subjectId: practiceExamViewModel.questions.first.questions![index].subjectId!,
                       date: DateTime.now().toString(),
                       question: practiceExamViewModel.questions.first.questions![index].question ?? '',
                       questionImage: practiceExamViewModel.questions.first.questions![index].questionImage ?? '',

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
+import 'package:medijoddha/data/status/ui_status.dart';
 import 'package:medijoddha/resources/images/app_images.dart';
+import 'package:medijoddha/view_models/favourite/favourite_view_model.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class MoreData {
@@ -28,6 +31,9 @@ class MoreData {
     }else if(index==3){
       GoRouter.of(context).pushNamed(RouteConstants.appGuideline);
     }else if(index==11){
+      final favouriteViewModel = Provider.of<FavouriteViewModel>(context,listen: false);
+      favouriteViewModel.uiStatus = UiStatus.initial;
+      favouriteViewModel.moreStatus = UiStatus.initial;
       SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
       sharedPreferences.remove('authorization');
       goRouter.goNamed(RouteConstants.signIn);

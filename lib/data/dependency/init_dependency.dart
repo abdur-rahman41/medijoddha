@@ -14,6 +14,8 @@ import 'package:medijoddha/view_models/doubt_clear_question/doubt_question_answe
 import 'package:medijoddha/view_models/doubt_clear_question/doubt_question_view_model.dart';
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:medijoddha/view_models/exam_maker/exam_maker_view_model.dart';
+import 'package:medijoddha/view_models/favourite/favourite_view_model.dart';
+import 'package:medijoddha/view_models/favourite/toggle_favourite_view_model.dart';
 import 'package:medijoddha/view_models/flashcard/flash_card_question_view_model.dart';
 import 'package:medijoddha/view_models/live_exam/live_exam_result_view_model.dart';
 import 'package:medijoddha/view_models/medical_admission/medical_admission_process_view_model.dart';

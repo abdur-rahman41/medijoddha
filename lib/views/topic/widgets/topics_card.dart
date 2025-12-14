@@ -5,6 +5,7 @@ import 'package:medijoddha/model/topics/topics_model.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
+import 'package:medijoddha/view_models/constant/id_view_model.dart';
 import 'package:medijoddha/view_models/reference_book/book_reference_question_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -18,9 +19,11 @@ class TopicsCard extends StatelessWidget {
     double height = Screen.screenHeight(context);
     double width = Screen.screenWidth(context);
     double scaleFactor = width/Screen.designWidth;
+    final idViewModel = Provider.of<IdViewModel>(context,listen: false);
     final bookReferenceQuestionViewModel = Provider.of<BookReferenceQuestionViewModel>(context,listen: false);
     return GestureDetector(
       onTap: (){
+        idViewModel.topicsId = topics.id;
         bookReferenceQuestionViewModel.topicId = topics.id;
         GoRouter.of(context).pushNamed(RouteConstants.referenceBook);
       },

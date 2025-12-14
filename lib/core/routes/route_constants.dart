@@ -71,5 +71,6 @@ class RouteConstants {
   static String practiceExam = 'practiceExam';
   static String practiceExamSuccess = 'practiceExamSuccess';
   static String practiceExamSolveSheet = 'practiceExamSolveSheet';
+  static String favourite = 'favourite';
 
 } 

@@ -45,7 +45,7 @@ class ModelTestExamCard extends StatelessWidget {
             ],
           ),
           SizedBox(height: height * 0.02),
-          CustomText(text: question.questionText.toString(), color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
+          CustomText(text: question.questionText ?? '', color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
           SizedBox(height: height * 0.02),
           (question.questionImage != null)?
           Column(
@@ -54,11 +54,11 @@ class ModelTestExamCard extends StatelessWidget {
               SizedBox(height: height * 0.02),
             ],
           ): const SizedBox(),
-          ModelTestOptions(slNo: 1,questionId: question.questionId!, text: question.option1, correctAnswer: question.answer ?? ''),
-          ModelTestOptions(slNo: 2,questionId: question.questionId!, text: question.option2, correctAnswer: question.answer ?? ''),
-          ModelTestOptions(slNo: 3,questionId: question.questionId!, text: question.option3, correctAnswer: question.answer ?? ''),
-          ModelTestOptions(slNo: 4,questionId: question.questionId!, text: question.option4, correctAnswer: question.answer ?? ''),
-          ModelTestOptions(slNo: 5,questionId: question.questionId!, text: question.option5, correctAnswer: question.answer ?? '',),
+          ModelTestOptions(slNo: 1,questionId: question.questionId!, text: question.option1 ?? '', correctAnswer: question.answer ?? ''),
+          ModelTestOptions(slNo: 2,questionId: question.questionId!, text: question.option2 ?? '', correctAnswer: question.answer ?? ''),
+          ModelTestOptions(slNo: 3,questionId: question.questionId!, text: question.option3 ?? '', correctAnswer: question.answer ?? ''),
+          ModelTestOptions(slNo: 4,questionId: question.questionId!, text: question.option4 ?? '', correctAnswer: question.answer ?? ''),
+          ModelTestOptions(slNo: 5,questionId: question.questionId!, text: question.option5 ?? '', correctAnswer: question.answer ?? '',),
         ],
       ),
     );

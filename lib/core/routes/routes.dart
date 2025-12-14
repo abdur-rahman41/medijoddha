@@ -16,6 +16,7 @@ import 'package:medijoddha/views/central_result/pages/central_result.dart';
 import 'package:medijoddha/views/chapter/pages/chapter_exam.dart';
 import 'package:medijoddha/views/doubt_clear_question/pages/doubt_clear_details.dart';
 import 'package:medijoddha/views/exam_maker/pages/exam_maker.dart';
+import 'package:medijoddha/views/favourite/pages/favourite.dart';
 import 'package:medijoddha/views/flash_card/pages/flash_card.dart';
 import 'package:medijoddha/views/flash_card/pages/flash_card_result.dart';
 import 'package:medijoddha/views/flash_card/pages/flash_card_successful.dart';
@@ -1114,6 +1115,20 @@ final router = GoRouter(
           return SlideTransition(
             key: state.pageKey,
             position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/favourite',
+      name: RouteConstants.favourite,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const Favourite(), 
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
             child: child,
           );
         },
