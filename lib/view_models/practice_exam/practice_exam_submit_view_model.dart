@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
@@ -26,7 +24,7 @@ class PracticeExamSubmitViewModel extends ChangeNotifier{
   int rightAnswer = 0;
   int wrongAnswer = 0;
   int totalAnswered = 0;
-  dynamic negativeMarkPercentage = 0.5;
+  num negativeMarkPercentage = 0.5;
   int timeDuration = 0;
 
   Future<void> submitAnswerOnPressed(BuildContext context) async{
@@ -45,7 +43,6 @@ class PracticeExamSubmitViewModel extends ChangeNotifier{
     await _submitTestResult(practiceExamSubmitModel.toJson());
     navigator.pop();
     if(uiStatus == UiStatus.success){
-      log(practiceExamSubmitModel.toJson().toString());
       goRouter.pushNamed(RouteConstants.practiceExamSuccess);
     }else{
       //goRouter.pushNamed(RouteConstants.examSuccessful);
@@ -135,7 +132,7 @@ class PracticeExamSubmitViewModel extends ChangeNotifier{
     rightAnswer = 0;
     wrongAnswer = 0;
     totalAnswered = 0;
-    negativeMarkPercentage = 0;
+    negativeMarkPercentage = 0.5;
     timeDuration = 0;
     result.clear();
     questions.clear();

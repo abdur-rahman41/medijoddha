@@ -58,5 +58,6 @@ class AppImages {
   static String quiz = '$iconBaseUrl/quiz.gif';
   static String myResult = '$baseUrl/my_result.png';
   static String routine = '$baseUrl/routine.png';
+  static String lecture = '$iconBaseUrl/lecture.png';
 
 }

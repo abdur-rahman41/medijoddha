@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/data/error/failure.dart';
 import 'package:medijoddha/data/status/ui_status.dart';
 import 'package:medijoddha/model/exam_maker/exam_maker_model.dart';
 import 'package:medijoddha/repository/exam_maker/exam_maker_repository.dart';
 import 'package:medijoddha/reusable/widgets/error_message.dart';
 import 'package:medijoddha/reusable/widgets/main_loading.dart';
-import 'package:medijoddha/reusable/widgets/success_message.dart';
 import 'package:medijoddha/view_models/courses/course_view_model.dart';
+import 'package:medijoddha/view_models/practice_exam/practice_exam_submit_view_model.dart';
+import 'package:medijoddha/view_models/practice_exam/practice_exam_view_model.dart';
+import 'package:medijoddha/view_models/profile/student_profile_view_model.dart';
 import 'package:medijoddha/view_models/program/program_view_model.dart';
 import 'package:medijoddha/view_models/subject/subject_view_model.dart';
 import 'package:provider/provider.dart';
 
 class ExamMakerViewModel extends ChangeNotifier{
-
+  
+  List<ExamMakerResponse> examMakerQuestion = <ExamMakerResponse>[];
   UiStatus uiStatus = UiStatus.initial;
   String message = '';
   final duration = TextEditingController();
@@ -68,10 +72,12 @@ class ExamMakerViewModel extends ChangeNotifier{
       final subjectViewModel = Provider.of<SubjectViewModel>(context,listen: false);
       final courseViewModel = Provider.of<CourseViewModel>(context,listen: false);
       final programViewModel = Provider.of<ProgramViewModel>(context,listen: false);
+      final practiceExamViewModel = Provider.of<PracticeExamViewModel>(context,listen: false);
+      final practiceExamSubmitViewModel = Provider.of<PracticeExamSubmitViewModel>(context,listen: false);
+      final studentProfileViewModel = Provider.of<StudentProfileViewModel>(context,listen: false);
       mainLoading(context);
       ExamMakerModel examMakerModel = ExamMakerModel(
-        userId: 1,
-        //userId: int.parse('userIdShouldReplace'),
+        userId: studentProfileViewModel.profile.first.user!.id,
         courseId: courseViewModel.courseMap[courseName],
         programId: programViewModel.programMap[programName],
         subjectId: subjectViewModel.subjectMap[subjectName],
@@ -82,8 +88,19 @@ class ExamMakerViewModel extends ChangeNotifier{
       await _makeExam(examMakerModel.toJson());
       navigator.pop();
       if(uiStatus == UiStatus.success){
-        goRouter.pop();
-        successMessage(message);
+        await practiceExamViewModel.convertExamMaker(examMakerQuestion.first.exam!);
+        practiceExamSubmitViewModel.totalQuestion = examMakerQuestion.first.exam!.examQuestions!.length;
+        practiceExamSubmitViewModel.timeDuration = int.parse(duration.text) * 60;
+        await practiceExamSubmitViewModel.insertId(
+          userId: studentProfileViewModel.profile.first.user!.id!,
+          subjectId: subjectViewModel.subjectMap[subjectName]!,
+          chapterId: 1,//need to change,
+          isBoard: false,
+          topicId: null,
+          totalTimeTaken: int.parse(duration.text) * 60,
+        );
+        //await practiceExamSubmitViewModel.convertQuestion(examMakerQuestion.first.exam!.examQuestions!);
+        goRouter.pushNamed(RouteConstants.practiceExam);
       }else{
         errorMessage(message);
       }
@@ -95,6 +112,8 @@ class ExamMakerViewModel extends ChangeNotifier{
       uiStatus = UiStatus.loading;
       var response = await _examMakerRepository.makeExam(data);
       message = response.message.toString();
+      examMakerQuestion.clear();
+      examMakerQuestion.add(response);
       uiStatus = UiStatus.success;
     }on Failure catch(error){
       uiStatus = UiStatus.error;

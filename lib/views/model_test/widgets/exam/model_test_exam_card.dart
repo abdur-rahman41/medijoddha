@@ -17,6 +17,7 @@ class ModelTestExamCard extends StatelessWidget {
     double scaleFactor = width/Screen.designWidth;
     final modelTestQuestionViewModel = Provider.of<ModelTestQuestionViewModel>(context,listen: false);
     var question = modelTestQuestionViewModel.questions.first.questions![index];
+    List<String> optionsSl = ['A','B','C','D','E'];
     return Container(
       width: width,
       margin: EdgeInsets.symmetric(vertical: height * 0.02,horizontal: width * 0.05),
@@ -35,18 +36,15 @@ class ModelTestExamCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          CustomText(text: 'Question: ${index+1}/${modelTestQuestionViewModel.questions.first.questions!.length}', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w500),
+          SizedBox(height: height * 0.02),
+          question.questionText != null ?
+          Column(
             children: [
-              Expanded(
-                child: CustomText(text: 'Question: ${index+1}/${modelTestQuestionViewModel.questions.first.questions!.length}', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w500),
-              ),
-              SizedBox(width: width * 0.05),
-              CustomText(text: 'MediJoddha', color: AppColor.primaryColor, fontSize: 12, fontWeight: FontWeight.w600)
+              CustomText(text: question.questionText!, color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
+              SizedBox(height: height * 0.02),
             ],
-          ),
-          SizedBox(height: height * 0.02),
-          CustomText(text: question.questionText ?? '', color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
-          SizedBox(height: height * 0.02),
+          ): const SizedBox(),
           (question.questionImage != null)?
           Column(
             children: [
@@ -54,11 +52,11 @@ class ModelTestExamCard extends StatelessWidget {
               SizedBox(height: height * 0.02),
             ],
           ): const SizedBox(),
-          ModelTestOptions(slNo: 1,questionId: question.questionId!, text: question.option1 ?? '', correctAnswer: question.answer ?? ''),
-          ModelTestOptions(slNo: 2,questionId: question.questionId!, text: question.option2 ?? '', correctAnswer: question.answer ?? ''),
-          ModelTestOptions(slNo: 3,questionId: question.questionId!, text: question.option3 ?? '', correctAnswer: question.answer ?? ''),
-          ModelTestOptions(slNo: 4,questionId: question.questionId!, text: question.option4 ?? '', correctAnswer: question.answer ?? ''),
-          ModelTestOptions(slNo: 5,questionId: question.questionId!, text: question.option5 ?? '', correctAnswer: question.answer ?? '',),
+          ModelTestOptions(slNo: optionsSl[0], questionId: question.questionId!, text: question.option1 ?? '', correctAnswer: question.answer ?? ''),
+          ModelTestOptions(slNo: optionsSl[1], questionId: question.questionId!, text: question.option2 ?? '', correctAnswer: question.answer ?? ''),
+          ModelTestOptions(slNo: optionsSl[2], questionId: question.questionId!, text: question.option3 ?? '', correctAnswer: question.answer ?? ''),
+          ModelTestOptions(slNo: optionsSl[3], questionId: question.questionId!, text: question.option4 ?? '', correctAnswer: question.answer ?? ''),
+          ModelTestOptions(slNo: optionsSl[4], questionId: question.questionId!, text: question.option5 ?? '', correctAnswer: question.answer ?? '',),
         ],
       ),
     );

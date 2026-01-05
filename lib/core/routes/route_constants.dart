@@ -72,5 +72,13 @@ class RouteConstants {
   static String practiceExamSuccess = 'practiceExamSuccess';
   static String practiceExamSolveSheet = 'practiceExamSolveSheet';
   static String favourite = 'favourite';
+  static String privacyPolicy = 'privacyPolicy';
+  static String termsAndCondition = 'termsAndCondition';
+  static String aboutUs = 'aboutUs';
+  static String socialMedia = 'socialMedia';
+  static String videoPlayer = 'videoPlayer';
+  static String contactUs = 'contactUs';
+  static String lecture = 'lecture';
+  static String imageView = 'imageView';
 
 } 

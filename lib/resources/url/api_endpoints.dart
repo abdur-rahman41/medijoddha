@@ -51,5 +51,11 @@ class ApiEndpoints {
   static String toggleFavourite = '$baseUrl/question-favorites/toggle';
   static String practiceExam = '$baseUrl/questions/random?';
   static String submitPracticeExam = '$baseUrl/exam-histories';
+  static String questionReport = '$baseUrl/question-reports';
+  static String privacyPolicy = '$baseUrl/policy-info';
+  static String socialMedia = '$baseUrl/social-media';
+  static String appGuideline = '$baseUrl/app-guidelines?page=';
+  static String contactUs = '$baseUrl/contact-us?page=';
+  static String lectureUrl = '$baseUrl/video-lectures/subject/';
 
 } 

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medijoddha/core/routes/global_navigator.dart';
 import 'package:medijoddha/core/routes/route_constants.dart';
-import 'package:medijoddha/reusable/exam/practice/practice_exam_successful.dart';
+import 'package:medijoddha/views/about_us/about_us.dart';
+import 'package:medijoddha/views/contact_us/pages/contact_us.dart';
+import 'package:medijoddha/views/exam/widgets/mode/practice/practice_exam_successful.dart';
 import 'package:medijoddha/views/Live_exam/pages/live_exam.dart';
 import 'package:medijoddha/views/Live_exam/pages/live_exam_result.dart';
 import 'package:medijoddha/views/auth/pages/registration_success.dart';
@@ -20,6 +22,8 @@ import 'package:medijoddha/views/favourite/pages/favourite.dart';
 import 'package:medijoddha/views/flash_card/pages/flash_card.dart';
 import 'package:medijoddha/views/flash_card/pages/flash_card_result.dart';
 import 'package:medijoddha/views/flash_card/pages/flash_card_successful.dart';
+import 'package:medijoddha/views/image/image_view.dart';
+import 'package:medijoddha/views/lecture/pages/lecture.dart';
 import 'package:medijoddha/views/medical_admission/pages/admission/medical_admission_notice_details.dart';
 import 'package:medijoddha/views/medical_admission/pages/colleges/medical_image_view.dart';
 import 'package:medijoddha/views/medical_admission/pages/eligiblity/eligiblity_check.dart';
@@ -35,6 +39,7 @@ import 'package:medijoddha/views/model_test/pages/model_test.dart';
 import 'package:medijoddha/views/model_test/pages/model_test_exam.dart';
 import 'package:medijoddha/views/more/pages/more.dart';
 import 'package:medijoddha/views/practice_exam/pages/practice_exam.dart';
+import 'package:medijoddha/views/privacy_policy/privacy_policy.dart';
 import 'package:medijoddha/views/profile/pages/student/edit_profile.dart';
 import 'package:medijoddha/views/profile/pages/student/my_profile.dart';
 import 'package:medijoddha/views/profile/pages/teacher/teacher_edit_profile.dart';
@@ -47,7 +52,7 @@ import 'package:medijoddha/views/course/pages/courses.dart';
 import 'package:medijoddha/views/board_question/pages/exam_mode.dart';
 import 'package:medijoddha/views/board_question/pages/board_exam_page.dart';
 import 'package:medijoddha/views/board_question/pages/exam_set.dart';
-import 'package:medijoddha/reusable/exam/live/exam_successful.dart';
+import 'package:medijoddha/views/exam/widgets/mode/live/exam_successful.dart';
 import 'package:medijoddha/views/buy_premium_program/pages/premium_program_buy_successful.dart';
 import 'package:medijoddha/views/doubt_clear_question/pages/ask_question.dart';
 import 'package:medijoddha/views/doubt_clear_question/pages/doubt_clear.dart';
@@ -63,16 +68,19 @@ import 'package:medijoddha/views/school_college/pages/school_and_college.dart';
 import 'package:medijoddha/views/school_college_question/pages/school_college_exam.dart';
 import 'package:medijoddha/views/search_topic/pages/search_any_topic.dart';
 import 'package:medijoddha/views/search_topic/pages/search_topic_result.dart';
+import 'package:medijoddha/views/social_media/pages/social_media.dart';
 import 'package:medijoddha/views/splash_screen/pages/splash_screen.dart';
 import 'package:medijoddha/views/subject/pages/subjects.dart';
 import 'package:medijoddha/views/subject_chapter_topic_question/pages/subject_chapter_topic_exam.dart';
 import 'package:medijoddha/views/suggetion_group/pages/suggetion_group.dart';
+import 'package:medijoddha/views/terms_and_condition/terms_and_condition.dart';
 import 'package:medijoddha/views/test/pages/practice_exam_solve_sheet.dart';
 import 'package:medijoddha/views/test/pages/test_solve_sheet.dart';
 import 'package:medijoddha/views/topic/pages/topics.dart';
 import 'package:medijoddha/views/university/pages/university.dart';
 import 'package:medijoddha/views/university_questions/pages/university_exam.dart';
 import 'package:medijoddha/views/video/pages/app_guideline.dart';
+import 'package:medijoddha/views/video/pages/medijoddha_video_player.dart';
 
 final router = GoRouter(
   navigatorKey: globalNavigatorKey,
@@ -1125,6 +1133,122 @@ final router = GoRouter(
       name: RouteConstants.favourite,
       pageBuilder: (context, state) => CustomTransitionPage(
         child: const Favourite(), 
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/privacyPolicy',
+      name: RouteConstants.privacyPolicy,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const PrivacyPolicy(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/termsAndCondition',
+      name: RouteConstants.termsAndCondition,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const TermsAndCondition(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/aboutUs',
+      name: RouteConstants.aboutUs,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const AboutUs(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/socialMedia',
+      name: RouteConstants.socialMedia,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const SocialMedia(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          var tween = Tween(begin: const Offset(1.0, 0.0),end: Offset.zero).chain(CurveTween(curve: Curves.easeIn));
+          return SlideTransition(
+            key: state.pageKey,
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/videoPlayer/:videoUrl',
+      name: RouteConstants.videoPlayer,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: MedijoddhaVideoPlayer(videoUrl: state.pathParameters['videoUrl']!,),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/contactUs',
+      name: RouteConstants.contactUs,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const ContactUs(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/lecture',
+      name: RouteConstants.lecture,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: const Lecture(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            key: state.pageKey,
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    ),
+    GoRoute(
+      path: '/imageView/:imageUrl',
+      name: RouteConstants.imageView,
+      pageBuilder: (context, state) => CustomTransitionPage(
+        child: ImageView(imageUrl: state.pathParameters['imageUrl']!),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           return FadeTransition(
             key: state.pageKey,

@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
-import 'package:medijoddha/reusable/exam/live/exam_image_loader.dart';
+import 'package:medijoddha/views/exam/widgets/mode/live/exam_image_loader.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:medijoddha/view_models/practice_exam/practice_exam_submit_view_model.dart';
+import 'package:medijoddha/views/exam/widgets/statics/exam_report_options.dart';
 import 'package:medijoddha/views/favourite/widgets/favourite_icon.dart';
 import 'package:medijoddha/views/test/widgets/practice/practice_exam_solve_sheet_option.dart';
 import 'package:provider/provider.dart';
@@ -70,13 +73,18 @@ class PracticeExamSolveSheetCard extends StatelessWidget {
               (questionImage.isNotEmpty)?
               Column(
                 children: [
-                  Image.network(
-                    questionImage,
-                    width: width,
-                    loadingBuilder: (context, child, loadingProgress) {
-                      if (loadingProgress == null) return child;
-                      return const ExamImageLoader();
+                  GestureDetector(
+                    onTap: (){
+                      GoRouter.of(context).pushNamed(RouteConstants.imageView, pathParameters: {'imageUrl' : questionImage});
                     },
+                    child: Image.network(
+                      questionImage,
+                      width: width,
+                      loadingBuilder: (context, child, loadingProgress) {
+                        if (loadingProgress == null) return child;
+                        return const ExamImageLoader();
+                      },
+                    ),
                   ),
                   SizedBox(height: height * 0.02),
                 ],
@@ -95,6 +103,27 @@ class PracticeExamSolveSheetCard extends StatelessWidget {
               CustomText(text: 'Description', color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
               SizedBox(height: height * 0.01),
               CustomText(text: description, color: AppColor.textColor, fontSize: 12, fontWeight: FontWeight.w400),
+              SizedBox(height: height * 0.01),
+              (descriptionImage.isNotEmpty)?
+              Column(
+                children: [
+                  GestureDetector(
+                    onTap: (){
+                      GoRouter.of(context).pushNamed(RouteConstants.imageView, pathParameters: {'imageUrl' : descriptionImage});
+                    },
+                    child: Image.network(
+                      descriptionImage,
+                      width: width,
+                      loadingBuilder: (context, child, loadingProgress) {
+                        if (loadingProgress == null) return child;
+                        return const ExamImageLoader();
+                      },
+                    ),
+                  ),
+                  SizedBox(height: height * 0.02),
+                ],
+              ): const SizedBox(),
+              ExamReportOptions(questionId: id),
             ],
           ),
         );

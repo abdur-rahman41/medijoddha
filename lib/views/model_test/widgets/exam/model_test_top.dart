@@ -34,7 +34,7 @@ class _ModelTestTopState extends State<ModelTestTop> {
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_){
       timerControllerViewModel!.countdownController(modelTestQuestionViewModel!.questions.first.questions![0].timeSeconds!);
-      //timerControllerViewModel!.start(()=> testResultSubmitViewModel!.submitAnswerOnPressed(context));
+      timerControllerViewModel!.start(()=> testResultSubmitViewModel!.submitAnswerOnPressed(context));
     });
     super.initState();
   }

@@ -9,6 +9,7 @@ class IdViewModel extends ChangeNotifier{
   int? programId;
   int? chapterId;
   int? freeSectionIndex;
+  bool isLectureMode = false;
 
   void printId(){
     debugPrint('boardId : $boardId');

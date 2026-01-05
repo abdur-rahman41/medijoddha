@@ -9,7 +9,9 @@ class MultilineCustomTextField extends StatefulWidget {
   final String hintText;
   final String title;
   final dynamic backgroundColor;
-  const MultilineCustomTextField({super.key, required this.controller, required this.hintText, required this.title, this.backgroundColor});
+  final int? minLine;
+  final int? maxLine;
+  const MultilineCustomTextField({super.key, required this.controller, required this.hintText, required this.title, this.backgroundColor, this.minLine, this.maxLine});
 
   @override
   State<MultilineCustomTextField> createState() => _MultilineCustomTextFieldState();
@@ -37,8 +39,8 @@ class _MultilineCustomTextFieldState extends State<MultilineCustomTextField> {
           ),
           child: TextFormField(
             controller: widget.controller,
-            minLines: 3,
-            maxLines: 5,
+            minLines: widget.minLine ?? 3,
+            maxLines: widget.maxLine ?? 5,
             validator: (value) {
               if(value!.isEmpty){
                 return '${widget.hintText} can not be empty';

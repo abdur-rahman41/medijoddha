@@ -8,7 +8,7 @@ import 'package:medijoddha/view_models/test/test_result_submit_view_model.dart';
 import 'package:medijoddha/view_models/test/timer_controller_view_model.dart';
 import 'package:provider/provider.dart';
 
-examReport(BuildContext context){
+examWarning(BuildContext context){
   double height = Screen.screenHeight(context);
   double width = Screen.screenWidth(context);
   final timerControllerViewModel = Provider.of<TimerControllerViewModel>(context,listen: false);

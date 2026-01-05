@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:medijoddha/core/routes/route_constants.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/images/app_images.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
@@ -18,7 +20,7 @@ class VideoCard extends StatelessWidget {
     double scaleFactor = width/Screen.designWidth;
     return GestureDetector(
       onTap: (){
-
+        GoRouter.of(context).pushNamed(RouteConstants.videoPlayer, pathParameters: {'videoUrl' : videoUrl});
       },
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: width * 0.03,vertical: height * 0.01),

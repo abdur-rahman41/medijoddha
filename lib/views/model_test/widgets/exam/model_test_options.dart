@@ -7,7 +7,7 @@ import 'package:medijoddha/view_models/test/test_result_submit_view_model.dart';
 import 'package:provider/provider.dart';
 
 class ModelTestOptions extends StatelessWidget {
-  final int slNo;
+  final String slNo;
   final int questionId;
   final String text;
   final String correctAnswer;
@@ -23,33 +23,30 @@ class ModelTestOptions extends StatelessWidget {
     return GestureDetector(
       onTap: (){
         if(!modelTestQuestionViewModel.answeredQuestions.containsKey(questionId)){
-          modelTestQuestionViewModel.answer(questionId,text);
-          testResultSubmitViewModel.checkAnswer(questionId: questionId, slNo: text, correctOption: correctAnswer);
+          modelTestQuestionViewModel.answer(questionId,slNo);
+          testResultSubmitViewModel.checkAnswer(questionId: questionId, slNo: slNo, correctOption: correctAnswer);
         }
       },
       child: Consumer<ModelTestQuestionViewModel>(
         builder: (context, modelTestQuestionViewModel, child) {
           return Container(
             width: width,
-            //margin: EdgeInsets.only(bottom: height * 0.02),
-            padding: EdgeInsets.symmetric(horizontal: width * 0.03,vertical: height * 0.01),
+            padding: EdgeInsets.symmetric(vertical: height * 0.005,horizontal: width * 0.03),
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(scaleFactor * 5),
-              gradient: LinearGradient(
-                colors: modelTestQuestionViewModel.answeredQuestions.containsKey(questionId) && modelTestQuestionViewModel.answeredQuestions[questionId] == text ? [const Color.fromRGBO(127, 174, 244, 1),const Color.fromRGBO(72, 111, 202, 1)] : [Colors.white,Colors.white],
-              ),
-              // boxShadow: const [
-              //   BoxShadow(
-              //     color:Color.fromRGBO(0, 0, 0, 0.25),
-              //     blurRadius: 5,
-              //     spreadRadius: 1,
-              //   )
-              // ]
+              color: (modelTestQuestionViewModel.answeredQuestions.containsKey(questionId) && modelTestQuestionViewModel.answeredQuestions[questionId] == slNo) ? AppColor.optionBackground : Colors.transparent,
+              borderRadius: BorderRadius.circular(scaleFactor * 7),
+              border: Border.all(color: (modelTestQuestionViewModel.answeredQuestions.containsKey(questionId) && modelTestQuestionViewModel.answeredQuestions[questionId] == slNo) ? AppColor.optionBorder : Colors.transparent, width: width * 0.005)
             ),
             child: Row(
               children: [
-                CustomText(text: '$slNo.', color: modelTestQuestionViewModel.answeredQuestions.containsKey(questionId) && modelTestQuestionViewModel.answeredQuestions[questionId] == text  ? Colors.white : AppColor.boxText, fontSize: 14, fontWeight: FontWeight.w500),
+                Container(
+                  padding: EdgeInsets.all(scaleFactor * 7),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: (modelTestQuestionViewModel.answeredQuestions.containsKey(questionId) && modelTestQuestionViewModel.answeredQuestions[questionId] == slNo) ? AppColor.optionSlBackground : AppColor.optionSlBackgroundGrey,
+                  ),
+                  child: CustomText(text: slNo, color: (modelTestQuestionViewModel.answeredQuestions.containsKey(questionId) && modelTestQuestionViewModel.answeredQuestions[questionId] == slNo) ? Colors.white : AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
+                ),
                 SizedBox(width: width * 0.03),
                 Expanded(
                   child: CustomText(text: text, color: modelTestQuestionViewModel.answeredQuestions.containsKey(questionId) && modelTestQuestionViewModel.answeredQuestions[questionId] == text  ? Colors.white : AppColor.boxText, fontSize: 14, fontWeight: FontWeight.w500),

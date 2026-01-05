@@ -23,6 +23,7 @@ class FreeSectionData {
     final idViewModel = Provider.of<IdViewModel>(globalNavigatorKey.currentContext!,listen: false);
     final chapterViewModel = Provider.of<ChapterViewModel>(globalNavigatorKey.currentContext!,listen: false); 
     idViewModel.freeSectionIndex = index;
+    idViewModel.isLectureMode = false;
     if(index==0){
       chapterViewModel.navigateIndex = 0;
       idViewModel.freeSectionIndex = index;
@@ -34,6 +35,7 @@ class FreeSectionData {
 
   static void freeSectionNavigation(){
     final idViewModel = Provider.of<IdViewModel>(globalNavigatorKey.currentContext!,listen: false);
+    idViewModel.isLectureMode = false;
     if(idViewModel.freeSectionIndex==0){
       GoRouter.of(globalNavigatorKey.currentContext!).pushNamed(RouteConstants.chapter);
     }else if(idViewModel.freeSectionIndex==1){

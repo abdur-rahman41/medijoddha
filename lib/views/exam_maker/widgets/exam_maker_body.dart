@@ -8,7 +8,7 @@ import 'package:medijoddha/reusable/widgets/custom_card.dart';
 import 'package:medijoddha/view_models/courses/course_view_model.dart';
 import 'package:medijoddha/view_models/exam_maker/exam_maker_view_model.dart';
 import 'package:medijoddha/view_models/program/program_view_model.dart';
-import 'package:medijoddha/view_models/subject/all_subject_view_model.dart';
+import 'package:medijoddha/view_models/subject/subject_view_model.dart';
 import 'package:provider/provider.dart';
 
 class ExamMakerBody extends StatefulWidget {
@@ -23,13 +23,13 @@ class _ExamMakerBodyState extends State<ExamMakerBody> {
   ExamMakerViewModel? examMakerViewModel;
   ProgramViewModel? programViewModel;
   CourseViewModel? courseViewModel;
-  AllSubjectViewModel? allSubjectViewModel;
+  SubjectViewModel? subjectViewModel;
 
   @override
   void didChangeDependencies() {
     examMakerViewModel = Provider.of<ExamMakerViewModel>(context,listen: false);
     courseViewModel = Provider.of<CourseViewModel>(context,listen: false);
-    allSubjectViewModel = Provider.of<AllSubjectViewModel>(context,listen: false);
+    subjectViewModel = Provider.of<SubjectViewModel>(context,listen: false);
     programViewModel = Provider.of<ProgramViewModel>(context,listen: false);
     super.didChangeDependencies();
   }
@@ -38,7 +38,7 @@ class _ExamMakerBodyState extends State<ExamMakerBody> {
   void dispose() {
     examMakerViewModel!.clear();
     courseViewModel!.clear();
-    allSubjectViewModel!.clear();
+    subjectViewModel!.clear();
     super.dispose();
   }
 
@@ -66,8 +66,8 @@ class _ExamMakerBodyState extends State<ExamMakerBody> {
                   return courseViewModel.uiStatus == UiStatus.success && courseViewModel.courseMap.isNotEmpty ?
                   ShadowDropDown(dropDownItem: courseViewModel.courseMap.keys.toList(), hintText: 'Select Course', title: 'Select Course', initialValue: '', onChanged: (value) {
                     examMakerViewModel!.courseName = value;
-                    allSubjectViewModel!.courseId = courseViewModel.courseMap[value];
-                    allSubjectViewModel!.fetchAllSubjects();
+                    subjectViewModel!.courseId = courseViewModel.courseMap[value];
+                    subjectViewModel!.fetchSubjects();
                   }):
                   courseViewModel.uiStatus == UiStatus.loading ?
                   const CustomCard(text: 'Loading...Please wait',title: 'Select Course',) : 
@@ -77,15 +77,15 @@ class _ExamMakerBodyState extends State<ExamMakerBody> {
                 },
               ),
               SizedBox(height: height * 0.02),
-              Consumer<AllSubjectViewModel>(
-                builder: (context, allSubjectViewModel, child) {
-                  return allSubjectViewModel.uiStatus == UiStatus.success && allSubjectViewModel.subjectMap.isNotEmpty ?
-                  ShadowDropDown(dropDownItem: allSubjectViewModel.subjectMap.keys.toList(), hintText: 'Select Subject', title: 'Select Subject', initialValue: '', onChanged: (value) {
+              Consumer<SubjectViewModel>(
+                builder: (context, subjectViewModel, child) {
+                  return subjectViewModel.uiStatus == UiStatus.success && subjectViewModel.subjectMap.isNotEmpty ?
+                  ShadowDropDown(dropDownItem: subjectViewModel.subjectMap.keys.toList(), hintText: 'Select Subject', title: 'Select Subject', initialValue: '', onChanged: (value) {
                     examMakerViewModel!.subjectName = value;
                   }):
-                  allSubjectViewModel.uiStatus == UiStatus.loading ?
+                  subjectViewModel.uiStatus == UiStatus.loading ?
                   const CustomCard(text: 'Loading...Please wait',title: 'Select Subject',) : 
-                  (allSubjectViewModel.uiStatus == UiStatus.success && allSubjectViewModel.subjectMap.isEmpty) ?
+                  (subjectViewModel.uiStatus == UiStatus.success && subjectViewModel.subjectMap.isEmpty) ?
                   const CustomCard(text: 'No Subject Found',title: 'Select Subject'):
                   const CustomCard(text: 'At First Select Course',title: 'Select Subject');
                 },

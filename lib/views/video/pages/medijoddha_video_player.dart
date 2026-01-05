@@ -1,51 +1,53 @@
-// import 'package:flutter/material.dart';
-// import 'package:flick_video_player/flick_video_player.dart';
-// import 'package:get/get.dart';
-// import 'package:tcoin/view_model/video/video_tutorial_view_model.dart';
-// import 'package:video_player/video_player.dart';
+import 'package:flutter/material.dart';
+import 'package:flick_video_player/flick_video_player.dart';
+import 'package:video_player/video_player.dart';
 
-// class TcoinVideoPlayer extends StatefulWidget {
-//   const TcoinVideoPlayer({super.key});
+class MedijoddhaVideoPlayer extends StatefulWidget {
+  final String videoUrl;
+  const MedijoddhaVideoPlayer({super.key, required this.videoUrl});
 
-//   @override
-//   State<TcoinVideoPlayer> createState() => _TcoinVideoPlayerState();
-// }
+  @override
+  State<MedijoddhaVideoPlayer> createState() => _MedijoddhaVideoPlayerState();
+}
 
-// class _TcoinVideoPlayerState extends State<TcoinVideoPlayer> {
+class _MedijoddhaVideoPlayerState extends State<MedijoddhaVideoPlayer> {
 
-//   late FlickManager flickManager;
-//   final videoTutorialViewModel = Get.find<VideoTutorialViewModel>();
+  FlickManager? flickManager;
+  // late AppGuidelineViewModel appGuidelineViewModel;
 
-//   @override
-//   void initState() {
-//     super.initState();
-//     flickManager = FlickManager(
-//       videoPlayerController: VideoPlayerController.networkUrl(Uri.parse(videoTutorialViewModel.videoUrl)),
-//     );
-//   }
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    flickManager ??= FlickManager(
+      videoPlayerController: VideoPlayerController.networkUrl(Uri.parse(widget.videoUrl)),
+    );
+  }
 
-//  @override
-//   void dispose() {
-//     if(!flickManager.flickControlManager!.isFullscreen){
-//       flickManager.dispose();
-//     }
-//     super.dispose();
-//   }
+  @override
+  void dispose() {
+    flickManager?.dispose();
+    super.dispose();
+  }
 
-//   @override
-//   Widget build(BuildContext context) {
-//     return PopScope(
-//       canPop: flickManager.flickControlManager!.isFullscreen ? false : true,
-//       onPopInvokedWithResult: (didPop, result) {
-//         if(flickManager.flickControlManager!.isFullscreen){
-//           flickManager.flickControlManager!.exitFullscreen();
-//         }
-//       },
-//       child: Scaffold(
-//         body: FlickVideoPlayer(
-//           flickManager: flickManager,
-//         ),
-//       ),
-//     );
-//   }
-// }
+  @override
+  Widget build(BuildContext context) {
+    if (flickManager == null) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+    return PopScope(
+      canPop: !(flickManager!.flickControlManager?.isFullscreen ?? false),
+      onPopInvokedWithResult: (didPop, result) {
+        if (flickManager!.flickControlManager?.isFullscreen ?? false) {
+          flickManager!.flickControlManager!.exitFullscreen();
+        }
+      },
+      child: Scaffold(
+        body: FlickVideoPlayer(
+          flickManager: flickManager!,
+        ),
+      ),
+    );
+  }
+}

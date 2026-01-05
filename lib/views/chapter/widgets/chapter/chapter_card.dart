@@ -5,7 +5,7 @@ import 'package:medijoddha/model/practice_exam/practice_exam_model.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
-import 'package:medijoddha/reusable/exam/live/exam_mode_dialog.dart';
+import 'package:medijoddha/views/exam/widgets/mode/live/exam_mode_dialog.dart';
 import 'package:medijoddha/view_models/board_question/chapter_wise_board_question_view_model.dart';
 import 'package:medijoddha/view_models/constant/id_view_model.dart';
 import 'package:medijoddha/view_models/practice_exam/practice_exam_view_model.dart';

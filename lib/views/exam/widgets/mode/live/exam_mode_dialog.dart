@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
+import 'package:medijoddha/reusable/text_field.dart/custom_number_text_field.dart';
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -23,6 +24,12 @@ examModeDialog(BuildContext context, VoidCallback onPressed){
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomText(text: "MediJoddha", color: AppColor.primaryColor, fontSize: 16, fontWeight: FontWeight.w600),
+              SizedBox(height: height * 0.03),
+              Consumer<ExamViewModel>(
+                builder: (context, examViewModel, child) {
+                  return CustomNumberTextField(controller: examViewModel.questionNumber, hintText: 'number of question you want to practice', title: 'Question Number');
+                },
+              ),
               SizedBox(height: height * 0.02),
               CustomText(text: "Please Select Exam Mode", color: AppColor.textColor, fontSize: 14, fontWeight: FontWeight.w600),
               SizedBox(height: height * 0.01),

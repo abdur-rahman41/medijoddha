@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/color/app_color.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
-import 'package:medijoddha/reusable/exam/live/exam_image_loader.dart';
+import 'package:medijoddha/views/exam/widgets/mode/live/exam_image_loader.dart';
 import 'package:medijoddha/reusable/text/custom_text.dart';
 
 class SolveSheetOption extends StatelessWidget {

@@ -50,5 +50,11 @@ class InitDependencyMain {
     ChangeNotifierProvider(create: (context) => PracticeExamViewModel()),
     ChangeNotifierProvider(create: (context) => FavouriteViewModel()),
     ChangeNotifierProvider(create: (context) => ToggleFavouriteViewModel()),
+    ChangeNotifierProvider(create: (context) => QuestionReportViewModel()),
+    ChangeNotifierProvider(create: (context) => PrivacyPolicyViewModel()),
+    ChangeNotifierProvider(create: (context) => SocialMediaViewModel()),
+    ChangeNotifierProvider(create: (context) => AppGuidelineViewModel()),
+    ChangeNotifierProvider(create: (context) => ContactUsViewModel()),
+    ChangeNotifierProvider(create: (context) => LectureViewModel()),
   ];
 }

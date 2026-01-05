@@ -22,6 +22,7 @@ class PremiumData {
     AppImages.mcqOmr : 'Live Exam Result',
     AppImages.files : 'Central Question Archive',
     AppImages.topic : 'Search Any Topic',
+    AppImages.lecture : 'Video Lecture',
   };
 
   static premiumNavigator(int index,BuildContext context){
@@ -53,6 +54,9 @@ class PremiumData {
       GoRouter.of(context).pushNamed(RouteConstants.centralQuestionArchieve);
     }else if(index==12){
       GoRouter.of(context).pushNamed(RouteConstants.searchAnyTopic);
+    }else if(index==13){
+      idViewModel.isLectureMode = true;
+      GoRouter.of(context).pushNamed(RouteConstants.courses);
     }
   }
 

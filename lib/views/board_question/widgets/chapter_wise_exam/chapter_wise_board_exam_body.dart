@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
-import 'package:medijoddha/reusable/exam/live/exam_filter.dart';
+import 'package:medijoddha/views/exam/widgets/mode/live/exam_filter.dart';
 import 'package:medijoddha/view_models/board_question/chapter_wise_board_question_view_model.dart';
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:medijoddha/views/board_question/widgets/chapter_wise_exam/chapter_wise_board_exam_card.dart';

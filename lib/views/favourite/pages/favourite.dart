@@ -29,6 +29,7 @@ class _FavouriteState extends State<Favourite> {
       if(favouriteViewModel!.uiStatus != UiStatus.success){
         favouriteViewModel!.fetchFavourites();
       }
+      favouriteViewModel!.scrollController.addListener(favouriteViewModel!.onMaxScroll);
     });
     super.initState();
   }

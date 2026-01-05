@@ -7,6 +7,7 @@ class ExamViewModel extends ChangeNotifier{
   bool showDescription = true;
   bool showOptions = true;
   String selectedItem = 'Exam';
+  final questionNumber = TextEditingController();
 
   void changeShowAnswer(bool value){
     showAnswer = value;

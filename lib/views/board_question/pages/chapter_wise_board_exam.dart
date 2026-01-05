@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:medijoddha/resources/responsive/screen.dart';
 import 'package:medijoddha/reusable/button/primary_button.dart';
-import 'package:medijoddha/reusable/exam/live/exam_report.dart';
+import 'package:medijoddha/views/exam/widgets/mode/live/exam_warning.dart';
 import 'package:medijoddha/view_models/board_question/chapter_wise_board_question_view_model.dart';
 import 'package:medijoddha/view_models/exam/exam_view_model.dart';
 import 'package:medijoddha/views/board_question/widgets/chapter_wise_exam/chapter_wise_board_exam_body.dart';
@@ -52,7 +52,7 @@ class _ChapterWiseBoardExamState extends State<ChapterWiseBoardExam> {
             padding: EdgeInsetsGeometry.symmetric(horizontal: width * 0.05,vertical: height * 0.02),
             child: PrimaryButton(
               onPressed: (){
-                examReport(context);
+                examWarning(context);
               }, 
               title: 'Submit'
             ),
